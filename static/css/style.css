@@ -3524,7 +3524,7 @@ body {overflow-x:hidden;overflow-x:clip;max-width:100%;width:100%;}
 .mobile-nav-post,
 .mobile-nav-vsep {display:none;}
 .mobile-nav-right {display:flex;align-items:center;}
-.gn-hamburger {border:none !important;outline:none !important;box-shadow:none !important;background:transparent !important;padding:6px 4px !important;}
+.gn-hamburger {border:none !important;outline:none !important;box-shadow:none !important;background:transparent !important;padding:6px 0 !important;}
 .gn-hamburger:focus {outline:none !important;box-shadow:none !important;}
 .gn-hbar {display:block;height:2px;background:#fdbe33;border-radius:2px;margin-left:auto;transition:width 0.2s ease, opacity 0.2s ease;}
 .gn-hbar + .gn-hbar {margin-top:5px;}
@@ -3536,9 +3536,12 @@ body {overflow-x:hidden;overflow-x:clip;max-width:100%;width:100%;}
 .gn-hamburger[aria-expanded="true"] .gn-hbar-3 {width:22px;}
 
 @media (max-width: 991.98px) {
-    .top-bar .logo a {margin-inline:0 !important;}
-    .top-bar .logo {padding-right:86px;}
-    .mobile-top-actions {position:absolute;right:12px;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;gap:7px;z-index:3;}
+    .top-bar .container-fluid {padding-left:12px !important;padding-right:12px !important;}
+    .top-bar .row {margin-left:0 !important;margin-right:0 !important;}
+    .top-bar .col-lg-auto {padding-left:0 !important;padding-right:0 !important;width:100%;}
+    .top-bar .logo {padding-right:82px;padding-left:0;}
+    .top-bar .logo a {margin-inline:0 !important;padding-left:0 !important;padding-right:0 !important;}
+    .mobile-top-actions {position:absolute;right:0;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;gap:7px;z-index:3;}
     .mob-soc-btn,
     .mobile-top-post-btn {width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:15px;text-decoration:none;transition:transform 0.2s ease;box-shadow:0 2px 6px rgba(0, 0, 0, 0.16);}
     .mob-soc-wa {background:#25D366;color:#ffffff;}
