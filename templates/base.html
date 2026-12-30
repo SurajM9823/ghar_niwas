@@ -49,20 +49,20 @@
         </head>
 
     <body>
-        {% if page_name == 'index' %}
         <div id="gnPreloader" class="gn-preloader" aria-label="Loading Ghar Niwas" role="status">
             <style>
-                .gn-preloader{position:fixed;inset:0;z-index:99999;background:#fdbe33;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;transition:opacity 0.45s cubic-bezier(0.22,1,0.36,1),visibility 0.45s cubic-bezier(0.22,1,0.36,1);}
+                .gn-preloader{position:fixed;inset:0;z-index:99999;background:#fdbe33;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;transition:opacity 0.38s cubic-bezier(0.22,1,0.36,1),visibility 0.38s cubic-bezier(0.22,1,0.36,1);}
                 .gn-preloader.is-hidden{opacity:0;visibility:hidden;pointer-events:none;}
+                .gn-preloader.is-leaving{opacity:1;visibility:visible;pointer-events:auto;}
                 .gn-pl-stage{position:relative;width:136px;height:136px;display:flex;align-items:center;justify-content:center;}
                 .gn-pl-arc{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);}
                 .gn-pl-arc circle{fill:none;stroke-width:3;stroke-linecap:round;}
                 .gn-pl-arc .gn-pl-track{stroke:rgba(3,15,39,0.14);}
-                .gn-pl-arc .gn-pl-progress{stroke:#030f27;stroke-dasharray:389.56;stroke-dashoffset:389.56;animation:gnArcDraw 1.2s cubic-bezier(0.4,0,0.2,1) forwards;}
+                .gn-pl-arc .gn-pl-progress{stroke:#030f27;stroke-dasharray:389.56;stroke-dashoffset:389.56;animation:gnArcDraw 0.9s cubic-bezier(0.4,0,0.2,1) forwards;}
                 .gn-pl-emblem{position:relative;width:102px;height:96px;overflow:hidden;}
                 .gn-pl-emblem img{position:absolute;left:-6px;top:0;height:100%;width:auto;max-width:none;display:block;pointer-events:none;}
                 .gn-pl-base{opacity:0.18;filter:grayscale(1) contrast(1.2);}
-                .gn-pl-fill{clip-path:inset(100% 0 0 0);animation:gnRiseFill 1.2s cubic-bezier(0.22,1,0.36,1) forwards;}
+                .gn-pl-fill{clip-path:inset(100% 0 0 0);animation:gnRiseFill 0.9s cubic-bezier(0.22,1,0.36,1) forwards;}
                 @keyframes gnRiseFill{from{clip-path:inset(100% 0 0 0);}to{clip-path:inset(0 0 0 0);}}
                 @keyframes gnArcDraw{from{stroke-dashoffset:389.56;}to{stroke-dashoffset:0;}}
                 @media (prefers-reduced-motion:reduce){.gn-pl-fill,.gn-pl-arc .gn-pl-progress{animation:none;clip-path:inset(0 0 0 0);stroke-dashoffset:0;}}
@@ -81,43 +81,75 @@
                 (function(){
                     var el = document.getElementById('gnPreloader');
                     if (!el) return;
-                    var closed = false;
-                    function hideLoader(){
-                        if (closed) return;
-                        closed = true;
-                        el.classList.add('is-hidden');
-                        setTimeout(function(){ if (el && el.parentNode) el.parentNode.removeChild(el); }, 520);
-                    }
+                    var isHome = {% if page_name == 'index' %}true{% else %}false{% endif %};
+                    var minShow = isHome ? 850 : 380;
                     var start = Date.now();
+                    var hidden = false;
+
+                    function replayAnim(){
+                        el.querySelectorAll('.gn-pl-fill, .gn-pl-progress').forEach(function(node){
+                            node.style.animation = 'none';
+                            void node.offsetWidth;
+                            node.style.animation = '';
+                        });
+                    }
+                    function hideLoader(){
+                        if (hidden) return;
+                        hidden = true;
+                        el.classList.remove('is-leaving');
+                        el.classList.add('is-hidden');
+                    }
+                    function showLoader(){
+                        hidden = false;
+                        el.classList.remove('is-hidden');
+                        el.classList.add('is-leaving');
+                        replayAnim();
+                    }
                     function finishWhenReady(){
                         var elapsed = Date.now() - start;
-                        var wait = Math.max(0, 950 - elapsed);
-                        setTimeout(hideLoader, wait);
+                        setTimeout(hideLoader, Math.max(0, minShow - elapsed));
                     }
                     function onReady(){
-                        var heroVid = document.getElementById('heroVideo');
+                        var heroVid = isHome ? document.getElementById('heroVideo') : null;
                         if (!heroVid || heroVid.readyState >= 3) {
                             finishWhenReady();
                             return;
                         }
                         var settled = false;
-                        function done(){
-                            if (settled) return;
-                            settled = true;
-                            finishWhenReady();
-                        }
+                        function done(){ if (settled) return; settled = true; finishWhenReady(); }
                         heroVid.addEventListener('canplay', done, { once: true });
                         heroVid.addEventListener('error', done, { once: true });
-                        // Cap wait so slow mobile networks never get stuck on loader
                         setTimeout(done, 2500);
                     }
+
                     if (document.readyState === 'complete') onReady();
                     else window.addEventListener('load', onReady, { once: true });
-                    setTimeout(hideLoader, 4200);
+                    setTimeout(hideLoader, isHome ? 4000 : 1800);
+
+                    // Restore cleanly on browser Back / Forward cache
+                    window.addEventListener('pageshow', function(ev){
+                        if (ev.persisted) hideLoader();
+                    });
+
+                    // Show loader smoothly when navigating to another internal page
+                    document.addEventListener('click', function(e){
+                        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                        var a = e.target.closest && e.target.closest('a[href]');
+                        if (!a) return;
+                        if (a.target === '_blank' || a.hasAttribute('download')) return;
+                        var raw = a.getAttribute('href') || '';
+                        if (!raw || raw.charAt(0) === '#' || /^(mailto:|tel:|viber:|javascript:)/i.test(raw)) return;
+                        if (a.getAttribute('data-toggle')) return;
+                        try {
+                            var url = new URL(a.href, window.location.href);
+                            if (url.origin !== window.location.origin) return;
+                            if (url.pathname === window.location.pathname && url.search === window.location.search) return;
+                            showLoader();
+                        } catch (err) {}
+                    }, true);
                 })();
             </script>
         </div>
-        {% endif %}
         <div class="wrapper">
             <!-- Top Bar Start -->
             <div class="top-bar">
