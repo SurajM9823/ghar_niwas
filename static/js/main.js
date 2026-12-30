@@ -2547,6 +2547,17 @@
             $mobHost.empty().removeClass('is-open');
             $('.nav-bar .gn-mega-parent').removeClass('show');
             $activeMobTrigger = null;
+        }).on('shown.bs.collapse', function () {
+            if (window.innerWidth >= 992) return;
+            var navEl = document.querySelector('#navbarCollapse .navbar-nav');
+            var activeEl = navEl && navEl.querySelector('.nav-link.active');
+            if (!navEl || !activeEl || navEl.scrollWidth <= navEl.clientWidth) return;
+            var targetLeft = activeEl.offsetLeft - (navEl.clientWidth / 2) + (activeEl.offsetWidth / 2);
+            if (typeof navEl.scrollTo === 'function') {
+                navEl.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+            } else {
+                navEl.scrollLeft = Math.max(0, targetLeft);
+            }
         });
 
         // Compact Property Cards (Home): Short time next to category + Full-card click
