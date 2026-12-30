@@ -3785,14 +3785,57 @@ body {overflow-x:hidden;overflow-x:clip;max-width:100%;width:100%;}
     .lw-icon-specs i {font-size:8.5px;}
 }
 
-/* ===== Home Page Mobile Cards Match /portfolio/ Listing Cards 1:1 ===== */
+/* ===== Home Page Mobile Cards Match /portfolio/ Listing Cards 1:1 (Exact Uniformity) ===== */
 @media (max-width: 575.98px) {
-    .property-card .property-price.is-mob-inline-price {position:static !important;width:auto !important;background:transparent !important;color:#030f27 !important;font-size:12px !important;font-weight:800 !important;padding:1px 0 2px !important;box-shadow:none !important;line-height:1.2;}
-    .property-card .property-photo-count {top:auto !important;bottom:5px !important;left:5px !important;right:auto !important;background:rgba(3, 15, 39, 0.82) !important;padding:2px 5px !important;font-size:9px !important;border-radius:2px !important;}
-    .property-card .property-specs {display:flex !important;flex-wrap:wrap !important;align-items:center !important;gap:3px 7px !important;padding:4px 0 2px !important;margin-top:3px !important;border-top:1px solid rgba(3, 15, 39, 0.08) !important;font-size:9.2px !important;font-weight:600 !important;line-height:1.3 !important;color:#030f27 !important;}
-    .property-card .property-specs span {display:inline-flex !important;align-items:center !important;gap:3px !important;white-space:nowrap !important;}
-    .property-card .property-specs i {font-size:8.5px !important;width:auto !important;color:#030f27 !important;opacity:0.85;}
-    .property-card .property-card-body {padding:6px 2px 6px !important;gap:1px;}
-    .property-card .property-title {font-size:11.5px !important;line-height:1.25 !important;margin:1px 0 2px !important;}
-    .property-card .property-location {font-size:10.5px !important;margin:0 !important;}
+    .property-grid,
+    .lw-split-grid.no-map .lw-feed-list:not(.is-list-forced),
+    .lw-split-grid .lw-feed-list.is-grid-view {grid-template-columns:repeat(2, minmax(0, 1fr)) !important;gap:8px !important;padding:8px 6px !important;align-items:start !important;}
+
+    .property-card,
+    .lw-split-grid.no-map .lw-feed-list:not(.is-list-forced) .lw-card,
+    .lw-split-grid .lw-feed-list.is-grid-view .lw-card {height:auto !important;display:flex !important;flex-direction:column !important;border:none !important;border-top:none !important;border-radius:0 !important;box-shadow:none !important;background:transparent !important;overflow:hidden !important;}
+
+    .property-card-media,
+    .lw-split-grid.no-map .lw-feed-list:not(.is-list-forced) .lw-card-media,
+    .lw-split-grid .lw-feed-list.is-grid-view .lw-card-media {width:100% !important;height:auto !important;min-height:0 !important;aspect-ratio:4 / 3 !important;border-radius:0 !important;overflow:hidden !important;}
+
+    .property-card-media::after {display:none !important;}
+
+    .property-card .property-price.is-mob-inline-price,
+    .lw-split-grid.no-map .lw-feed-list:not(.is-list-forced) .lw-card-price strong,
+    .lw-split-grid .lw-feed-list.is-grid-view .lw-card-price strong {position:static !important;width:auto !important;background:transparent !important;color:#030f27 !important;font-size:12px !important;font-weight:700 !important;padding:0 !important;margin:0 !important;box-shadow:none !important;line-height:1.25 !important;}
+
+    .property-card .property-photo-count,
+    .lw-split-grid.no-map .lw-feed-list:not(.is-list-forced) .lw-card-photos,
+    .lw-split-grid .lw-feed-list.is-grid-view .lw-card-photos {top:auto !important;bottom:5px !important;left:5px !important;right:auto !important;background:rgba(3, 15, 39, 0.82) !important;padding:2px 5px !important;font-size:9px !important;border-radius:2px !important;gap:3px !important;}
+
+    .property-card .property-card-body,
+    .lw-split-grid.no-map .lw-feed-list:not(.is-list-forced) .lw-card-body,
+    .lw-split-grid .lw-feed-list.is-grid-view .lw-card-body {flex:none !important;display:flex !important;flex-direction:column !important;justify-content:flex-start !important;gap:2px !important;padding:6px 2px 6px !important;background:transparent !important;}
+
+    .property-card .property-cat-row,
+    .lw-cat-time-row {display:flex !important;align-items:center !important;justify-content:space-between !important;gap:6px !important;margin:0 0 1px !important;}
+
+    .property-card .property-category-tag,
+    .lw-cat-label {font-size:9px !important;font-weight:700 !important;text-transform:uppercase !important;letter-spacing:0.35px !important;color:#030f27 !important;border-left:2px solid #fdbe33 !important;padding:0 0 0 4px !important;line-height:1.2 !important;margin:0 !important;background:transparent !important;}
+
+    .property-card .property-time-short,
+    .lw-time-tiny {font-size:9px !important;font-weight:600 !important;color:#6b7280 !important;line-height:1 !important;}
+
+    .property-card .property-title,
+    .lw-split-grid.no-map .lw-feed-list:not(.is-list-forced) .lw-card-title-row h2,
+    .lw-split-grid .lw-feed-list.is-grid-view .lw-card-title-row h2 {font-size:11.5px !important;font-weight:700 !important;line-height:1.25 !important;margin:0 !important;color:#030f27 !important;}
+
+    .property-card .property-location,
+    .lw-split-grid.no-map .lw-feed-list:not(.is-list-forced) .lw-card-sub,
+    .lw-split-grid .lw-feed-list.is-grid-view .lw-card-sub {font-size:10.5px !important;line-height:1.3 !important;color:#666666 !important;margin:0 !important;white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important;}
+
+    .property-card .property-specs,
+    .lw-icon-specs {display:flex !important;flex-wrap:wrap !important;align-items:center !important;gap:3px 7px !important;padding:4px 0 2px !important;margin:3px 0 0 !important;border-top:1px solid rgba(3, 15, 39, 0.08) !important;font-size:9.2px !important;font-weight:600 !important;line-height:1.3 !important;color:#030f27 !important;}
+
+    .property-card .property-specs span,
+    .lw-icon-specs span {display:inline-flex !important;align-items:center !important;gap:3px !important;white-space:nowrap !important;}
+
+    .property-card .property-specs i,
+    .lw-icon-specs i {font-size:8.5px !important;width:auto !important;color:#030f27 !important;opacity:0.85 !important;}
 }
