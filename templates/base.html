@@ -26,7 +26,10 @@
         <link href="{% static 'lib/slick/slick-theme.css' %}" rel="stylesheet">
 
         <!-- Template Stylesheet -->
-        <link href="{% static 'css/style.css' %}?v=53" rel="stylesheet">
+        <link href="{% static 'css/style.css' %}?v=54" rel="stylesheet">
+        {% if page_name == 'index' %}
+        <link rel="preload" as="video" href="{% static 'img/carsoul.mp4' %}" type="video/mp4">
+        {% endif %}
     <meta name="description" content="{{ page_description }}">
         <link rel="canonical" href="{{ canonical_url }}">
         <meta property="og:site_name" content="Ghar Niwas">
@@ -79,14 +82,31 @@
                         setTimeout(function(){ if (el && el.parentNode) el.parentNode.removeChild(el); }, 520);
                     }
                     var start = Date.now();
-                    function onReady(){
+                    function finishWhenReady(){
                         var elapsed = Date.now() - start;
                         var wait = Math.max(0, 950 - elapsed);
                         setTimeout(hideLoader, wait);
                     }
+                    function onReady(){
+                        var heroVid = document.getElementById('heroVideo');
+                        if (!heroVid || heroVid.readyState >= 3) {
+                            finishWhenReady();
+                            return;
+                        }
+                        var settled = false;
+                        function done(){
+                            if (settled) return;
+                            settled = true;
+                            finishWhenReady();
+                        }
+                        heroVid.addEventListener('canplay', done, { once: true });
+                        heroVid.addEventListener('error', done, { once: true });
+                        // Cap wait so slow mobile networks never get stuck on loader
+                        setTimeout(done, 2500);
+                    }
                     if (document.readyState === 'complete') onReady();
                     else window.addEventListener('load', onReady, { once: true });
-                    setTimeout(hideLoader, 2400);
+                    setTimeout(hideLoader, 4200);
                 })();
             </script>
         </div>

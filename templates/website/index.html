@@ -6,9 +6,56 @@
 
             <!-- Hero Video Start -->
             <div id="carousel" class="carousel hero-video-section">
-                <video class="hero-video" autoplay muted loop playsinline poster="{% static 'img/carousel-1.jpg' %}">
+                <video id="heroVideo" class="hero-video" autoplay muted loop playsinline webkit-playsinline preload="auto" disableRemotePlayback poster="{% static 'img/carousel-1.jpg' %}">
                     <source src="{% static 'img/carsoul.mp4' %}" type="video/mp4">
                 </video>
+                <script>
+                    (function () {
+                        var v = document.getElementById('heroVideo');
+                        if (!v) return;
+                        v.muted = true;
+                        v.defaultMuted = true;
+                        var videoUrl = v.currentSrc || (v.querySelector('source') && v.querySelector('source').src);
+
+                        function tryPlay() {
+                            if (v.paused) {
+                                var p = v.play();
+                                if (p && typeof p.catch === 'function') p.catch(function () {});
+                            }
+                        }
+
+                        // Ensure autoplay kicks in on mobile as soon as buffered or on first touch
+                        v.addEventListener('loadeddata', tryPlay, { once: true });
+                        v.addEventListener('canplay', tryPlay, { once: true });
+                        document.addEventListener('visibilitychange', function () {
+                            if (!document.hidden) tryPlay();
+                        });
+                        ['touchstart', 'click', 'scroll'].forEach(function (ev) {
+                            document.addEventListener(ev, tryPlay, { once: true, passive: true });
+                        });
+                        tryPlay();
+
+                        // Cache video in browser Cache API for instant repeat playback on this device
+                        if ('caches' in window && videoUrl) {
+                            caches.open('gn-hero-media-v1').then(function (cache) {
+                                return cache.match(videoUrl).then(function (cached) {
+                                    if (cached) {
+                                        return cached.blob().then(function (blob) {
+                                            if (v.readyState < 2) {
+                                                v.src = URL.createObjectURL(blob);
+                                                v.load();
+                                                tryPlay();
+                                            }
+                                        });
+                                    }
+                                    return fetch(videoUrl, { cache: 'force-cache' }).then(function (res) {
+                                        if (res && res.ok) cache.put(videoUrl, res.clone());
+                                    });
+                                });
+                            }).catch(function () {});
+                        }
+                    })();
+                </script>
                 <div class="hero-property-search">
                     <h2 class="hero-search-title">FIND YOUR PROPERTY</h2>
                     <form class="hero-search-form" action="{% url 'portfolio' %}" method="get">

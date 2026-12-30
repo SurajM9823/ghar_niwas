@@ -3393,3 +3393,34 @@ html {scrollbar-width:thin;scrollbar-color:rgba(3, 15, 39, 0.2) transparent;scro
 .gn-mega-col h4 a {display:inline-block;padding:0;margin:0;color:#ffffff;font-size:13.5px;font-weight:700;text-decoration:none;transition:color 0.2s;}
 .gn-mega-col h4 a::before,.gn-mega-col h4 a::after {display:none;}
 .gn-mega-col h4 a:hover {color:#fdbe33;}
+
+/* ===== Fix Mobile Horizontal Overflow / Shaking ===== */
+html,
+body {overflow-x:clip;max-width:100%;}
+.wrapper {overflow-x:clip;}
+.wow {max-width:100%;}
+.bumper-carousel-wrap {overflow:hidden;}
+.journal-grid > *,
+.bumper-two-col-grid > *,
+.service-location-grid > *,
+.feature-category-grid > * {min-width:0;}
+.property-card,
+.journal-list-item,
+.journal-list-body,
+.bumper-card > * {min-width:0;}
+@media (max-width: 991.98px) {
+    .top-bar .row {flex-wrap:wrap;}
+    .top-bar .logo img.brand-image {transform:none;max-width:100%;}
+    .bumper-carousel-wrap {padding:0 10px;}
+    .bumper-prev {left:2px;}
+    .bumper-next {right:2px;}
+    .feature-categories .feature-category-grid {grid-template-columns:repeat(3, minmax(0, 1fr));}
+    .service-location-grid {grid-template-columns:repeat(3, minmax(0, 1fr));}
+    .container-fluid {overflow-x:clip;}
+}
+@media (max-width: 575.98px) {
+    .feature-categories .feature-category-grid {grid-template-columns:repeat(2, minmax(0, 1fr));}
+    .service-location-grid {grid-template-columns:repeat(2, minmax(0, 1fr));}
+    .hero-property-search {padding:16px 14px;}
+    .hero-search-title {font-size:17px;}
+}
