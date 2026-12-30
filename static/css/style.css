@@ -3895,3 +3895,13 @@ body {overflow-x:hidden;overflow-x:clip;max-width:100%;width:100%;}
 @media (max-width: 575.98px) {
     .lw-filter-sidebar {max-width:100vw !important;}
 }
+
+/* Clean explicit location line on /portfolio/ cards (always visible on mobile) */
+.lw-card-loc {display:none;margin:0;font-size:10.5px;line-height:1.3;color:#555555;align-items:center;gap:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.lw-card-loc i {color:#030f27;font-size:10px;flex-shrink:0;}
+@media (max-width: 575.98px) {
+    .lw-split-grid.no-map .lw-feed-list:not(.is-list-forced) .lw-card-sub,
+    .lw-split-grid .lw-feed-list.is-grid-view .lw-card-sub {display:none !important;}
+    .lw-split-grid.no-map .lw-feed-list:not(.is-list-forced) .lw-card-loc,
+    .lw-split-grid .lw-feed-list.is-grid-view .lw-card-loc {display:flex !important;}
+}

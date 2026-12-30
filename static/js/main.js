@@ -2059,6 +2059,17 @@
                     $card.find('.lw-card-top').before($ctRow);
                 }
 
+                // Clean location line with pin icon (ensures mobile always shows location instead of truncated subtitle)
+                if (!$card.find('.lw-card-loc').length) {
+                    var subRaw = $.trim($card.find('.lw-card-sub').clone().find('button').remove().end().text());
+                    var inIdx = subRaw.toLowerCase().lastIndexOf(' in ');
+                    var locText = inIdx !== -1 ? $.trim(subRaw.slice(inIdx + 4)) : subRaw;
+                    if (locText) {
+                        var $locEl = $('<p class="lw-card-loc"><i class="fas fa-map-marker-alt"></i> </p>').append(document.createTextNode(locText));
+                        $card.find('.lw-card-sub').after($locEl);
+                    }
+                }
+
                 // Highlighted icon + count specs (up to 6)
                 var specs = [];
                 var fullText = $card.find('.lw-spec-grid').text() + ' ' + $card.find('.lw-prox-tag').text();
