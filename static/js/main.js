@@ -2034,6 +2034,37 @@
                 if (href) window.location.href = href;
             });
 
+            // Add compact icon + count spec row (Rooms, Baths, Area, Parking) matching home page cards
+            $('#lwFeedList .lw-card:not(.lw-skeleton-card)').each(function () {
+                var $card = $(this);
+                if ($card.find('.lw-icon-specs').length) return;
+                var specs = [];
+                var fullText = $card.find('.lw-spec-grid').text();
+
+                var bedMatch = fullText.match(/(\d+(?:\.\d+)?)\s*(BHK|Rooms?|Shutters?|Bedrooms?)/i);
+                if (bedMatch) specs.push({ icon: 'fas fa-bed', label: bedMatch[1] + ' ' + bedMatch[2].replace(/s$/i, '') + (bedMatch[1] === '1' || /bhk/i.test(bedMatch[2]) ? '' : 's') });
+
+                var bathMatch = fullText.match(/(\d+)\s*Baths?/i);
+                if (bathMatch) specs.push({ icon: 'fas fa-bath', label: bathMatch[1] + (bathMatch[1] === '1' ? ' Bath' : ' Baths') });
+
+                var areaMatch = fullText.match(/([\d,.]+\s*(?:Sq\.?\s*Ft\.?|Aana|Ropani))/i);
+                if (areaMatch) specs.push({ icon: 'fas fa-vector-square', label: areaMatch[1].replace(/\s+/g, ' ').replace(/Sq\.?\s*Ft\.?/i, 'sq.ft') });
+
+                var parkMatch = fullText.match(/(\d+)\s*(?:Covered\s*)?(Cars?|Bikes?|Parking)/i);
+                if (parkMatch) specs.push({ icon: 'fas fa-car', label: parkMatch[1] + ' Parking' });
+
+                if (specs.length) {
+                    var $row = $('<div class="lw-icon-specs"></div>');
+                    specs.forEach(function (sp) {
+                        $('<span></span>')
+                            .append($('<i></i>').addClass(sp.icon))
+                            .append(document.createTextNode(' ' + sp.label))
+                            .appendTo($row);
+                    });
+                    $card.find('.lw-spec-grid').before($row);
+                }
+            });
+
             updateAllFilterCounts();
             renderSavedFilters();
             readUrlParams();

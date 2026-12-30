@@ -3770,3 +3770,13 @@ body {overflow-x:hidden;overflow-x:clip;max-width:100%;width:100%;}
     .lw-split-grid.no-map .lw-feed-list:not(.is-list-forced) .lw-card-footer,
     .lw-split-grid .lw-feed-list.is-grid-view .lw-card-footer {display:none !important;}
 }
+
+/* ===== Compact Icon + Count Specs Strip on /portfolio/ Cards (Matching Home Page) ===== */
+.lw-icon-specs {display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:6px 0 4px;border-top:1px solid rgba(3, 15, 39, 0.08);font-size:11.5px;font-weight:600;color:#030f27;}
+.lw-icon-specs span {display:inline-flex;align-items:center;gap:4px;white-space:nowrap;}
+.lw-icon-specs i {color:#030f27;font-size:11px;opacity:0.85;}
+@media (max-width: 575.98px) {
+    .lw-icon-specs {gap:3px 8px;padding:4px 0 2px;font-size:9.5px;font-weight:600;}
+    .lw-icon-specs i {font-size:9px;}
+    .lw-icon-specs span:nth-child(n+4) {display:none;}
+}
