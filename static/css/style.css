@@ -3693,3 +3693,42 @@ body {overflow-x:hidden;overflow-x:clip;max-width:100%;width:100%;}
     .mob-mega-host.is-open .gn-mega-col h4,
     .mob-mega-host.is-open .gn-mega-col > a {animation:none;}
 }
+
+/* ===== Fix /portfolio/ Mobile Overflow & Place Explore on Map on Top Row Right Edge ===== */
+.listings-workspace,
+.lw-header-bar,
+.lw-feed-pane,
+.lw-feed-list,
+.lw-card {max-width:100%;box-sizing:border-box;}
+.lw-split-grid > *,
+.lw-card > * {min-width:0;}
+.lw-header-actions {flex-wrap:wrap;}
+@media (max-width: 991.98px) {
+    .listings-workspace {overflow-x:hidden;}
+    .lw-split-grid,
+    .lw-split-grid.no-map {grid-template-columns:minmax(0, 1fr) !important;}
+    .lw-split-grid.no-map .lw-feed-list {grid-template-columns:minmax(0, 1fr) !important;padding:10px 8px;gap:12px;}
+    .lw-split-grid.no-map .lw-card,
+    .lw-card {grid-template-columns:minmax(0, 1fr) !important;}
+    .lw-card-media {width:100%;min-height:185px;}
+    .lw-card-body {padding:10px 12px 0;}
+    .lw-card-footer {margin:0 -12px;padding:8px 12px;}
+    .lw-card-top {flex-wrap:wrap;gap:6px;}
+    .lw-card-price {text-align:left;}
+    .lw-feed-pane {border-right:none;}
+    .lw-active-chips {padding:8px 10px;}
+    .lw-header-row-1 {padding:8px 10px;gap:8px;align-items:center;}
+    .lw-header-actions {display:contents;}
+    .lw-intent-group {order:1;gap:2px;}
+    .lw-intent-btn {padding:5px 8px;font-size:12px;}
+    #lwMapToggleBtn {order:2;margin-left:auto;padding:5px 10px;font-size:11.5px;white-space:nowrap;}
+    .lw-sort-wrap {order:3;flex:1 1 auto;min-width:0;gap:5px;font-size:12px;}
+    .lw-sort-wrap select {max-width:155px;min-width:0;padding:4px 6px;font-size:12px;}
+    .lw-view-toggle {order:4;}
+    #lwAllFiltersBtn {order:5;padding:5px 10px;font-size:11.5px;white-space:nowrap;}
+}
+@media (max-width: 575.98px) {
+    #lwMapToggleBtn {padding:5px 8px;font-size:11px;gap:4px;}
+    .lw-sort-wrap label {display:none;}
+    .lw-sort-wrap select {max-width:140px;width:100%;}
+}
