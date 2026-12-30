@@ -1449,6 +1449,7 @@
                         }
                     });
                     $('#lwResultsCount').text(visibleCount);
+                    $('#lwMobCount').text(visibleCount + (visibleCount === 1 ? ' item' : ' items'));
                     $('#lwEmptyState').toggleClass('d-none', visibleCount > 0);
                 };
                 if (skipSkeleton) run();

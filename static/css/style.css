@@ -3905,3 +3905,10 @@ body {overflow-x:hidden;overflow-x:clip;max-width:100%;width:100%;}
     .lw-split-grid.no-map .lw-feed-list:not(.is-list-forced) .lw-card-loc,
     .lw-split-grid .lw-feed-list.is-grid-view .lw-card-loc {display:flex !important;}
 }
+
+/* Hide List/Grid toggle on mobile and show live filtered item count instead */
+.lw-mob-count {display:none;}
+@media (max-width: 991.98px) {
+    .lw-view-toggle {display:none !important;}
+    .lw-mob-count {display:inline-flex !important;align-items:center;order:4;font-size:11.5px;font-weight:700;color:#030f27;white-space:nowrap;padding:0 4px;}
+}
