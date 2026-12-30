@@ -2331,6 +2331,44 @@
         syncMegaMenuWidth();
         $(window).on('resize.megaSync scroll.megaSync', syncMegaMenuWidth);
         $('.nav-bar .gn-mega-parent').on('mouseenter click', syncMegaMenuWidth);
+
+        // Compact Property Cards (Home): Short time next to category + Full-card click
+        function formatShortTime(raw) {
+            var s = $.trim(raw || '').toLowerCase();
+            if (!s) return '';
+            if (s.indexOf('today') !== -1 || s.indexOf('just') !== -1) return '1h';
+            if (s.indexOf('yesterday') !== -1) return '1d';
+            var m = s.match(/(\d+)\s*(min|minute|hr|hour|day|wk|week|mo|month|yr|year)/);
+            if (!m) return s.replace(/\s*ago\s*/g, '');
+            var n = m[1];
+            var u = m[2];
+            if (u.indexOf('min') === 0) return n + 'm';
+            if (u.indexOf('h') === 0) return n + 'h';
+            if (u.indexOf('d') === 0) return n + 'd';
+            if (u.indexOf('w') === 0) return n + 'w';
+            if (u.indexOf('mo') === 0) return n + 'mo';
+            if (u.indexOf('y') === 0) return n + 'y';
+            return n + u.charAt(0);
+        }
+        $('.property-card').each(function () {
+            var $card = $(this);
+            var $cat = $card.find('.property-category-tag');
+            var rawTime = $card.find('.property-meta').text();
+            var shortTime = formatShortTime(rawTime);
+            if ($cat.length && !$cat.parent().hasClass('property-cat-row')) {
+                var $row = $('<div class="property-cat-row"></div>');
+                $cat.before($row);
+                $row.append($cat);
+                if (shortTime) {
+                    $('<span class="property-time-short"></span>').text(shortTime).appendTo($row);
+                }
+            }
+        });
+        $(document).on('click', '.property-card', function (e) {
+            if ($(e.target).closest('a, button').length) return;
+            var href = $(this).find('.property-detail-link').attr('href') || $(this).find('.property-title a').attr('href');
+            if (href) window.location.href = href;
+        });
     });
     
 })(jQuery);
