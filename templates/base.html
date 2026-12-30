@@ -224,13 +224,10 @@
                                 <div class="nav-item dropdown gn-mega-parent">
                                     <a href="{% url 'portfolio' %}" class="nav-link dropdown-toggle {% if page_name == 'portfolio' %}active{% endif %}" data-toggle="dropdown">Listings</a>
                                     <div class="dropdown-menu gn-mega-menu">
-                                        <div class="gn-mega-top">
-                                            <span>Browse Listings</span>
-                                            <a href="{% url 'portfolio' %}" class="gn-mega-all">Explore All Listings <i class="fas fa-arrow-right"></i></a>
-                                        </div>
                                         <div class="gn-mega-grid">
                                             <div class="gn-mega-col">
                                                 <h4><a href="{% url 'portfolio' %}?category=house">Residential</a></h4>
+                                                <a href="{% url 'portfolio' %}?category=house">Explore All</a>
                                                 <a href="{% url 'portfolio' %}?filter=top&amp;category=house">Top Residential</a>
                                                 <a href="{% url 'portfolio' %}?filter=premium&amp;category=house">Premium Residential</a>
                                                 <a href="{% url 'portfolio' %}?filter=newest&amp;category=house">Newest Residential</a>
@@ -238,6 +235,7 @@
                                             </div>
                                             <div class="gn-mega-col">
                                                 <h4><a href="{% url 'portfolio' %}?category=land">Land &amp; Plots</a></h4>
+                                                <a href="{% url 'portfolio' %}?category=land">Explore All</a>
                                                 <a href="{% url 'portfolio' %}?filter=top&amp;category=land">Top Land &amp; Plots</a>
                                                 <a href="{% url 'portfolio' %}?filter=premium&amp;category=land">Premium Land &amp; Plots</a>
                                                 <a href="{% url 'portfolio' %}?filter=newest&amp;category=land">Newest Land &amp; Plots</a>
@@ -245,6 +243,7 @@
                                             </div>
                                             <div class="gn-mega-col">
                                                 <h4><a href="{% url 'portfolio' %}?category=commercial">Commercial</a></h4>
+                                                <a href="{% url 'portfolio' %}?category=commercial">Explore All</a>
                                                 <a href="{% url 'portfolio' %}?filter=top&amp;category=commercial">Top Commercial</a>
                                                 <a href="{% url 'portfolio' %}?filter=premium&amp;category=commercial">Premium Commercial</a>
                                                 <a href="{% url 'portfolio' %}?filter=newest&amp;category=commercial">Newest Commercial</a>
@@ -252,6 +251,7 @@
                                             </div>
                                             <div class="gn-mega-col">
                                                 <h4><a href="{% url 'portfolio' %}?category=apartment">Apartments &amp; Rentals</a></h4>
+                                                <a href="{% url 'portfolio' %}?category=apartment">Explore All</a>
                                                 <a href="{% url 'portfolio' %}?filter=top&amp;category=apartment">Top Apartments</a>
                                                 <a href="{% url 'portfolio' %}?filter=premium&amp;category=apartment">Premium Apartments</a>
                                                 <a href="{% url 'portfolio' %}?filter=newest&amp;category=apartment">Newest Apartments</a>
@@ -263,13 +263,10 @@
                                 <div class="nav-item dropdown gn-mega-parent">
                                     <a href="{% url 'portfolio' %}?type=sale" class="nav-link dropdown-toggle" data-toggle="dropdown">For Sale</a>
                                     <div class="dropdown-menu gn-mega-menu">
-                                        <div class="gn-mega-top">
-                                            <span>Properties For Sale</span>
-                                            <a href="{% url 'portfolio' %}?type=sale" class="gn-mega-all">Explore All For Sale <i class="fas fa-arrow-right"></i></a>
-                                        </div>
                                         <div class="gn-mega-grid">
                                             <div class="gn-mega-col">
                                                 <h4><a href="{% url 'portfolio' %}?type=sale&amp;category=house">Residential</a></h4>
+                                                <a href="{% url 'portfolio' %}?type=sale&amp;category=house">Explore All</a>
                                                 <a href="{% url 'portfolio' %}?type=sale&amp;category=house">House For Sale</a>
                                                 <a href="{% url 'portfolio' %}?type=sale&amp;category=house">Bungalow / Villa</a>
                                                 <a href="{% url 'portfolio' %}?type=sale&amp;category=apartment">Apartment / Flat</a>
@@ -278,6 +275,7 @@
                                             </div>
                                             <div class="gn-mega-col">
                                                 <h4><a href="{% url 'portfolio' %}?type=sale&amp;category=land">Land &amp; Plots</a></h4>
+                                                <a href="{% url 'portfolio' %}?type=sale&amp;category=land">Explore All</a>
                                                 <a href="{% url 'portfolio' %}?type=sale&amp;category=land">Residential Plot</a>
                                                 <a href="{% url 'portfolio' %}?type=sale&amp;category=land">Commercial Land</a>
                                                 <a href="{% url 'portfolio' %}?type=sale&amp;category=land">Agricultural Land</a>
@@ -285,6 +283,7 @@
                                             </div>
                                             <div class="gn-mega-col">
                                                 <h4><a href="{% url 'portfolio' %}?type=sale&amp;category=commercial">Commercial</a></h4>
+                                                <a href="{% url 'portfolio' %}?type=sale&amp;category=commercial">Explore All</a>
                                                 <a href="{% url 'portfolio' %}?type=sale&amp;category=commercial">Commercial Building</a>
                                                 <a href="{% url 'portfolio' %}?type=sale&amp;category=office">Office Space</a>
                                                 <a href="{% url 'portfolio' %}?type=sale&amp;category=shop">Shutter &amp; Shop</a>
@@ -292,6 +291,7 @@
                                             </div>
                                             <div class="gn-mega-col">
                                                 <h4><a href="{% url 'portfolio' %}?type=sale&amp;category=commercial">Hospitality &amp; Other</a></h4>
+                                                <a href="{% url 'portfolio' %}?type=sale&amp;category=commercial">Explore All</a>
                                                 <a href="{% url 'portfolio' %}?type=sale&amp;category=commercial">Hotel / Resort</a>
                                                 <a href="{% url 'portfolio' %}?type=sale&amp;category=commercial">Guest House</a>
                                                 <a href="{% url 'portfolio' %}?type=sale&amp;category=commercial">School / College</a>
@@ -303,13 +303,10 @@
                                 <div class="nav-item dropdown gn-mega-parent">
                                     <a href="{% url 'portfolio' %}?type=rent" class="nav-link dropdown-toggle" data-toggle="dropdown">For Rent</a>
                                     <div class="dropdown-menu gn-mega-menu">
-                                        <div class="gn-mega-top">
-                                            <span>Properties For Rent</span>
-                                            <a href="{% url 'portfolio' %}?type=rent" class="gn-mega-all">Explore All For Rent <i class="fas fa-arrow-right"></i></a>
-                                        </div>
                                         <div class="gn-mega-grid">
                                             <div class="gn-mega-col">
                                                 <h4><a href="{% url 'portfolio' %}?type=rent&amp;category=apartment">Residential</a></h4>
+                                                <a href="{% url 'portfolio' %}?type=rent&amp;category=apartment">Explore All</a>
                                                 <a href="{% url 'portfolio' %}?type=rent&amp;category=apartment">Flats / Apartments</a>
                                                 <a href="{% url 'portfolio' %}?type=rent&amp;category=house">Houses For Rent</a>
                                                 <a href="{% url 'portfolio' %}?type=rent&amp;category=apartment">Studio / 1 BHK</a>
@@ -318,6 +315,7 @@
                                             </div>
                                             <div class="gn-mega-col">
                                                 <h4><a href="{% url 'portfolio' %}?type=rent&amp;category=commercial">Commercial</a></h4>
+                                                <a href="{% url 'portfolio' %}?type=rent&amp;category=commercial">Explore All</a>
                                                 <a href="{% url 'portfolio' %}?type=rent&amp;category=office">Office Space</a>
                                                 <a href="{% url 'portfolio' %}?type=rent&amp;category=shop">Shutter &amp; Shop Space</a>
                                                 <a href="{% url 'portfolio' %}?type=rent&amp;category=commercial">Commercial Building</a>
@@ -326,12 +324,14 @@
                                             </div>
                                             <div class="gn-mega-col">
                                                 <h4><a href="{% url 'portfolio' %}?type=rent&amp;category=land">Land &amp; Lease</a></h4>
+                                                <a href="{% url 'portfolio' %}?type=rent&amp;category=land">Explore All</a>
                                                 <a href="{% url 'portfolio' %}?type=rent&amp;category=land">Land For Lease</a>
                                                 <a href="{% url 'portfolio' %}?type=rent&amp;category=land">Commercial Plot Lease</a>
                                                 <a href="{% url 'portfolio' %}?type=rent&amp;category=land">Agricultural Lease</a>
                                             </div>
                                             <div class="gn-mega-col">
                                                 <h4><a href="{% url 'portfolio' %}?type=rent&amp;category=commercial">Hospitality &amp; Living</a></h4>
+                                                <a href="{% url 'portfolio' %}?type=rent&amp;category=commercial">Explore All</a>
                                                 <a href="{% url 'portfolio' %}?type=rent&amp;category=apartment">Hostel / PG</a>
                                                 <a href="{% url 'portfolio' %}?type=rent&amp;category=commercial">Guest House</a>
                                                 <a href="{% url 'portfolio' %}?type=rent&amp;category=commercial">Restaurant / Cafe Space</a>
