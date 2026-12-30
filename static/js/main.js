@@ -240,30 +240,42 @@
 
         // Select2 for Location (searchable) & Maximum Budget (searchable + custom number typing)
         if ($.fn.select2) {
-            $('.js-location-select').select2({
-                width: '100%',
-                placeholder: 'Select Location',
-                allowClear: true,
-                dropdownCssClass: 'hero-select2-dropdown'
+            $('.js-location-select').each(function () {
+                var $el = $(this);
+                var $parent = $el.closest('.hero-search-field');
+                $el.select2({
+                    width: '100%',
+                    dropdownAutoWidth: false,
+                    dropdownParent: $parent.length ? $parent : $(document.body),
+                    placeholder: 'Select Location',
+                    allowClear: true,
+                    dropdownCssClass: 'hero-select2-dropdown'
+                });
             });
 
-            $('.js-budget-select').select2({
-                width: '100%',
-                placeholder: 'Select or Type Budget',
-                allowClear: true,
-                tags: true,
-                dropdownCssClass: 'hero-select2-dropdown',
-                createTag: function (params) {
-                    var term = $.trim(params.term);
-                    if (term === '') {
-                        return null;
+            $('.js-budget-select').each(function () {
+                var $el = $(this);
+                var $parent = $el.closest('.hero-search-field');
+                $el.select2({
+                    width: '100%',
+                    dropdownAutoWidth: false,
+                    dropdownParent: $parent.length ? $parent : $(document.body),
+                    placeholder: 'Select or Type Budget',
+                    allowClear: true,
+                    tags: true,
+                    dropdownCssClass: 'hero-select2-dropdown',
+                    createTag: function (params) {
+                        var term = $.trim(params.term);
+                        if (term === '') {
+                            return null;
+                        }
+                        return {
+                            id: term,
+                            text: term,
+                            newTag: true
+                        };
                     }
-                    return {
-                        id: term,
-                        text: term,
-                        newTag: true
-                    };
-                }
+                });
             });
         }
 

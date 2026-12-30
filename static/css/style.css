@@ -2284,7 +2284,7 @@ a:focus {
 .hero-property-search {position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:4;width:min(92%, 960px);background:rgba(15, 18, 22, 0.72);backdrop-filter:blur(8px);padding:20px 26px;text-align:left;border-radius:3px;}
 .hero-search-title {margin:0 0 16px 0;padding-left:10px;border-left:2px solid #ffffff;color:#ffffff;font-size:20px;font-weight:400;letter-spacing:1px;line-height:1.15;text-transform:uppercase;}
 .hero-search-form {display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:20px;align-items:end;}
-.hero-search-field {display:flex;flex-direction:column;min-width:0;}
+.hero-search-field {display:flex;flex-direction:column;min-width:0;position:relative;}
 .hero-search-field label {margin:0 0 6px 0;color:#ffffff;font-size:12.5px;font-weight:500;}
 .hero-search-field select {width:100%;height:38px;padding:0 28px 4px 10px;border:none;border-bottom:1px solid rgba(255, 255, 255, 0.45);background:transparent;color:rgba(255, 255, 255, 0.88);font-size:13.5px;outline:none;cursor:pointer;transition:border-color 0.2s ease;}
 .hero-search-field select:focus {border-bottom-color:#fdbe33;}
@@ -3623,5 +3623,27 @@ body {overflow-x:hidden;overflow-x:clip;max-width:100%;width:100%;}
     .hero-type-cursor {margin-left:-4px;}
 }
 
+/* Prevent mobile auto-zoom & horizontal shake on Select2 search / dropdowns */
+.select2-dropdown.hero-select2-dropdown {max-width:calc(100vw - 24px) !important;box-sizing:border-box;}
+.select2-dropdown.hero-select2-dropdown .select2-search__field {font-size:16px !important;width:100% !important;box-sizing:border-box;}
+@media (max-width: 767.98px) {
+    .hero-search-field select,
+    .hero-search-field .select2-container--default .select2-selection--single .select2-selection__rendered {font-size:16px !important;}
+    .hero-search-field .select2-container {width:100% !important;max-width:100% !important;}
+    .select2-container--open .select2-dropdown {max-width:100% !important;box-sizing:border-box;}
+    .lw-select2-search {font-size:16px !important;}
+}
 /* Show only first 6 locations in Explore by Location; click View All to see more */
 .service-locations .service-location-grid > :nth-child(n+7) {display:none !important;}
+
+/* ===== Mobile Expanded Navbar: Horizontal Wrap Layout ===== */
+@media (max-width: 991.98px) {
+    .nav-bar .navbar-collapse {width:100%;padding-top:8px;border-top:1px solid rgba(255, 255, 255, 0.12);margin-top:6px;}
+    .nav-bar .navbar-nav {display:flex !important;flex-direction:row !important;flex-wrap:wrap !important;align-items:center !important;justify-content:center !important;gap:4px 8px;width:100%;}
+    .nav-bar .navbar-nav > .nav-item {display:inline-flex;align-items:center;flex-direction:column;}
+    .nav-bar .navbar-nav .nav-link {padding:5px 8px !important;font-size:12px !important;white-space:nowrap;}
+    .nav-bar .navbar-collapse .ml-auto.navbar-actions {display:flex;justify-content:center;margin-top:8px !important;padding-top:8px;border-top:1px solid rgba(255, 255, 255, 0.08);width:100%;}
+    .nav-bar .navbar-nav .dropdown-menu {width:100%;position:static;}
+    .nav-bar .navbar-nav .gn-mega-parent.show {width:100%;}
+    .nav-bar .navbar-nav .gn-mega-parent.show > .gn-mega-menu {width:100%;margin-top:6px;}
+}
