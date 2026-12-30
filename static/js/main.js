@@ -2506,6 +2506,13 @@
                     $('<span class="property-time-short"></span>').text(shortTime).appendTo($row);
                 }
             }
+            // On mobile, move price into body right under category row to match /portfolio/ card design 1:1
+            if (window.matchMedia('(max-width: 575.98px)').matches) {
+                var $price = $card.find('.property-card-media .property-price');
+                if ($price.length && $card.find('.property-cat-row').length) {
+                    $price.addClass('is-mob-inline-price').insertAfter($card.find('.property-cat-row'));
+                }
+            }
         });
         $(document).on('click', '.property-card', function (e) {
             if ($(e.target).closest('a, button').length) return;
