@@ -3839,3 +3839,12 @@ body {overflow-x:hidden;overflow-x:clip;max-width:100%;width:100%;}
     .property-card .property-specs i,
     .lw-icon-specs i {font-size:8.5px !important;width:auto !important;color:#030f27 !important;opacity:0.85 !important;}
 }
+
+/* ===== Mobile-Only Single-Row Horizontal Slider for All 7 Category Boxes Below Hero ===== */
+@media (max-width: 767.98px) {
+    .feature-categories .feature-category-grid {display:flex !important;flex-direction:row !important;flex-wrap:nowrap !important;overflow-x:auto !important;-webkit-overflow-scrolling:touch;scrollbar-width:none;scroll-snap-type:x proximity;gap:0 !important;}
+    .feature-categories .feature-category-grid::-webkit-scrollbar {display:none;}
+    .feature-categories .feature-category-box {flex:0 0 112px !important;min-height:92px !important;padding:10px 8px !important;scroll-snap-align:start;display:flex !important;}
+    .feature-categories .feature-category-box:nth-child(7) {display:flex !important;}
+    .feature-categories .feature-category-box h3 {font-size:10.5px !important;line-height:1.25 !important;}
+}
