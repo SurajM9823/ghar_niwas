@@ -3424,3 +3424,31 @@ body {overflow-x:clip;max-width:100%;}
     .hero-property-search {padding:16px 14px;}
     .hero-search-title {font-size:17px;}
 }
+
+/* ===== Unified Minimal Palette: Black/Navy (#030f27) + White (#ffffff) + Gold (#fdbe33) ===== */
+.ad-tag-hot,
+.badge-rent,
+.lw-badge-newest,
+.ab-badge-sold {background:#030f27 !important;color:#ffffff !important;}
+.ad-tag-live {background:#ffffff !important;color:#030f27 !important;}
+.journal-featured-badge,
+.ab-badge-leased {background:#fdbe33 !important;color:#030f27 !important;}
+.lw-avail-tag,
+.pd-badge-verified {background:#ffffff !important;color:#030f27 !important;}
+.pd-badge-sm {background:#030f27 !important;color:#fdbe33 !important;}
+.pd-inline-badges .pd-badge-verified {background:#f7f8fb !important;color:#030f27 !important;}
+.pd-amen-pills span i,
+.pd-icon-btn-flat.is-saved,
+.lw-fav-btn.is-saved {color:#c78a09 !important;border-color:#c78a09;}
+.lw-card-badge,
+.property-badge {border:none;}
+.pd-status-pill {background:#030f27 !important;color:#ffffff !important;}
+.pd-badge-top {background:#fdbe33 !important;color:#030f27 !important;}
+.pd-type-pill i,
+.pd-qspec > i,
+.pd-furn-item i,
+.pd-amen-block h3 i,
+.pd-lm-icon {color:#030f27 !important;background:rgba(3, 15, 39, 0.06) !important;}
+.pd-type-pill i,
+.pd-amen-block h3 i {background:transparent !important;}
+.pd-map-center-pin i {color:#030f27 !important;}
