@@ -2429,6 +2429,43 @@
             });
         }
 
+        // Hero Video borderless vertical-line typing & reverse effect
+        var $heroTypeEl = $('#heroTypeText');
+        if ($heroTypeEl.length) {
+            var heroLines = [
+                'Find your best property match effortlessly',
+                'Search homes, apartments & plots with AI',
+                'Get notified instantly on matching listings',
+                'Compare top properties side by side',
+                'Schedule site visits in just one tap',
+                'Explore verified locations across Nepal'
+            ];
+            var hIdx = 0, hcIdx = 0, hDeleting = false;
+            (function heroTypeTick() {
+                var full = heroLines[hIdx];
+                if (!hDeleting) {
+                    hcIdx++;
+                    $heroTypeEl.text(full.slice(0, hcIdx));
+                    if (hcIdx >= full.length) {
+                        hDeleting = true;
+                        setTimeout(heroTypeTick, 1750);
+                        return;
+                    }
+                    setTimeout(heroTypeTick, 46);
+                } else {
+                    hcIdx--;
+                    $heroTypeEl.text(full.slice(0, hcIdx));
+                    if (hcIdx <= 0) {
+                        hDeleting = false;
+                        hIdx = (hIdx + 1) % heroLines.length;
+                        setTimeout(heroTypeTick, 350);
+                        return;
+                    }
+                    setTimeout(heroTypeTick, 24);
+                }
+            })();
+        }
+
         // Useful Collections: show first 10 only + Load More button
         var $ucGrid = $('.useful-collections-grid');
         if ($ucGrid.length) {
