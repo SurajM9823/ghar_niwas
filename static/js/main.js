@@ -2380,25 +2380,40 @@
         $(window).on('resize.megaSync scroll.megaSync', syncMegaMenuWidth);
         $('.nav-bar .gn-mega-parent').on('mouseenter click', syncMegaMenuWidth);
 
-        // Mobile mega-menu: position cleanly below navbar so horizontal-scroll row never clips it
-        $(document).on('shown.bs.dropdown', '.nav-bar .gn-mega-parent', function () {
+        // Mobile mega-menu: render inside dedicated host right below scrollable navbar-nav (never clipped)
+        var $mobHost = $('<div id="mobMegaHost" class="mob-mega-host"></div>');
+        var $navCollapse = $('#navbarCollapse');
+        if ($navCollapse.length) {
+            $navCollapse.children('.navbar-nav').after($mobHost);
+        }
+        var $activeMobTrigger = null;
+        $('.nav-bar .gn-mega-parent > a.dropdown-toggle').on('click', function (e) {
             if (window.innerWidth >= 992) return;
-            var navbarEl = document.querySelector('.nav-bar .navbar');
-            var $menu = $(this).children('.gn-mega-menu');
-            if (!navbarEl || !$menu.length) return;
-            var topPx = Math.round(navbarEl.getBoundingClientRect().bottom);
-            $menu.css({
-                position: 'fixed',
-                left: 0,
-                right: 0,
-                top: topPx + 'px',
-                width: '100vw',
-                maxWidth: '100vw',
-                zIndex: 1040
-            });
-        }).on('hidden.bs.dropdown', '.nav-bar .gn-mega-parent', function () {
-            if (window.innerWidth >= 992) return;
-            $(this).children('.gn-mega-menu').attr('style', '');
+            e.preventDefault();
+            e.stopPropagation();
+            var $trigger = $(this);
+            var $parent = $trigger.parent('.gn-mega-parent');
+            var $menu = $parent.children('.gn-mega-menu');
+            var sameOpen = $activeMobTrigger && $activeMobTrigger[0] === this && $mobHost.hasClass('is-open');
+
+            $('.nav-bar .gn-mega-parent').removeClass('show');
+            $('.nav-bar .gn-mega-parent > a.dropdown-toggle').attr('aria-expanded', 'false');
+            $mobHost.empty().removeClass('is-open');
+
+            if (sameOpen) {
+                $activeMobTrigger = null;
+                return;
+            }
+            $activeMobTrigger = $trigger;
+            $parent.addClass('show');
+            $trigger.attr('aria-expanded', 'true');
+            var $clone = $menu.clone(false).removeClass('dropdown-menu').addClass('mob-mega-inner').show();
+            $mobHost.append($clone).addClass('is-open');
+        });
+        $('#navbarCollapse').on('hidden.bs.collapse', function () {
+            $mobHost.empty().removeClass('is-open');
+            $('.nav-bar .gn-mega-parent').removeClass('show');
+            $activeMobTrigger = null;
         });
 
         // Compact Property Cards (Home): Short time next to category + Full-card click
