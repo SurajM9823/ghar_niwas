@@ -3504,9 +3504,9 @@ body {overflow-x:hidden;overflow-x:clip;max-width:100%;width:100%;}
 .bumper-slide.is-entering {display:block;opacity:0;transform:translateX(22px);}
 .bumper-slide.is-leaving {display:block;opacity:0;transform:translateX(-22px);pointer-events:none;}
 @media (max-width: 767.98px) {
-    .video.video-bumper-section .container-fluid {padding-left:6px !important;padding-right:6px !important;}
+    .video.video-bumper-section .container-fluid {padding-left:10px !important;padding-right:10px !important;}
     .bumper-carousel-wrap {padding:0 !important;}
-    .bumper-card {padding:10px 0 !important;}
+    .bumper-card {padding:10px 4px !important;}
     .bumper-two-col-grid .bumper-card:nth-child(n+2) {display:none !important;}
     .bumper-prev,.bumper-next {display:none !important;}
 }
