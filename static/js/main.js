@@ -2380,6 +2380,27 @@
         $(window).on('resize.megaSync scroll.megaSync', syncMegaMenuWidth);
         $('.nav-bar .gn-mega-parent').on('mouseenter click', syncMegaMenuWidth);
 
+        // Mobile mega-menu: position cleanly below navbar so horizontal-scroll row never clips it
+        $(document).on('shown.bs.dropdown', '.nav-bar .gn-mega-parent', function () {
+            if (window.innerWidth >= 992) return;
+            var navbarEl = document.querySelector('.nav-bar .navbar');
+            var $menu = $(this).children('.gn-mega-menu');
+            if (!navbarEl || !$menu.length) return;
+            var topPx = Math.round(navbarEl.getBoundingClientRect().bottom);
+            $menu.css({
+                position: 'fixed',
+                left: 0,
+                right: 0,
+                top: topPx + 'px',
+                width: '100vw',
+                maxWidth: '100vw',
+                zIndex: 1040
+            });
+        }).on('hidden.bs.dropdown', '.nav-bar .gn-mega-parent', function () {
+            if (window.innerWidth >= 992) return;
+            $(this).children('.gn-mega-menu').attr('style', '');
+        });
+
         // Compact Property Cards (Home): Short time next to category + Full-card click
         function formatShortTime(raw) {
             var s = $.trim(raw || '').toLowerCase();
