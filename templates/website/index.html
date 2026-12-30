@@ -92,11 +92,9 @@
                             <label for="hero-budget">Maximum Budget</label>
                             <select id="hero-budget" name="budget" class="js-budget-select">
                                 <option value="">Select or Type Budget</option>
-                                <option value="50l">Up to 50 Lakhs</option>
-                                <option value="1cr">Up to 1 Crore</option>
-                                <option value="2cr">Up to 2 Crore</option>
-                                <option value="5cr">Up to 5 Crore</option>
-                                <option value="5cr+">5 Crore+</option>
+                                {% for val, label in MAX_BUDGET_PRESETS %}
+                                <option value="{{ val }}">Up to {{ label }}</option>
+                                {% endfor %}
                             </select>
                         </div>
                         <button type="submit" class="hero-search-submit">Search</button>

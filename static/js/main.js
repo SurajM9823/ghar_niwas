@@ -738,6 +738,13 @@
                 furnishing: 'all',
                 rooms: 'all',
                 commute: 'all',
+                facing: 'all',
+                roadType: 'all',
+                possession: 'all',
+                water: 'all',
+                ownership: 'all',
+                structure: 'all',
+                sizeUnit: 'sqft',
                 minBudget: '',
                 maxBudget: '',
                 minSize: '',
@@ -1137,6 +1144,18 @@
                 $('#lwRoomsTrigger .lw-select2-value').text(roomLabel);
                 var $commOpt = $('#lwCommuteOptions .lw-select2-option').removeClass('is-selected').filter('[data-val="' + state.commute + '"]').addClass('is-selected');
                 $('#lwCommuteTrigger .lw-select2-value').text($commOpt.length ? $commOpt.text() : 'Any Commute');
+                [
+                    ['#lwFacingOptions', '#lwFacingTrigger', state.facing, 'Any Facing'],
+                    ['#lwRoadTypeOptions', '#lwRoadTypeTrigger', state.roadType, 'Any Road Type'],
+                    ['#lwPossessionOptions', '#lwPossessionTrigger', state.possession, 'Any Status'],
+                    ['#lwWaterOptions', '#lwWaterTrigger', state.water, 'Any Water Supply'],
+                    ['#lwOwnershipOptions', '#lwOwnershipTrigger', state.ownership, 'Any Ownership'],
+                    ['#lwStructureOptions', '#lwStructureTrigger', state.structure, 'Any Structure']
+                ].forEach(function (cfg) {
+                    var $opt = $(cfg[0] + ' .lw-select2-option').removeClass('is-selected').filter('[data-val="' + cfg[2] + '"]').addClass('is-selected');
+                    $(cfg[1] + ' .lw-select2-value').text($opt.length ? $opt.text() : cfg[3]);
+                });
+                $('#lwSizeUnit').val(state.sizeUnit || 'sqft');
                 $('#lwKeywordInput').val(state.query);
                 $('#lwAiClearBtn').toggleClass('d-none', !state.query);
                 $('#lwMinBudget').val(state.minBudget);
@@ -1160,6 +1179,12 @@
                 if (state.furnishing !== 'all') chips.push({ key: 'furnishing', label: 'Furnishing: ' + state.furnishing });
                 if (state.rooms !== 'all') chips.push({ key: 'rooms', label: 'Bedrooms: ' + state.rooms });
                 if (state.commute !== 'all') chips.push({ key: 'commute', label: 'Commute: ' + state.commute });
+                if (state.facing !== 'all') chips.push({ key: 'facing', label: 'Facing: ' + state.facing.replace('_', '-') });
+                if (state.roadType !== 'all') chips.push({ key: 'roadType', label: 'Road: ' + state.roadType.replace('_', ' ') });
+                if (state.possession !== 'all') chips.push({ key: 'possession', label: 'Status: ' + state.possession.replace('_', ' ') });
+                if (state.water !== 'all') chips.push({ key: 'water', label: 'Water: ' + state.water.replace('_', ' ') });
+                if (state.ownership !== 'all') chips.push({ key: 'ownership', label: 'Ownership: ' + state.ownership });
+                if (state.structure !== 'all') chips.push({ key: 'structure', label: 'Structure: ' + state.structure.replace('_', ' ') });
                 if (state.minBudget || state.maxBudget) chips.push({ key: 'budget', label: 'Budget Range' });
                 if (state.minSize || state.maxSize) chips.push({ key: 'size', label: 'Size Range' });
                 if (state.query) chips.push({ key: 'query', label: 'Search: "' + state.query + '"' });
@@ -1457,7 +1482,15 @@
                             }
                         }
 
-                        if (okIntent && okMainCat && okCat && okLoc && okPalika && okLocality && okFurn && okBudget && okSize && okRooms && okCommute && okAmenities && okQuery) {
+                        var okExtraSpecs =
+                            (state.facing === 'all' || textLower.indexOf(state.facing.replace('_', '-')) !== -1 || textLower.indexOf(state.facing.replace('_', ' ')) !== -1) &&
+                            (state.roadType === 'all' || textLower.indexOf(state.roadType.replace('_', ' ')) !== -1 || (state.roadType === 'pitched' && textLower.indexOf('blacktop') !== -1)) &&
+                            (state.possession === 'all' || textLower.indexOf(state.possession.replace('_', ' ')) !== -1 || (state.possession === 'immediate' && textLower.indexOf('ready') !== -1)) &&
+                            (state.water === 'all' || textLower.indexOf(state.water.replace('_', ' ')) !== -1 || (state.water === 'municipal_reserve' && textLower.indexOf('water') !== -1)) &&
+                            (state.ownership === 'all' || (state.ownership === 'individual' && (textLower.indexOf('lalpurja') !== -1 || textLower.indexOf('clear title') !== -1)) || textLower.indexOf(state.ownership) !== -1) &&
+                            (state.structure === 'all' || textLower.indexOf(state.structure.replace('_', ' ')) !== -1 || (state.structure === 'rcc_pillar' && textLower.indexOf('rcc') !== -1));
+
+                        if (okIntent && okMainCat && okCat && okLoc && okPalika && okLocality && okFurn && okBudget && okSize && okRooms && okCommute && okExtraSpecs && okAmenities && okQuery) {
                             $c.show();
                             visibleCount++;
                         } else {
@@ -1851,6 +1884,34 @@
                 state.commute = val;
                 applyListings();
             });
+            initSelect2('#lwFacingSelect2', '#lwFacingTrigger', '#lwFacingDropdown', '#lwFacingSearch', '#lwFacingOptions', function (val) {
+                state.facing = val;
+                applyListings();
+            });
+            initSelect2('#lwRoadTypeSelect2', '#lwRoadTypeTrigger', '#lwRoadTypeDropdown', '#lwRoadTypeSearch', '#lwRoadTypeOptions', function (val) {
+                state.roadType = val;
+                applyListings();
+            });
+            initSelect2('#lwPossessionSelect2', '#lwPossessionTrigger', '#lwPossessionDropdown', '#lwPossessionSearch', '#lwPossessionOptions', function (val) {
+                state.possession = val;
+                applyListings();
+            });
+            initSelect2('#lwWaterSelect2', '#lwWaterTrigger', '#lwWaterDropdown', '#lwWaterSearch', '#lwWaterOptions', function (val) {
+                state.water = val;
+                applyListings();
+            });
+            initSelect2('#lwOwnershipSelect2', '#lwOwnershipTrigger', '#lwOwnershipDropdown', '#lwOwnershipSearch', '#lwOwnershipOptions', function (val) {
+                state.ownership = val;
+                applyListings();
+            });
+            initSelect2('#lwStructureSelect2', '#lwStructureTrigger', '#lwStructureDropdown', '#lwStructureSearch', '#lwStructureOptions', function (val) {
+                state.structure = val;
+                applyListings();
+            });
+            $('#lwSizeUnit').on('change', function () {
+                state.sizeUnit = $(this).val() || 'sqft';
+                applyListings();
+            });
 
             var radTimer = null;
             $('#lwRadiusSlider').on('input', function () {
@@ -2057,7 +2118,7 @@
             });
 
             function resetAllListings() {
-                state = { intent: 'all', mainCategory: 'all', category: 'all', location: 'all', palika: 'all', locality: 'all', radius: 0, mapLocation: '', furnishing: 'all', rooms: 'all', commute: 'all', minBudget: '', maxBudget: '', minSize: '', maxSize: '', query: '', amenities: {} };
+                state = { intent: 'all', mainCategory: 'all', category: 'all', location: 'all', palika: 'all', locality: 'all', radius: 0, mapLocation: '', furnishing: 'all', rooms: 'all', commute: 'all', facing: 'all', roadType: 'all', possession: 'all', water: 'all', ownership: 'all', structure: 'all', sizeUnit: 'sqft', minBudget: '', maxBudget: '', minSize: '', maxSize: '', query: '', amenities: {} };
                 populatePropertyTypes('all');
                 populatePalikas('all');
                 updateAmenityVisibility('all');

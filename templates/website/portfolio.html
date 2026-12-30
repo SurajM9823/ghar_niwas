@@ -157,10 +157,15 @@
                                 <div id="lwBudgetHint" class="lw-budget-hint" aria-live="polite"></div>
                             </div>
                             <div class="lw-drawer-section">
-                                <label>Size (Sq.Ft.)</label>
-                                <div class="lw-range-inputs">
+                                <label>Size</label>
+                                <div class="lw-range-inputs" style="grid-template-columns:1fr 1fr auto;">
                                     <input type="number" id="lwMinSize" class="lw-range-input" placeholder="Min" min="0">
                                     <input type="number" id="lwMaxSize" class="lw-range-input" placeholder="Max" min="0">
+                                    <select id="lwSizeUnit" class="lw-range-select" aria-label="Area Unit" style="width:auto;min-width:76px;">
+                                        {% for val, label in AREA_UNITS %}
+                                        <option value="{{ val }}"{% if val == 'sqft' %} selected{% endif %}>{{ label }}</option>
+                                        {% endfor %}
+                                    </select>
                                 </div>
                             </div>
                             <div class="lw-drawer-section">
@@ -332,6 +337,126 @@
                                         <ul class="lw-select2-options" id="lwCommuteOptions" role="listbox">
                                             <li class="lw-select2-option is-selected" data-val="all" role="option">Any Commute</li>
                                             {% for val, label in COMMUTE_OPTIONS %}
+                                            <li class="lw-select2-option" data-val="{{ val }}" role="option">{{ label }}</li>
+                                            {% endfor %}
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="lw-drawer-section">
+                                <label>Facing</label>
+                                <div class="lw-select2" id="lwFacingSelect2">
+                                    <button type="button" class="lw-select2-trigger" id="lwFacingTrigger" aria-expanded="false">
+                                        <span class="lw-select2-value">Any Facing</span>
+                                        <i class="fas fa-chevron-down lw-select2-arrow"></i>
+                                    </button>
+                                    <div class="lw-select2-dropdown d-none" id="lwFacingDropdown">
+                                        <div class="lw-select2-search-wrap">
+                                            <input type="search" id="lwFacingSearch" class="lw-select2-search" placeholder="Search facing...">
+                                        </div>
+                                        <ul class="lw-select2-options" id="lwFacingOptions" role="listbox">
+                                            <li class="lw-select2-option is-selected" data-val="all" role="option">Any Facing</li>
+                                            {% for val, label in PROPERTY_FACINGS %}
+                                            <li class="lw-select2-option" data-val="{{ val }}" role="option">{{ label }}</li>
+                                            {% endfor %}
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="lw-drawer-section">
+                                <label>Road Access Type</label>
+                                <div class="lw-select2" id="lwRoadTypeSelect2">
+                                    <button type="button" class="lw-select2-trigger" id="lwRoadTypeTrigger" aria-expanded="false">
+                                        <span class="lw-select2-value">Any Road Type</span>
+                                        <i class="fas fa-chevron-down lw-select2-arrow"></i>
+                                    </button>
+                                    <div class="lw-select2-dropdown d-none" id="lwRoadTypeDropdown">
+                                        <div class="lw-select2-search-wrap">
+                                            <input type="search" id="lwRoadTypeSearch" class="lw-select2-search" placeholder="Search road type...">
+                                        </div>
+                                        <ul class="lw-select2-options" id="lwRoadTypeOptions" role="listbox">
+                                            <li class="lw-select2-option is-selected" data-val="all" role="option">Any Road Type</li>
+                                            {% for val, label in ROAD_ACCESS_TYPES %}
+                                            <li class="lw-select2-option" data-val="{{ val }}" role="option">{{ label }}</li>
+                                            {% endfor %}
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="lw-drawer-section">
+                                <label>Possession Status</label>
+                                <div class="lw-select2" id="lwPossessionSelect2">
+                                    <button type="button" class="lw-select2-trigger" id="lwPossessionTrigger" aria-expanded="false">
+                                        <span class="lw-select2-value">Any Status</span>
+                                        <i class="fas fa-chevron-down lw-select2-arrow"></i>
+                                    </button>
+                                    <div class="lw-select2-dropdown d-none" id="lwPossessionDropdown">
+                                        <div class="lw-select2-search-wrap">
+                                            <input type="search" id="lwPossessionSearch" class="lw-select2-search" placeholder="Search status...">
+                                        </div>
+                                        <ul class="lw-select2-options" id="lwPossessionOptions" role="listbox">
+                                            <li class="lw-select2-option is-selected" data-val="all" role="option">Any Status</li>
+                                            {% for val, label in POSSESSION_STATUS_OPTIONS %}
+                                            <li class="lw-select2-option" data-val="{{ val }}" role="option">{{ label }}</li>
+                                            {% endfor %}
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="lw-drawer-section">
+                                <label>Water Supply</label>
+                                <div class="lw-select2" id="lwWaterSelect2">
+                                    <button type="button" class="lw-select2-trigger" id="lwWaterTrigger" aria-expanded="false">
+                                        <span class="lw-select2-value">Any Water Supply</span>
+                                        <i class="fas fa-chevron-down lw-select2-arrow"></i>
+                                    </button>
+                                    <div class="lw-select2-dropdown d-none" id="lwWaterDropdown">
+                                        <div class="lw-select2-search-wrap">
+                                            <input type="search" id="lwWaterSearch" class="lw-select2-search" placeholder="Search water supply...">
+                                        </div>
+                                        <ul class="lw-select2-options" id="lwWaterOptions" role="listbox">
+                                            <li class="lw-select2-option is-selected" data-val="all" role="option">Any Water Supply</li>
+                                            {% for val, label in WATER_SUPPLY_OPTIONS %}
+                                            <li class="lw-select2-option" data-val="{{ val }}" role="option">{{ label }}</li>
+                                            {% endfor %}
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="lw-drawer-section">
+                                <label>Ownership Type</label>
+                                <div class="lw-select2" id="lwOwnershipSelect2">
+                                    <button type="button" class="lw-select2-trigger" id="lwOwnershipTrigger" aria-expanded="false">
+                                        <span class="lw-select2-value">Any Ownership</span>
+                                        <i class="fas fa-chevron-down lw-select2-arrow"></i>
+                                    </button>
+                                    <div class="lw-select2-dropdown d-none" id="lwOwnershipDropdown">
+                                        <div class="lw-select2-search-wrap">
+                                            <input type="search" id="lwOwnershipSearch" class="lw-select2-search" placeholder="Search ownership...">
+                                        </div>
+                                        <ul class="lw-select2-options" id="lwOwnershipOptions" role="listbox">
+                                            <li class="lw-select2-option is-selected" data-val="all" role="option">Any Ownership</li>
+                                            {% for val, label in OWNERSHIP_TYPES %}
+                                            <li class="lw-select2-option" data-val="{{ val }}" role="option">{{ label }}</li>
+                                            {% endfor %}
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="lw-drawer-section">
+                                <label>Building Structure</label>
+                                <div class="lw-select2" id="lwStructureSelect2">
+                                    <button type="button" class="lw-select2-trigger" id="lwStructureTrigger" aria-expanded="false">
+                                        <span class="lw-select2-value">Any Structure</span>
+                                        <i class="fas fa-chevron-down lw-select2-arrow"></i>
+                                    </button>
+                                    <div class="lw-select2-dropdown d-none" id="lwStructureDropdown">
+                                        <div class="lw-select2-search-wrap">
+                                            <input type="search" id="lwStructureSearch" class="lw-select2-search" placeholder="Search structure...">
+                                        </div>
+                                        <ul class="lw-select2-options" id="lwStructureOptions" role="listbox">
+                                            <li class="lw-select2-option is-selected" data-val="all" role="option">Any Structure</li>
+                                            {% for val, label in BUILDING_STRUCTURE_TYPES %}
                                             <li class="lw-select2-option" data-val="{{ val }}" role="option">{{ label }}</li>
                                             {% endfor %}
                                         </ul>

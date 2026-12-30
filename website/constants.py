@@ -322,6 +322,7 @@ AMENITY_GROUPS = (
             {'key': 'water', 'label': '24 x 7 Water / Boring', 'kw': ('water', 'boring', 'tank'), 'cats': ('house', 'apartment', 'villa', 'bungalow')},
             {'key': 'municipal_water', 'label': 'Municipal Water Supply', 'kw': ('municipal', 'water', 'reserve', '24h')},
             {'key': 'water_tank', 'label': 'Underground / Overhead Tank', 'kw': ('tank', 'water', 'reserve'), 'cats': ('house', 'bungalow', 'villa')},
+            {'key': 'drainage', 'label': 'Drainage Connected', 'kw': ('drainage', 'sewerage', 'drain')},
             {'key': 'power', 'label': 'Power Backup / Generator', 'kw': ('power', 'backup', 'generator', 'inverter')},
             {'key': 'three_phase', 'label': '3-Phase Electricity', 'kw': ('3-phase', 'three phase', 'electricity', 'power')},
             {'key': 'solar', 'label': 'Solar Water Heater', 'kw': ('solar', 'heater')},
@@ -432,7 +433,9 @@ AMENITY_GROUPS = (
             {'key': 'under_const', 'label': 'Under Construction', 'kw': ('under construction', 'upcoming')},
             {'key': 'shutter', 'label': 'With Shutter (Ground Floor)', 'kw': ('shutter', 'retail'), 'cats': ('shop',)},
             {'key': 'basement', 'label': 'Basement / Wide Staircase', 'kw': ('basement', 'staircase', 'commercial')},
-            {'key': 'natural_light', 'label': 'Natural Lighting & Ventilation', 'kw': ('sunny', 'light', 'ventilation', 'south', 'east')},
+            {'key': 'server_room', 'label': 'Server / IT Room', 'kw': ('server', 'it room', 'data'), 'cats': ('office', 'commercial')},
+            {'key': 'reception', 'label': 'Reception / Lobby Area', 'kw': ('reception', 'lobby'), 'cats': ('office', 'commercial', 'hotel_bldg')},
+            {'key': 'natural_light', 'label': 'Natural Light & Cross Ventilation', 'kw': ('sunny', 'light', 'ventilation', 'cross', 'south', 'east')},
             {'key': 'rainwater', 'label': 'Rainwater Harvesting', 'kw': ('rainwater', 'solar')},
             {'key': 'septic', 'label': 'Septic Tank / Sewerage', 'kw': ('sewerage', 'drainage', 'septic')},
             {'key': 'immediate_poss', 'label': 'Immediate Possession', 'kw': ('immediate', 'ready', 'available')},
@@ -478,4 +481,98 @@ AMENITY_GROUPS = (
             {'key': 'suit_comm', 'label': 'Suitable for Commercial', 'kw': ('commercial', 'main road', 'highway', 'plot')},
         ),
     },
+)
+
+
+# ===== Property Detail & Admin Panel Uniformity Constants =====
+
+LISTING_INTENTS = (
+    ('sale', 'For Sale'),
+    ('rent', 'For Rent'),
+)
+
+LISTING_BADGES = (
+    ('top', 'Top Deal'),
+    ('newest', 'Newest'),
+    ('featured', 'Featured'),
+    ('verified', 'Verified'),
+)
+
+PROPERTY_FACINGS = (
+    ('east', 'East'),
+    ('west', 'West'),
+    ('north', 'North'),
+    ('south', 'South'),
+    ('south_east', 'South-East'),
+    ('south_west', 'South-West'),
+    ('north_east', 'North-East'),
+    ('north_west', 'North-West'),
+)
+
+ROAD_ACCESS_TYPES = (
+    ('pitched', 'Pitched / Blacktopped'),
+    ('concrete', 'Concrete / Dhalan'),
+    ('gravel', 'Gravel'),
+    ('dirt', 'Dirt / Goreto'),
+    ('highway', 'Highway Touch'),
+    ('main_road', 'Main Road Touch'),
+)
+
+OWNERSHIP_TYPES = (
+    ('individual', 'Individual (Lalpurja)'),
+    ('company', 'Company / Institutional'),
+    ('joint', 'Joint Ownership'),
+    ('leasehold', 'Leasehold'),
+    ('guthi', 'Guthi Land'),
+)
+
+POSSESSION_STATUS_OPTIONS = (
+    ('immediate', 'Immediate'),
+    ('ready_to_build', 'Ready to Build'),
+    ('under_construction', 'Under Construction'),
+    ('within_3m', 'Within 3 Months'),
+    ('within_6m', 'Within 6 Months'),
+    ('upcoming', 'Upcoming'),
+)
+
+BUILDING_STRUCTURE_TYPES = (
+    ('rcc_pillar', 'RCC Pillar'),
+    ('load_bearing', 'Load Bearing'),
+    ('steel_frame', 'Steel Frame'),
+    ('prefab', 'Prefab'),
+    ('traditional', 'Traditional / Newari Brick'),
+)
+
+WATER_SUPPLY_OPTIONS = (
+    ('municipal', 'Municipal Supply'),
+    ('boring', 'Boring / Tube Well'),
+    ('reserve_tank', 'Reserve Tank'),
+    ('municipal_reserve', 'Municipal + Reserve'),
+    ('well', 'Well / Kuwa'),
+    ('spring', 'Natural Spring'),
+)
+
+AREA_UNITS = (
+    ('aana', 'Aana'),
+    ('ropani', 'Ropani'),
+    ('paisa', 'Paisa'),
+    ('daam', 'Daam'),
+    ('sqft', 'Sq.Ft.'),
+    ('sqm', 'Sq.M.'),
+    ('bigha', 'Bigha'),
+    ('kattha', 'Kattha'),
+    ('dhur', 'Dhur'),
+)
+
+LANDMARK_CATEGORIES = (
+    ('education', 'Education'),
+    ('healthcare', 'Healthcare'),
+    ('shopping', 'Shopping'),
+    ('landmark', 'Landmark'),
+    ('transit', 'Transit / Bus Stop'),
+    ('airport', 'Airport'),
+    ('bank', 'Bank / Gov. Office'),
+    ('business_hub', 'Business Hub'),
+    ('religious', 'Religious Place'),
+    ('park', 'Park / Open Space'),
 )
