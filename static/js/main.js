@@ -1,8 +1,8 @@
 (function ($) {
     "use strict";
     
-    // Initiate the wowjs
-    new WOW().init();
+    // Initiate the wowjs (instant on mobile to prevent scroll lag/glitch)
+    new WOW({ offset: 20, mobile: false }).init();
     
     
     // Back to top button
