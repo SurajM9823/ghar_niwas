@@ -3955,3 +3955,15 @@ body {overflow-x:hidden;overflow-x:clip;max-width:100%;width:100%;}
     .pd-nav-track {padding:5px 0 !important;gap:6px !important;}
     .pd-sec-tab {padding:5px 9px !important;font-size:11px !important;}
 }
+
+/* Mobile /property/: Keep Ask AI button on the left directly above the typing text */
+@media (max-width: 767.98px) {
+    .pd-summary-type {position:relative;flex-wrap:wrap !important;}
+    .pd-inline-badges {width:100%;margin-bottom:2px;}
+    .pd-inline-actions {width:100% !important;margin-left:0 !important;justify-content:flex-start !important;gap:6px !important;}
+    #pdAskAiBtn {margin-right:auto !important;}
+    .pd-ai-callout-row {justify-content:flex-start !important;padding-right:0 !important;margin-top:-2px !important;}
+    .pd-ai-callout {flex-direction:row-reverse !important;align-items:flex-end !important;}
+    .pd-ai-connector {transform:scaleX(-1);}
+    .pd-ai-type-text {text-align:left !important;}
+}
