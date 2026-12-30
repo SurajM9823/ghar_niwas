@@ -34,7 +34,8 @@
 
         <!-- Template Stylesheet -->
         <script id="gnCategoriesData" type="application/json">{{ PROPERTY_CATEGORIES_JSON|safe }}</script>
-        <link href="{% static 'css/style.css' %}?v=110" rel="stylesheet">
+        <script id="gnAmenitiesData" type="application/json">{{ AMENITY_GROUPS_JSON|safe }}</script>
+        <link href="{% static 'css/style.css' %}?v=111" rel="stylesheet">
         {% if page_name == 'index' %}
         <link rel="preload" as="video" href="{% static 'img/carsoul.mp4' %}" type="video/mp4">
         {% endif %}
@@ -545,6 +546,6 @@
         <script src="{% static 'lib/slick/slick.min.js' %}"></script>
 
         <!-- Template Javascript -->
-        <script src="{% static 'js/main.js' %}?v=107"></script>
+        <script src="{% static 'js/main.js' %}?v=109"></script>
     </body>
 </html>

@@ -141,36 +141,20 @@
                             <div class="lw-drawer-section">
                                 <label>Budget (Rs.)</label>
                                 <div class="lw-range-inputs">
-                                    <select id="lwMinBudget" class="lw-range-select" aria-label="Minimum Budget">
-                                        <option value="">Min</option>
-                                        <option value="10000">Rs. 10,000</option>
-                                        <option value="20000">Rs. 20,000</option>
-                                        <option value="35000">Rs. 35,000</option>
-                                        <option value="50000">Rs. 50,000</option>
-                                        <option value="100000">Rs. 1 Lakh</option>
-                                        <option value="2000000">Rs. 20 Lakh</option>
-                                        <option value="3500000">Rs. 35 Lakh</option>
-                                        <option value="5000000">Rs. 50 Lakh</option>
-                                        <option value="10000000">Rs. 1 Crore</option>
-                                        <option value="20000000">Rs. 2 Crore</option>
-                                        <option value="30000000">Rs. 3 Crore</option>
-                                        <option value="50000000">Rs. 5 Crore</option>
-                                    </select>
-                                    <select id="lwMaxBudget" class="lw-range-select" aria-label="Maximum Budget">
-                                        <option value="">Max</option>
-                                        <option value="25000">Rs. 25,000</option>
-                                        <option value="50000">Rs. 50,000</option>
-                                        <option value="100000">Rs. 1 Lakh</option>
-                                        <option value="150000">Rs. 1.5 Lakh</option>
-                                        <option value="5000000">Rs. 50 Lakh</option>
-                                        <option value="10000000">Rs. 1 Crore</option>
-                                        <option value="20000000">Rs. 2 Crore</option>
-                                        <option value="40000000">Rs. 4 Crore</option>
-                                        <option value="70000000">Rs. 7 Crore</option>
-                                        <option value="100000000">Rs. 10 Crore</option>
-                                        <option value="250000000">Rs. 25 Crore</option>
-                                    </select>
+                                    <input type="number" id="lwMinBudget" class="lw-range-input" list="lwMinBudgetList" placeholder="Min (e.g. 5000000)" min="0" step="any" inputmode="numeric" aria-label="Minimum Budget">
+                                    <input type="number" id="lwMaxBudget" class="lw-range-input" list="lwMaxBudgetList" placeholder="Max (e.g. 50000000)" min="0" step="any" inputmode="numeric" aria-label="Maximum Budget">
                                 </div>
+                                <datalist id="lwMinBudgetList">
+                                    {% for val, label in MIN_BUDGET_PRESETS %}
+                                    <option value="{{ val }}" label="{{ label }}"></option>
+                                    {% endfor %}
+                                </datalist>
+                                <datalist id="lwMaxBudgetList">
+                                    {% for val, label in MAX_BUDGET_PRESETS %}
+                                    <option value="{{ val }}" label="{{ label }}"></option>
+                                    {% endfor %}
+                                </datalist>
+                                <div id="lwBudgetHint" class="lw-budget-hint" aria-live="polite"></div>
                             </div>
                             <div class="lw-drawer-section">
                                 <label>Size (Sq.Ft.)</label>
@@ -192,30 +176,12 @@
                                         </div>
                                         <ul class="lw-select2-options" id="lwRoomsOptions" role="listbox">
                                             <li class="lw-select2-option is-selected" data-val="all" role="option">Any Bedrooms</li>
-                                            <li class="lw-select2-group">Exact Bedrooms</li>
-                                            <li class="lw-select2-option" data-val="studio" role="option">Studio / 1 RK</li>
-                                            <li class="lw-select2-option" data-val="1" role="option">1 BHK</li>
-                                            <li class="lw-select2-option" data-val="1.5" role="option">1.5 BHK</li>
-                                            <li class="lw-select2-option" data-val="2" role="option">2 BHK</li>
-                                            <li class="lw-select2-option" data-val="2.5" role="option">2.5 BHK</li>
-                                            <li class="lw-select2-option" data-val="3" role="option">3 BHK</li>
-                                            <li class="lw-select2-option" data-val="3.5" role="option">3.5 BHK</li>
-                                            <li class="lw-select2-option" data-val="4" role="option">4 BHK</li>
-                                            <li class="lw-select2-option" data-val="5" role="option">5 BHK</li>
-                                            <li class="lw-select2-option" data-val="6" role="option">6 BHK</li>
-                                            <li class="lw-select2-option" data-val="7" role="option">7 BHK</li>
-                                            <li class="lw-select2-option" data-val="8" role="option">8 BHK</li>
-                                            <li class="lw-select2-group">Ranges &amp; Minimums</li>
-                                            <li class="lw-select2-option" data-val="1-2" role="option">1 - 2 BHK</li>
-                                            <li class="lw-select2-option" data-val="2-3" role="option">2 - 3 BHK</li>
-                                            <li class="lw-select2-option" data-val="3-4" role="option">3 - 4 BHK</li>
-                                            <li class="lw-select2-option" data-val="4-6" role="option">4 - 6 BHK</li>
-                                            <li class="lw-select2-option" data-val="2+" role="option">2+ BHK</li>
-                                            <li class="lw-select2-option" data-val="3+" role="option">3+ BHK</li>
-                                            <li class="lw-select2-option" data-val="4+" role="option">4+ BHK</li>
-                                            <li class="lw-select2-option" data-val="5+" role="option">5+ BHK</li>
-                                            <li class="lw-select2-option" data-val="6+" role="option">6+ BHK</li>
-                                            <li class="lw-select2-option" data-val="10+" role="option">10+ Rooms</li>
+                                            {% for grp_label, grp_opts in BEDROOM_GROUPS %}
+                                            <li class="lw-select2-group">{{ grp_label }}</li>
+                                            {% for val, label in grp_opts %}
+                                            <li class="lw-select2-option" data-val="{{ val }}" role="option">{{ label }}</li>
+                                            {% endfor %}
+                                            {% endfor %}
                                         </ul>
                                     </div>
                                 </div>
@@ -345,11 +311,9 @@
                                         </div>
                                         <ul class="lw-select2-options" id="lwFurnishingOptions" role="listbox">
                                             <li class="lw-select2-option is-selected" data-val="all" role="option">Any Furnishing</li>
-                                            <li class="lw-select2-option" data-val="furnished" role="option">Fully Furnished</li>
-                                            <li class="lw-select2-option" data-val="semi" role="option">Semi-Furnished</li>
-                                            <li class="lw-select2-option" data-val="unfurnished" role="option">Unfurnished</li>
-                                            <li class="lw-select2-option" data-val="bareshell" role="option">Bare Shell / Warm Shell</li>
-                                            <li class="lw-select2-option" data-val="modular" role="option">Modular Kitchen Only</li>
+                                            {% for val, label in FURNISHING_OPTIONS %}
+                                            <li class="lw-select2-option" data-val="{{ val }}" role="option">{{ label }}</li>
+                                            {% endfor %}
                                         </ul>
                                     </div>
                                 </div>
@@ -367,13 +331,9 @@
                                         </div>
                                         <ul class="lw-select2-options" id="lwCommuteOptions" role="listbox">
                                             <li class="lw-select2-option is-selected" data-val="all" role="option">Any Commute</li>
-                                            <li class="lw-select2-option" data-val="transit" role="option">Nearby Transit / Bus Stop</li>
-                                            <li class="lw-select2-option" data-val="ringroad" role="option">Near Ring Road (&lt; 5 min)</li>
-                                            <li class="lw-select2-option" data-val="15min" role="option">Travel Time &lt; 15 min</li>
-                                            <li class="lw-select2-option" data-val="nearme" role="option">Near Me Properties</li>
-                                            <li class="lw-select2-option" data-val="highway" role="option">Highway / Main Road Touch</li>
-                                            <li class="lw-select2-option" data-val="airport" role="option">Near Airport (&lt; 15 min)</li>
-                                            <li class="lw-select2-option" data-val="walkable" role="option">Walkable to Market &amp; School</li>
+                                            {% for val, label in COMMUTE_OPTIONS %}
+                                            <li class="lw-select2-option" data-val="{{ val }}" role="option">{{ label }}</li>
+                                            {% endfor %}
                                         </ul>
                                     </div>
                                 </div>

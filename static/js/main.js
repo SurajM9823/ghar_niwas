@@ -746,7 +746,15 @@
                 amenities: {}
             };
 
-            var AMENITY_GROUPS = [
+            // Load AMENITY_GROUPS from Django single source of truth (#gnAmenitiesData)
+            var AMENITY_GROUPS = [];
+            try {
+                var amenDataEl = document.getElementById('gnAmenitiesData');
+                if (amenDataEl && amenDataEl.textContent) {
+                    AMENITY_GROUPS = JSON.parse(amenDataEl.textContent);
+                }
+            } catch (e) {}
+            if (!AMENITY_GROUPS.length) AMENITY_GROUPS = [
                 {
                     id: 'basic', title: 'Basic Amenities', forTypes: 'building', open: true,
                     items: [
@@ -1622,11 +1630,34 @@
                 else delete state.amenities[k];
                 applyListings();
             });
-            $('#lwMinBudget, #lwMaxBudget').on('change', function () {
-                state.minBudget = $('#lwMinBudget').val();
-                state.maxBudget = $('#lwMaxBudget').val();
-                applyListings();
+            function formatRsShort(val) {
+                var n = Number(val);
+                if (!val || isNaN(n) || n <= 0) return '';
+                if (n >= 10000000) return 'Rs. ' + (n / 10000000).toFixed(n % 10000000 === 0 ? 0 : 2).replace(/\.?0+$/, '') + ' Cr';
+                if (n >= 100000) return 'Rs. ' + (n / 100000).toFixed(n % 100000 === 0 ? 0 : 2).replace(/\.?0+$/, '') + ' Lakh';
+                return 'Rs. ' + Math.round(n).toLocaleString('en-IN');
+            }
+            function updateBudgetHint() {
+                var $hint = $('#lwBudgetHint');
+                if (!$hint.length) return;
+                var parts = [];
+                var minTxt = formatRsShort(state.minBudget);
+                var maxTxt = formatRsShort(state.maxBudget);
+                if (minTxt) parts.push('Min: ' + minTxt);
+                if (maxTxt) parts.push('Max: ' + maxTxt);
+                $hint.text(parts.join('  ·  '));
+            }
+            var budgetTimer = null;
+            $('#lwMinBudget, #lwMaxBudget').on('input change', function () {
+                var minV = $.trim($('#lwMinBudget').val());
+                var maxV = $.trim($('#lwMaxBudget').val());
+                state.minBudget = minV !== '' && !isNaN(Number(minV)) && Number(minV) >= 0 ? minV : '';
+                state.maxBudget = maxV !== '' && !isNaN(Number(maxV)) && Number(maxV) >= 0 ? maxV : '';
+                updateBudgetHint();
+                clearTimeout(budgetTimer);
+                budgetTimer = setTimeout(applyListings, 180);
             });
+            updateBudgetHint();
             $('#lwMinSize, #lwMaxSize').on('input', function () {
                 state.minSize = $('#lwMinSize').val();
                 state.maxSize = $('#lwMaxSize').val();
