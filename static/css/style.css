@@ -3854,3 +3854,44 @@ body {overflow-x:hidden;overflow-x:clip;max-width:100%;width:100%;}
 @media (max-width: 767.98px) {
     .wow {visibility:visible !important;animation:none !important;opacity:1 !important;transform:none !important;}
 }
+
+/* ===== /portfolio/ Mobile Filter Drawer Refresh (Full-Height Native Sheet + Zero Auto-Zoom + Clean Borderless Trigger) ===== */
+@media (max-width: 1199.98px) {
+    /* Clean lightweight Filters button (remove heavy black border box) */
+    #lwAllFiltersBtn,
+    .lw-all-filters-btn {border:1px solid rgba(3, 15, 39, 0.14) !important;background:#f4f6f9 !important;color:#030f27 !important;border-radius:6px !important;padding:5px 10px !important;font-size:12px !important;font-weight:600 !important;box-shadow:none !important;}
+    #lwAllFiltersBtn:hover,#lwAllFiltersBtn:active {border-color:#c78a09 !important;color:#c78a09 !important;background:#ffffff !important;}
+    .lw-filter-badge {background:#fdbe33 !important;color:#030f27 !important;border-radius:10px !important;padding:1px 6px !important;font-size:10.5px !important;}
+
+    /* Full-height native filter sheet */
+    .lw-filter-sidebar {inset:0 !important;width:100% !important;max-width:420px !important;height:100vh !important;height:100dvh !important;max-height:100dvh !important;background:#ffffff !important;border-right:none !important;box-shadow:8px 0 32px rgba(3, 15, 39, 0.22) !important;}
+    .lw-filter-sidebar .lw-drawer-head {background:#ffffff !important;color:#030f27 !important;border-bottom:1px solid rgba(3, 15, 39, 0.1) !important;padding:13px 16px !important;}
+    .lw-filter-sidebar .lw-drawer-head h3 {color:#030f27 !important;font-size:16px !important;font-weight:700 !important;margin:0 !important;}
+    .lw-filter-sidebar .lw-drawer-head h3 i {color:#c78a09 !important;}
+    .lw-filter-sidebar .lw-mobile-close {color:#030f27 !important;font-size:26px !important;line-height:1 !important;padding:0 4px !important;}
+
+    .lw-filter-sidebar .lw-drawer-body {padding:14px 16px 24px !important;gap:16px !important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
+    .lw-filter-sidebar .lw-drawer-section {padding-bottom:14px;border-bottom:1px solid rgba(3, 15, 39, 0.08);}
+    .lw-filter-sidebar .lw-drawer-section:last-child {border-bottom:none;padding-bottom:0;}
+    .lw-filter-sidebar .lw-drawer-section > label {font-size:12px !important;font-weight:700 !important;color:#030f27 !important;margin-bottom:7px !important;}
+
+    /* Prevent ALL iOS/Android auto-zoom on keyboard focus (16px minimum) */
+    .lw-filter-sidebar input,
+    .lw-filter-sidebar select,
+    .lw-filter-sidebar textarea,
+    .lw-filter-sidebar .lw-ai-input,
+    .lw-filter-sidebar .lw-range-input,
+    .lw-filter-sidebar .lw-range-select,
+    .lw-filter-sidebar .lw-side-search,
+    .lw-filter-sidebar .lw-select2-search {font-size:16px !important;min-height:40px;border-radius:8px !important;border-color:rgba(3, 15, 39, 0.18) !important;}
+    .lw-filter-sidebar .lw-select2-trigger {min-height:40px;height:40px;font-size:14px !important;border-radius:8px !important;border-color:rgba(3, 15, 39, 0.18) !important;}
+    .lw-filter-sidebar .lw-ai-input {min-height:72px;padding:10px 30px 10px 12px !important;}
+
+    /* Sticky bottom actions */
+    .lw-filter-sidebar .lw-drawer-foot {padding:12px 16px calc(12px + env(safe-area-inset-bottom, 0px)) !important;background:#ffffff !important;border-top:1px solid rgba(3, 15, 39, 0.1) !important;gap:10px !important;}
+    .lw-filter-sidebar .lw-drawer-foot .lw-btn-outline {height:42px;border-radius:8px !important;font-size:13px !important;font-weight:700 !important;color:#030f27 !important;border:1px solid rgba(3, 15, 39, 0.2) !important;background:#ffffff !important;flex:0 0 38% !important;}
+    .lw-filter-sidebar .lw-drawer-foot .lw-btn-primary {height:42px;border-radius:8px !important;font-size:13px !important;font-weight:700 !important;background:#fdbe33 !important;color:#030f27 !important;flex:1 !important;}
+}
+@media (max-width: 575.98px) {
+    .lw-filter-sidebar {max-width:100vw !important;}
+}
