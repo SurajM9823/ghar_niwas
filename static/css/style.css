@@ -3967,3 +3967,10 @@ body {overflow-x:hidden;overflow-x:clip;max-width:100%;width:100%;}
     .pd-ai-connector {transform:scaleX(-1);}
     .pd-ai-type-text {text-align:left !important;}
 }
+
+/* ===== Mobile /about/: Meet Our Verified Agents — 1 Card Visible at a Time (Horizontal Swipe) ===== */
+@media (max-width: 767.98px) {
+    #about-team .row {display:flex !important;flex-wrap:nowrap !important;overflow-x:auto !important;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;scrollbar-width:none;margin-left:0 !important;margin-right:0 !important;}
+    #about-team .row::-webkit-scrollbar {display:none;}
+    #about-team .row > [class*="col-"] {flex:0 0 100% !important;max-width:100% !important;padding-left:0 !important;padding-right:0 !important;scroll-snap-align:center;}
+}

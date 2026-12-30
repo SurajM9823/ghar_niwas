@@ -2242,12 +2242,24 @@
             var lastActiveId = null;
             var spyTicking = false;
             var lockSpyUntil = 0;
+            function scrollTabIntoView($tab) {
+                var track = $secNav.find('.pd-nav-track')[0];
+                var tabEl = $tab && $tab[0];
+                if (!track || !tabEl || track.scrollWidth <= track.clientWidth) return;
+                var targetLeft = tabEl.offsetLeft - (track.clientWidth / 2) + (tabEl.offsetWidth / 2);
+                if (typeof track.scrollTo === 'function') {
+                    track.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+                } else {
+                    track.scrollLeft = Math.max(0, targetLeft);
+                }
+            }
             $secTabs.on('click', function () {
                 var href = $(this).attr('href');
                 if (href && href !== lastActiveId) {
                     lastActiveId = href;
                     $secTabs.removeClass('is-active');
                     $(this).addClass('is-active');
+                    scrollTabIntoView($(this));
                 }
                 lockSpyUntil = Date.now() + 550;
             });
@@ -2265,6 +2277,7 @@
                     lastActiveId = active.id;
                     $secTabs.removeClass('is-active');
                     active.$tab.addClass('is-active');
+                    scrollTabIntoView(active.$tab);
                 }
             }
             if (spySections.length) {
