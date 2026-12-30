@@ -99,12 +99,18 @@
                         el.classList.remove('is-leaving');
                         el.classList.add('is-hidden');
                     }
-                    function showLoader(){
-                        hidden = false;
-                        el.classList.remove('is-hidden');
-                        el.classList.add('is-leaving');
-                        replayAnim();
+                    function showLoader(delayed){
+                        if (navTimer) clearTimeout(navTimer);
+                        var run = function(){
+                            hidden = false;
+                            el.classList.remove('is-hidden');
+                            el.classList.add('is-leaving');
+                            replayAnim();
+                        };
+                        if (delayed) navTimer = setTimeout(run, 120);
+                        else run();
                     }
+                    window.showGnLoader = function(){ showLoader(true); };
                     function onReady(){
                         // Hide immediately once page is loaded (no artificial delay)
                         hideLoader();
@@ -135,8 +141,7 @@
                             var url = new URL(a.href, window.location.href);
                             if (url.origin !== window.location.origin) return;
                             if (url.pathname === window.location.pathname && url.search === window.location.search) return;
-                            if (navTimer) clearTimeout(navTimer);
-                            navTimer = setTimeout(showLoader, 120);
+                            showLoader(true);
                         } catch (err) {}
                     }, true);
                 })();
@@ -596,6 +601,6 @@
         <script src="{% static 'lib/slick/slick.min.js' %}"></script>
 
         <!-- Template Javascript -->
-        <script src="{% static 'js/main.js' %}?v=98"></script>
+        <script src="{% static 'js/main.js' %}?v=99"></script>
     </body>
 </html>

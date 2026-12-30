@@ -2032,7 +2032,10 @@
             $('#lwFeedList').on('click', '.lw-card:not(.lw-skeleton-card)', function (e) {
                 if ($(e.target).closest('a, button').length) return;
                 var href = $(this).find('.property-detail-link').attr('href');
-                if (href) window.location.href = href;
+                if (href) {
+                    if (typeof window.showGnLoader === 'function') window.showGnLoader();
+                    window.location.href = href;
+                }
             });
 
             // Add tiny category + short posting time row & full icon + count specs (Rooms, Baths, Area, Parking, Road, Facing)
@@ -2529,7 +2532,10 @@
         $(document).on('click', '.property-card', function (e) {
             if ($(e.target).closest('a, button').length) return;
             var href = $(this).find('.property-detail-link').attr('href') || $(this).find('.property-title a').attr('href');
-            if (href) window.location.href = href;
+            if (href) {
+                if (typeof window.showGnLoader === 'function') window.showGnLoader();
+                window.location.href = href;
+            }
         });
 
         // Mobile-only Load More (+6 items / 3 rows) per home page property grid
