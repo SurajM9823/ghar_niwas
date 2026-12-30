@@ -647,20 +647,33 @@
             }, 3600);
         }
 
-        // Bumper offer property showcase rotation
+        // Bumper offer property showcase rotation (smooth in & out)
         var $bumper = $('#bumperShowcase');
         var $bumperSlides = $bumper.find('.bumper-slide');
         var $bumperDots = $bumper.find('.bumper-dot');
         if ($bumperSlides.length > 1) {
             var bIndex = 0;
+            var bBusy = false;
             function showBumper(idx) {
-                $bumperSlides.removeClass('is-active').eq(idx).addClass('is-active');
+                if (idx === bIndex || bBusy) return;
+                bBusy = true;
+                var $curr = $bumperSlides.eq(bIndex);
+                var $next = $bumperSlides.eq(idx);
                 $bumperDots.removeClass('is-active').eq(idx).addClass('is-active');
-                bIndex = idx;
+                $curr.removeClass('is-active').addClass('is-leaving');
+                setTimeout(function () {
+                    $curr.removeClass('is-leaving');
+                    $next.addClass('is-entering');
+                    // force reflow so entering transition plays smoothly
+                    if ($next[0]) void $next[0].offsetWidth;
+                    $next.removeClass('is-entering').addClass('is-active');
+                    bIndex = idx;
+                    setTimeout(function () { bBusy = false; }, 430);
+                }, 260);
             }
             var bumperTimer = setInterval(function () {
                 showBumper((bIndex + 1) % $bumperSlides.length);
-            }, 5000);
+            }, 5200);
             $bumper.find('.bumper-next').on('click', function () {
                 clearInterval(bumperTimer);
                 showBumper((bIndex + 1) % $bumperSlides.length);
