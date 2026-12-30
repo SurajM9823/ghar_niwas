@@ -76,6 +76,7 @@
                             <label for="hero-location">Location</label>
                             <select id="hero-location" name="location" class="js-location-select">
                                 <option value="">Select Location</option>
+                                <option value="all">All Locations</option>
                                 <option value="kathmandu">Kathmandu</option>
                                 <option value="lalitpur">Lalitpur</option>
                                 <option value="bhaktapur">Bhaktapur</option>
@@ -92,6 +93,7 @@
                             <label for="hero-budget">Maximum Budget</label>
                             <select id="hero-budget" name="budget" class="js-budget-select">
                                 <option value="">Select or Type Budget</option>
+                                <option value="all">All Budgets</option>
                                 {% for val, label in MAX_BUDGET_PRESETS %}
                                 <option value="{{ val }}">Up to {{ label }}</option>
                                 {% endfor %}

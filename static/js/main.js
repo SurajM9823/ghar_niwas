@@ -561,6 +561,7 @@
 
         window.openGharAiModal = function (initialPrompt) {
             $aiOverlay.addClass('is-open').attr('aria-hidden', 'false');
+            $('body').addClass('ai-modal-open');
             $('#chatToggleBtn').attr('aria-expanded', 'true');
             $('#chatUnreadBadge').hide();
             if (!$aiMessages.children().length) resetAiMessages();
@@ -568,10 +569,14 @@
             if (initialPrompt) {
                 sendAiPrompt(initialPrompt);
             }
-            setTimeout(function () { $aiPromptInput.trigger('focus'); }, 120);
+            // Only auto-focus on desktop; on mobile let users view welcome chips without keyboard/zoom jump
+            if (window.matchMedia('(min-width: 768px)').matches) {
+                setTimeout(function () { $aiPromptInput.trigger('focus'); }, 120);
+            }
         };
         function closeGharAiModal() {
             $aiOverlay.removeClass('is-open').attr('aria-hidden', 'true');
+            $('body').removeClass('ai-modal-open');
             $('#chatToggleBtn').attr('aria-expanded', 'false');
         }
 
@@ -2696,6 +2701,17 @@
             if ($price.length && $card.find('.property-cat-row').length) {
                 $price.addClass('is-mob-inline-price').insertAfter($card.find('.property-cat-row'));
             }
+            // Add love / favorite icon button matching /portfolio/ .lw-fav-btn
+            var $media = $card.find('.property-card-media');
+            if ($media.length && !$media.find('.property-fav-btn').length) {
+                $media.append('<button type="button" class="lw-fav-btn property-fav-btn" aria-label="Save property"><i class="far fa-heart"></i></button>');
+            }
+        });
+        $(document).on('click', '.property-fav-btn', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            $(this).toggleClass('is-saved');
+            $(this).find('i').toggleClass('far fas');
         });
         $(document).on('click', '.property-card', function (e) {
             if ($(e.target).closest('a, button').length) return;
