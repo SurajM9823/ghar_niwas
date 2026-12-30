@@ -2034,12 +2034,34 @@
                 if (href) window.location.href = href;
             });
 
-            // Add compact icon + count spec row (Rooms, Baths, Area, Parking) matching home page cards
+            // Add tiny category + short posting time row & full icon + count specs (Rooms, Baths, Area, Parking, Road, Facing)
+            var lwCatLabels = {
+                house: 'House',
+                apartment: 'Apartment',
+                land: 'Land',
+                office: 'Office',
+                commercial: 'Commercial',
+                shop: 'Shop'
+            };
             $('#lwFeedList .lw-card:not(.lw-skeleton-card)').each(function () {
                 var $card = $(this);
                 if ($card.find('.lw-icon-specs').length) return;
+
+                // Category + tiny posting time row
+                var catKey = String($card.data('category') || '').toLowerCase();
+                var catLabel = lwCatLabels[catKey] || (catKey ? catKey.charAt(0).toUpperCase() + catKey.slice(1) : 'Property');
+                var rawAgo = $.trim($card.find('.property-meta').text());
+                var shortAgo = typeof formatShortTime === 'function' ? formatShortTime(rawAgo) : rawAgo;
+                if (!$card.find('.lw-cat-time-row').length) {
+                    var $ctRow = $('<div class="lw-cat-time-row"></div>')
+                        .append($('<span class="lw-cat-label"></span>').text(catLabel))
+                        .append(shortAgo ? $('<span class="lw-time-tiny"></span>').text(shortAgo) : '');
+                    $card.find('.lw-card-top').before($ctRow);
+                }
+
+                // Highlighted icon + count specs (up to 6)
                 var specs = [];
-                var fullText = $card.find('.lw-spec-grid').text();
+                var fullText = $card.find('.lw-spec-grid').text() + ' ' + $card.find('.lw-prox-tag').text();
 
                 var bedMatch = fullText.match(/(\d+(?:\.\d+)?)\s*(BHK|Rooms?|Shutters?|Bedrooms?)/i);
                 if (bedMatch) specs.push({ icon: 'fas fa-bed', label: bedMatch[1] + ' ' + bedMatch[2].replace(/s$/i, '') + (bedMatch[1] === '1' || /bhk/i.test(bedMatch[2]) ? '' : 's') });
@@ -2053,9 +2075,15 @@
                 var parkMatch = fullText.match(/(\d+)\s*(?:Covered\s*)?(Cars?|Bikes?|Parking)/i);
                 if (parkMatch) specs.push({ icon: 'fas fa-car', label: parkMatch[1] + ' Parking' });
 
+                var roadMatch = fullText.match(/(\d+\s*ft(?:\s*(?:Road|Pitched|Highway))?)/i);
+                if (roadMatch) specs.push({ icon: 'fas fa-road', label: roadMatch[1].replace(/\s+/g, ' ') });
+
+                var faceMatch = fullText.match(/((?:North|South|East|West)(?:-(?:East|West))?\s*Facing)/i);
+                if (faceMatch) specs.push({ icon: 'fas fa-compass', label: faceMatch[1].replace(/\s*Facing/i, '') });
+
                 if (specs.length) {
                     var $row = $('<div class="lw-icon-specs"></div>');
-                    specs.forEach(function (sp) {
+                    specs.slice(0, 6).forEach(function (sp) {
                         $('<span></span>')
                             .append($('<i></i>').addClass(sp.icon))
                             .append(document.createTextNode(' ' + sp.label))
