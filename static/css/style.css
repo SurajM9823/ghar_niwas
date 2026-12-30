@@ -2330,14 +2330,26 @@ a:focus {
 @media (max-width: 1199.98px) {.property-grid {grid-template-columns:repeat(3, 1fr);}}
 @media (max-width: 767.98px) {.property-grid {grid-template-columns:repeat(2, 1fr);}}
 @media (max-width: 575.98px) {
-    .property-grid {grid-template-columns:repeat(2, minmax(0, 1fr));gap:10px;}
-    .property-card-media {height:120px;}
-    .property-card-body {padding:9px 9px 10px;}
-    .property-title {font-size:12.5px;line-height:1.3;}
-    .property-price {font-size:12px;padding:3px 8px;}
-    .property-specs {font-size:10.5px;gap:4px;}
-    .property-card-footer {padding:7px 9px;font-size:10px;}
+    .listings-section .container-fluid,
+    .property-listings .container-fluid {padding-left:8px !important;padding-right:8px !important;}
+    .property-grid {grid-template-columns:repeat(2, minmax(0, 1fr));gap:8px;}
+    .property-card {border:none;border-top:none;border-radius:0;box-shadow:none;background:transparent;}
+    .property-card:hover {transform:none;box-shadow:none;}
+    .property-card-media {height:auto;aspect-ratio:4 / 3;}
+    .property-photo-count {display:none;}
+    .property-badges {top:6px;left:6px;gap:3px;}
+    .property-badges span {padding:2px 6px;font-size:9px;letter-spacing:0.2px;}
+    .property-badges span:nth-child(n+2) {display:none;}
+    .property-price {bottom:6px;font-size:11.5px;padding:3px 7px;}
+    .property-card-body {padding:7px 2px 4px;background:transparent;}
+    .property-category-tag {display:none;}
+    .property-title {font-size:12.5px;line-height:1.3;margin-bottom:3px;}
+    .property-title a {display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+    .property-location {font-size:11px;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .property-specs {display:none;}
+    .property-card-footer {padding:3px 2px 4px;border-top:none;background:transparent;font-size:10.5px;}
     .property-meta {display:none;}
+    .property-detail-link {font-size:10.5px;}
 }
 .property-card {height:100%;display:flex;flex-direction:column;background:#ffffff;border-radius:2px;overflow:hidden;border:1px solid rgba(3, 15, 39, 0.1);border-top:3px solid #030f27;box-shadow:0 6px 18px rgba(3, 15, 39, 0.06);transition:transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;}
 .property-card:hover {transform:translateY(-5px);border-color:#fdbe33;box-shadow:0 14px 30px rgba(3, 15, 39, 0.16);}
