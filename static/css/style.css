@@ -3663,3 +3663,33 @@ body {overflow-x:hidden;overflow-x:clip;max-width:100%;width:100%;}
     .mob-mega-host .gn-mega-col h4 {margin-bottom:8px;padding-bottom:6px;white-space:nowrap;}
     .mob-mega-host .gn-mega-col a {white-space:nowrap;font-size:12.5px;padding:4px 8px;}
 }
+
+/* ===== Subtle Fade & Rise Animation for Mega-Menu Sub-Nav Links ===== */
+@keyframes gnSubFadeIn {
+    from {opacity:0;transform:translateY(5px);}
+    to {opacity:1;transform:translateY(0);}
+}
+.gn-mega-col h4,
+.gn-mega-col > a {opacity:1;}
+.nav-bar .gn-mega-parent:hover > .gn-mega-menu .gn-mega-col h4,
+.nav-bar .gn-mega-parent:hover > .gn-mega-menu .gn-mega-col > a,
+.mob-mega-host.is-open .gn-mega-col h4,
+.mob-mega-host.is-open .gn-mega-col > a {animation:gnSubFadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;}
+.nav-bar .gn-mega-parent:hover > .gn-mega-menu .gn-mega-col > a:nth-of-type(1),
+.mob-mega-host.is-open .gn-mega-col > a:nth-of-type(1) {animation-delay:0.03s;}
+.nav-bar .gn-mega-parent:hover > .gn-mega-menu .gn-mega-col > a:nth-of-type(2),
+.mob-mega-host.is-open .gn-mega-col > a:nth-of-type(2) {animation-delay:0.06s;}
+.nav-bar .gn-mega-parent:hover > .gn-mega-menu .gn-mega-col > a:nth-of-type(3),
+.mob-mega-host.is-open .gn-mega-col > a:nth-of-type(3) {animation-delay:0.09s;}
+.nav-bar .gn-mega-parent:hover > .gn-mega-menu .gn-mega-col > a:nth-of-type(4),
+.mob-mega-host.is-open .gn-mega-col > a:nth-of-type(4) {animation-delay:0.12s;}
+.nav-bar .gn-mega-parent:hover > .gn-mega-menu .gn-mega-col > a:nth-of-type(5),
+.mob-mega-host.is-open .gn-mega-col > a:nth-of-type(5) {animation-delay:0.15s;}
+.nav-bar .gn-mega-parent:hover > .gn-mega-menu .gn-mega-col > a:nth-of-type(6),
+.mob-mega-host.is-open .gn-mega-col > a:nth-of-type(6) {animation-delay:0.18s;}
+@media (prefers-reduced-motion: reduce) {
+    .nav-bar .gn-mega-parent:hover > .gn-mega-menu .gn-mega-col h4,
+    .nav-bar .gn-mega-parent:hover > .gn-mega-menu .gn-mega-col > a,
+    .mob-mega-host.is-open .gn-mega-col h4,
+    .mob-mega-host.is-open .gn-mega-col > a {animation:none;}
+}
