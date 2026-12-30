@@ -1,7 +1,60 @@
-.venv/
+# Python & bytecode
 __pycache__/
 *.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Django / Database / Media
 db.sqlite3
+db.sqlite3-journal
+*.sqlite3
 *.sqlite3-journal
-.env
+*.sqlite3-shm
+*.sqlite3-wal
 staticfiles/
+media/
+local_settings.py
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Logs & temporary files
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+
+# Node (if used for tooling)
+node_modules/
+npm-debug.log*
+
+# IDE & Editors
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# OS files (Windows / macOS / Linux)
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+.AppleDouble
+.LSOverride
