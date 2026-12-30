@@ -3517,9 +3517,12 @@ body {overflow-x:hidden;overflow-x:clip;max-width:100%;width:100%;}
     .mob-load-more-btn:hover,.mob-load-more-btn:active {color:#c78a09;border-color:#c78a09;background:#ffffff;}
 }
 
-/* ===== Mobile Header: + Post Icon, Quick Contact Icons & Staggered Borderless Hamburger ===== */
-.mobile-top-post-btn {display:none;}
-.mobile-nav-quick {display:none;}
+/* ===== Mobile Header: Real WhatsApp/Viber + Post Icon, Contact Info, Post → & Staggered Hamburger ===== */
+.mobile-top-actions,
+.mobile-top-post-btn,
+.mobile-nav-quick,
+.mobile-nav-post {display:none;}
+.mobile-nav-right {display:flex;align-items:center;}
 .gn-hamburger {border:none !important;outline:none !important;box-shadow:none !important;background:transparent !important;padding:6px 4px !important;}
 .gn-hamburger:focus {outline:none !important;box-shadow:none !important;}
 .gn-hbar {display:block;height:2px;background:#fdbe33;border-radius:2px;margin-left:auto;transition:width 0.2s ease, opacity 0.2s ease;}
@@ -3533,14 +3536,24 @@ body {overflow-x:hidden;overflow-x:clip;max-width:100%;width:100%;}
 
 @media (max-width: 991.98px) {
     .top-bar .logo a {margin-inline:0 !important;}
-    .top-bar .logo {padding-right:52px;}
-    .mobile-top-post-btn {position:absolute;right:14px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;background:#030f27;color:#fdbe33;display:inline-flex;align-items:center;justify-content:center;font-size:16px;text-decoration:none;z-index:3;transition:transform 0.2s ease;}
-    .mobile-top-post-btn:hover,.mobile-top-post-btn:active {color:#ffffff;transform:translateY(-50%) scale(1.06);text-decoration:none;}
+    .top-bar .logo {padding-right:126px;}
+    .mobile-top-actions {position:absolute;right:12px;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;gap:7px;z-index:3;}
+    .mob-soc-btn,
+    .mobile-top-post-btn {width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:15px;text-decoration:none;transition:transform 0.2s ease;box-shadow:0 2px 6px rgba(0, 0, 0, 0.16);}
+    .mob-soc-wa {background:#25D366;color:#ffffff;}
+    .mob-soc-viber {background:#7360F2;color:#ffffff;}
+    .mobile-top-post-btn {background:#030f27;color:#fdbe33;font-size:14px;}
+    .mob-soc-btn:hover,.mob-soc-btn:active,.mobile-top-post-btn:hover,.mobile-top-post-btn:active {color:#ffffff;transform:scale(1.06);text-decoration:none;}
 
-    .nav-bar .navbar {display:flex;align-items:center;justify-content:space-between;padding:8px 14px;}
-    .mobile-nav-quick {display:inline-flex;align-items:center;gap:14px;}
-    .mobile-nav-quick a {color:rgba(255, 255, 255, 0.9);font-size:15px;line-height:1;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;transition:color 0.2s;}
-    .mobile-nav-quick a:hover,.mobile-nav-quick a:active {color:#fdbe33;text-decoration:none;}
+    .nav-bar .navbar {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:7px 12px;gap:6px;}
+    .mobile-nav-quick {display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;}
+    .mob-nav-contact {color:rgba(255, 255, 255, 0.9);font-size:10.5px;font-weight:500;line-height:1.25;display:inline-flex;align-items:center;gap:5px;text-decoration:none;white-space:nowrap;}
+    .mob-nav-contact i {color:#fdbe33;font-size:10px;}
+    .mob-nav-contact:hover,.mob-nav-contact:active {color:#fdbe33;text-decoration:none;}
+    .mobile-nav-right {gap:10px;margin-left:auto;}
+    .mobile-nav-post {display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#fdbe33;text-transform:uppercase;letter-spacing:0.35px;text-decoration:none;white-space:nowrap;}
+    .mobile-nav-post i {font-size:10px;}
+    .mobile-nav-post:hover,.mobile-nav-post:active {color:#ffffff;text-decoration:none;}
 }
 
 /* ===== Locations Smaller Text & Clean Text-Only Useful Collections ===== */
