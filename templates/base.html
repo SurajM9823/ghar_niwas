@@ -33,7 +33,7 @@
         <link href="{% static 'lib/slick/slick-theme.css' %}" rel="stylesheet">
 
         <!-- Template Stylesheet -->
-        <link href="{% static 'css/style.css' %}?v=65" rel="stylesheet">
+        <link href="{% static 'css/style.css' %}?v=69" rel="stylesheet">
         {% if page_name == 'index' %}
         <link rel="preload" as="video" href="{% static 'img/carsoul.mp4' %}" type="video/mp4">
         {% endif %}
@@ -123,12 +123,15 @@
             <div class="top-bar">
                 <div class="container-fluid">
                     <div class="row align-items-center">
-                        <div class="col-lg-auto col-md-12">
+                        <div class="col-lg-auto col-md-12 position-relative">
                             <div class="logo">
                                 <a href="{% url 'index' %}">
                                     <img class="brand-image" src="{% static 'img/ghar_niwas_logo.png' %}" alt="Ghar Niwas — Home" width="1536" height="1024">
                                 </a>
                             </div>
+                            <a href="{% url 'contact' %}" class="mobile-top-post-btn" aria-label="Post Property" title="Post Property">
+                                <i class="fas fa-plus"></i>
+                            </a>
                         </div>
                         <div class="col-lg col-md-7 d-none d-lg-block">
                             <div class="top-bar-right">
@@ -196,9 +199,16 @@
                         <a href="{% url 'index' %}" class="navbar-sticky-logo" aria-label="Ghar Niwas — Home">
                             <img src="{% static 'img/ghar_niwas_logo.png' %}" alt="Ghar Niwas">
                         </a>
-                        <a href="#" class="navbar-brand">MENU</a>
-                        <button type="button" aria-label="Toggle navigation" aria-controls="navbarCollapse" aria-expanded="false" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
-                            <span class="navbar-toggler-icon"></span>
+                        <div class="mobile-nav-quick" aria-label="Quick contact">
+                            <a href="#" aria-label="WhatsApp" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                            <a href="#" aria-label="Viber" title="Viber"><i class="fab fa-viber"></i></a>
+                            <a href="tel:+977014234567" aria-label="Call Us" title="+977-01-4234567"><i class="fas fa-phone-alt"></i></a>
+                            <a href="mailto:info@gharniwas.com.np" aria-label="Email Us" title="info@gharniwas.com.np"><i class="fas fa-envelope"></i></a>
+                        </div>
+                        <button type="button" aria-label="Toggle navigation" aria-controls="navbarCollapse" aria-expanded="false" class="navbar-toggler gn-hamburger" data-toggle="collapse" data-target="#navbarCollapse">
+                            <span class="gn-hbar gn-hbar-1"></span>
+                            <span class="gn-hbar gn-hbar-2"></span>
+                            <span class="gn-hbar gn-hbar-3"></span>
                         </button>
 
                         <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
@@ -555,6 +565,6 @@
         <script src="{% static 'lib/slick/slick.min.js' %}"></script>
 
         <!-- Template Javascript -->
-        <script src="{% static 'js/main.js' %}?v=65"></script>
+        <script src="{% static 'js/main.js' %}?v=69"></script>
     </body>
 </html>

@@ -686,6 +686,29 @@
                 clearInterval(bumperTimer);
                 showBumper($(this).data('slide'));
             });
+
+            // Mobile touch swipe support (stops auto-rotation on interaction)
+            var bTouchStartX = 0;
+            var bTouchEndX = 0;
+            $bumper.on('touchstart', function (e) {
+                var touches = e.originalEvent && e.originalEvent.touches;
+                if (!touches || !touches.length) return;
+                bTouchStartX = touches[0].clientX;
+                bTouchEndX = bTouchStartX;
+                clearInterval(bumperTimer);
+            });
+            $bumper.on('touchmove', function (e) {
+                var touches = e.originalEvent && e.originalEvent.touches;
+                if (!touches || !touches.length) return;
+                bTouchEndX = touches[0].clientX;
+            });
+            $bumper.on('touchend', function () {
+                var diff = bTouchStartX - bTouchEndX;
+                if (Math.abs(diff) > 45) {
+                    if (diff > 0) showBumper((bIndex + 1) % $bumperSlides.length);
+                    else showBumper((bIndex - 1 + $bumperSlides.length) % $bumperSlides.length);
+                }
+            });
         }
 
         // Unified Property Listings Workspace (/portfolio/)
@@ -2382,6 +2405,50 @@
             var href = $(this).find('.property-detail-link').attr('href') || $(this).find('.property-title a').attr('href');
             if (href) window.location.href = href;
         });
+
+        // Mobile-only Load More (+6 items / 3 rows) per home page property grid
+        if (window.matchMedia('(max-width: 575.98px)').matches) {
+            $('.property-grid').each(function () {
+                var $grid = $(this);
+                var $cards = $grid.find('.property-card');
+                var MOB_STEP = 6;
+                if ($cards.length <= MOB_STEP) return;
+                $cards.slice(MOB_STEP).addClass('is-mob-hidden');
+                var shown = MOB_STEP;
+                var $wrap = $('<div class="mob-load-more-wrap"></div>');
+                var $btn = $('<button type="button" class="mob-load-more-btn">Load More <i class="fas fa-chevron-down"></i></button>').appendTo($wrap);
+                $grid.after($wrap);
+                $btn.on('click', function () {
+                    var $hidden = $grid.find('.property-card.is-mob-hidden');
+                    $hidden.slice(0, MOB_STEP).removeClass('is-mob-hidden');
+                    shown += MOB_STEP;
+                    if (shown >= $cards.length) {
+                        $wrap.remove();
+                    }
+                });
+            });
+        }
+
+        // Useful Collections: show first 10 only + Load More button
+        var $ucGrid = $('.useful-collections-grid');
+        if ($ucGrid.length) {
+            var $ucItems = $ucGrid.children();
+            var UC_STEP = 10;
+            if ($ucItems.length > UC_STEP) {
+                $ucItems.slice(UC_STEP).addClass('is-col-hidden');
+                var ucShown = UC_STEP;
+                var $ucWrap = $('<div class="uc-load-more-wrap"></div>');
+                var $ucBtn = $('<button type="button" class="uc-load-more-btn">Load More <i class="fas fa-chevron-down"></i></button>').appendTo($ucWrap);
+                $ucGrid.after($ucWrap);
+                $ucBtn.on('click', function () {
+                    $ucGrid.children('.is-col-hidden').slice(0, UC_STEP).removeClass('is-col-hidden');
+                    ucShown += UC_STEP;
+                    if (ucShown >= $ucItems.length) {
+                        $ucWrap.remove();
+                    }
+                });
+            }
+        }
     });
     
 })(jQuery);
