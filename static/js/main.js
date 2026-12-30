@@ -2429,6 +2429,12 @@
             });
         }
 
+        // Smoothly slide floating AI chat icon up vertically when back-to-top appears
+        $(window).on('scroll.bttSync', function () {
+            $('body').toggleClass('has-back-to-top', $(window).scrollTop() > 200);
+        });
+        $('body').toggleClass('has-back-to-top', $(window).scrollTop() > 200);
+
         // Hero Video borderless vertical-line typing & reverse effect
         var $heroTypeEl = $('#heroTypeText');
         if ($heroTypeEl.length) {
