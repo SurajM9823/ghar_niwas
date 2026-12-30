@@ -1,0 +1,1246 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+
+
+            <!-- Hero Video Start -->
+            <div id="carousel" class="carousel hero-video-section">
+                <video class="hero-video" autoplay muted loop playsinline poster="{% static 'img/carousel-1.jpg' %}">
+                    <source src="{% static 'img/carsoul.mp4' %}" type="video/mp4">
+                </video>
+                <div class="hero-property-search">
+                    <h2 class="hero-search-title">FIND YOUR PROPERTY</h2>
+                    <form class="hero-search-form" action="{% url 'portfolio' %}" method="get">
+                        <div class="hero-search-field">
+                            <label for="hero-looking-for">I'm looking for</label>
+                            <select id="hero-looking-for" name="type">
+                                <option value="">All Properties</option>
+                                <option value="house">House</option>
+                                <option value="apartment">Apartment</option>
+                                <option value="land" selected>Lands</option>
+                                <option value="office">Office Space</option>
+                                <option value="shop">Shutter &amp; Shop Space</option>
+                                <option value="commercial">Commercial Building/Space</option>
+                            </select>
+                        </div>
+                        <div class="hero-search-field">
+                            <label for="hero-location">Location</label>
+                            <select id="hero-location" name="location" class="js-location-select">
+                                <option value="">Select Location</option>
+                                <option value="kathmandu">Kathmandu</option>
+                                <option value="lalitpur">Lalitpur</option>
+                                <option value="bhaktapur">Bhaktapur</option>
+                                <option value="pokhara">Pokhara</option>
+                                <option value="chitwan">Chitwan</option>
+                                <option value="butwal">Butwal</option>
+                                <option value="biratnagar">Biratnagar</option>
+                                <option value="dharan">Dharan</option>
+                                <option value="itahari">Itahari</option>
+                                <option value="hetauda">Hetauda</option>
+                            </select>
+                        </div>
+                        <div class="hero-search-field">
+                            <label for="hero-budget">Maximum Budget</label>
+                            <select id="hero-budget" name="budget" class="js-budget-select">
+                                <option value="">Select or Type Budget</option>
+                                <option value="50l">Up to 50 Lakhs</option>
+                                <option value="1cr">Up to 1 Crore</option>
+                                <option value="2cr">Up to 2 Crore</option>
+                                <option value="5cr">Up to 5 Crore</option>
+                                <option value="5cr+">5 Crore+</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="hero-search-submit">Search</button>
+                    </form>
+                </div>
+            </div>
+            <!-- Hero Video End -->
+
+
+            <!-- Feature Start-->
+            <div class="feature feature-categories wow fadeInUp" data-wow-delay="0.1s">
+                <div class="container-fluid p-0">
+                    <div class="feature-category-grid">
+                        <a href="{% url 'portfolio' %}?mainCategory=residential" class="feature-category-box">
+                            <div class="feature-category-icon"><i class="fas fa-home"></i></div>
+                            <h3>Residential Properties</h3>
+                        </a>
+                        <a href="{% url 'portfolio' %}?mainCategory=land_cat" class="feature-category-box">
+                            <div class="feature-category-icon"><i class="fas fa-map-marked-alt"></i></div>
+                            <h3>Land &amp; Plots</h3>
+                        </a>
+                        <a href="{% url 'portfolio' %}?mainCategory=commercial_cat" class="feature-category-box">
+                            <div class="feature-category-icon"><i class="fas fa-building"></i></div>
+                            <h3>Commercial Properties</h3>
+                        </a>
+                        <a href="{% url 'portfolio' %}?mainCategory=hospitality" class="feature-category-box">
+                            <div class="feature-category-icon"><i class="fas fa-hotel"></i></div>
+                            <h3>Hospitality Properties</h3>
+                        </a>
+                        <a href="{% url 'portfolio' %}?mainCategory=institutional" class="feature-category-box">
+                            <div class="feature-category-icon"><i class="fas fa-university"></i></div>
+                            <h3>Institutional Properties</h3>
+                        </a>
+                        <a href="{% url 'portfolio' %}?mainCategory=agricultural_cat" class="feature-category-box">
+                            <div class="feature-category-icon"><i class="fas fa-tractor"></i></div>
+                            <h3>Agricultural Properties</h3>
+                        </a>
+                        <a href="{% url 'portfolio' %}?mainCategory=special" class="feature-category-box">
+                            <div class="feature-category-icon"><i class="fas fa-warehouse"></i></div>
+                            <h3>Special Purpose Properties</h3>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <!-- Feature End-->
+
+
+            <!-- Property Listings Start -->
+            <div class="property-listings wow fadeInUp" data-wow-delay="0.1s">
+                <div class="container-fluid px-4">
+
+                    <!-- Newest Listings -->
+                    <div class="listing-section-block">
+                        <div class="listings-top-bar">
+                            <div class="section-header text-left m-0">
+                                <p>Newest Listings</p>
+                            </div>
+                            <a class="listings-view-all-inline" href="{% url 'portfolio' %}?filter=newest">View All <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                        <div class="property-grid">
+                            <div class="property-card-col">
+                                <article class="property-card">
+                                    <div class="property-card-media">
+                                        <img src="{% static 'img/portfolio-3.jpg' %}" alt="Prime Residential Land">
+                                        <div class="property-badges">
+                                            <span class="badge-purpose badge-sale">For Sale</span>
+                                            <span class="badge-tier badge-newest"><i class="fas fa-bolt"></i> Newest</span>
+                                        </div>
+                                        <span class="property-photo-count"><i class="fas fa-camera"></i> 5</span>
+                                        <div class="property-price">Rs. 45 Lakh / Aana</div>
+                                    </div>
+                                    <div class="property-card-body">
+                                        <span class="property-category-tag">Land</span>
+                                        <h3 class="property-title"><a href="{% url 'portfolio' %}">Prime South-Facing Residential Plot</a></h3>
+                                        <p class="property-location"><i class="fas fa-map-marker-alt"></i> Bhaisepati, Lalitpur</p>
+                                        <div class="property-specs">
+                                            <span><i class="fas fa-vector-square"></i> 8 Aana</span>
+                                            <span><i class="fas fa-road"></i> 20 ft Road</span>
+                                            <span><i class="fas fa-compass"></i> South</span>
+                                        </div>
+                                    </div>
+                                    <div class="property-card-footer">
+                                        <span class="property-meta"><i class="far fa-clock"></i> 5 hours ago</span>
+                                        <a href="{% url 'portfolio' %}" class="property-detail-link">View Details <i class="fas fa-arrow-right"></i></a>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="property-card-col">
+                                <article class="property-card">
+                                    <div class="property-card-media">
+                                        <img src="{% static 'img/portfolio-4.jpg' %}" alt="Corporate Office Space">
+                                        <div class="property-badges">
+                                            <span class="badge-purpose badge-rent">For Rent</span>
+                                            <span class="badge-tier badge-newest"><i class="fas fa-bolt"></i> Newest</span>
+                                        </div>
+                                        <span class="property-photo-count"><i class="fas fa-camera"></i> 7</span>
+                                        <div class="property-price">Rs. 1.10 Lakh / mo</div>
+                                    </div>
+                                    <div class="property-card-body">
+                                        <span class="property-category-tag">Office Space</span>
+                                        <h3 class="property-title"><a href="{% url 'portfolio' %}">Ready-to-Move Corporate Office Floor</a></h3>
+                                        <p class="property-location"><i class="fas fa-map-marker-alt"></i> Durbar Marg, Kathmandu</p>
+                                        <div class="property-specs">
+                                            <span><i class="fas fa-door-open"></i> 6 Rooms</span>
+                                            <span><i class="fas fa-bath"></i> 2 Baths</span>
+                                            <span><i class="fas fa-vector-square"></i> 2,200 sq.ft</span>
+                                            <span><i class="fas fa-car"></i> 4 Parking</span>
+                                        </div>
+                                    </div>
+                                    <div class="property-card-footer">
+                                        <span class="property-meta"><i class="far fa-clock"></i> Today</span>
+                                        <a href="{% url 'portfolio' %}" class="property-detail-link">View Details <i class="fas fa-arrow-right"></i></a>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="property-card-col">
+                                <article class="property-card">
+                                    <div class="property-card-media">
+                                        <img src="{% static 'img/service-2.jpg' %}" alt="2BHK Modern Flat">
+                                        <div class="property-badges">
+                                            <span class="badge-purpose badge-rent">For Rent</span>
+                                            <span class="badge-tier badge-newest"><i class="fas fa-bolt"></i> Newest</span>
+                                        </div>
+                                        <span class="property-photo-count"><i class="fas fa-camera"></i> 5</span>
+                                        <div class="property-price">Rs. 42,000 / mo</div>
+                                    </div>
+                                    <div class="property-card-body">
+                                        <span class="property-category-tag">Apartment</span>
+                                        <h3 class="property-title"><a href="{% url 'portfolio' %}">Bright 2BHK City View Flat</a></h3>
+                                        <p class="property-location"><i class="fas fa-map-marker-alt"></i> Sanepa, Lalitpur</p>
+                                        <div class="property-specs">
+                                            <span><i class="fas fa-bed"></i> 2 Rooms</span>
+                                            <span><i class="fas fa-bath"></i> 2 Baths</span>
+                                            <span><i class="fas fa-vector-square"></i> 1,100 sq.ft</span>
+                                            <span><i class="fas fa-car"></i> 1 Parking</span>
+                                        </div>
+                                    </div>
+                                    <div class="property-card-footer">
+                                        <span class="property-meta"><i class="far fa-clock"></i> 6 hours ago</span>
+                                        <a href="{% url 'portfolio' %}" class="property-detail-link">View Details <i class="fas fa-arrow-right"></i></a>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="property-card-col">
+                                <article class="property-card">
+                                    <div class="property-card-media">
+                                        <img src="{% static 'img/service-4.jpg' %}" alt="IT Hub Office Suite">
+                                        <div class="property-badges">
+                                            <span class="badge-purpose badge-rent">For Rent</span>
+                                            <span class="badge-tier badge-newest"><i class="fas fa-bolt"></i> Newest</span>
+                                        </div>
+                                        <span class="property-photo-count"><i class="fas fa-camera"></i> 6</span>
+                                        <div class="property-price">Rs. 85,000 / mo</div>
+                                    </div>
+                                    <div class="property-card-body">
+                                        <span class="property-category-tag">Office Space</span>
+                                        <h3 class="property-title"><a href="{% url 'portfolio' %}">Furnished IT Hub Office Suite</a></h3>
+                                        <p class="property-location"><i class="fas fa-map-marker-alt"></i> Kupondole, Lalitpur</p>
+                                        <div class="property-specs">
+                                            <span><i class="fas fa-door-open"></i> 4 Rooms</span>
+                                            <span><i class="fas fa-bath"></i> 2 Baths</span>
+                                            <span><i class="fas fa-vector-square"></i> 1,500 sq.ft</span>
+                                            <span><i class="fas fa-car"></i> 3 Parking</span>
+                                        </div>
+                                    </div>
+                                    <div class="property-card-footer">
+                                        <span class="property-meta"><i class="far fa-clock"></i> 12 hours ago</span>
+                                        <a href="{% url 'portfolio' %}" class="property-detail-link">View Details <i class="fas fa-arrow-right"></i></a>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="property-card-col">
+                                <article class="property-card">
+                                    <div class="property-card-media">
+                                        <img src="{% static 'img/portfolio-6.jpg' %}" alt="Shutter and Shop Space">
+                                        <div class="property-badges">
+                                            <span class="badge-purpose badge-rent">For Rent</span>
+                                            <span class="badge-tier badge-newest"><i class="fas fa-bolt"></i> Newest</span>
+                                        </div>
+                                        <span class="property-photo-count"><i class="fas fa-camera"></i> 4</span>
+                                        <div class="property-price">Rs. 38,000 / mo</div>
+                                    </div>
+                                    <div class="property-card-body">
+                                        <span class="property-category-tag">Shutter &amp; Shop Space</span>
+                                        <h3 class="property-title"><a href="{% url 'portfolio' %}">Double-Shutter Ground Floor Retail Space</a></h3>
+                                        <p class="property-location"><i class="fas fa-map-marker-alt"></i> Lakeside, Pokhara</p>
+                                        <div class="property-specs">
+                                            <span><i class="fas fa-store"></i> 2 Shutters</span>
+                                            <span><i class="fas fa-bath"></i> 1 Bath</span>
+                                            <span><i class="fas fa-vector-square"></i> 540 sq.ft</span>
+                                            <span><i class="fas fa-road"></i> Main Road</span>
+                                        </div>
+                                    </div>
+                                    <div class="property-card-footer">
+                                        <span class="property-meta"><i class="far fa-clock"></i> 1 day ago</span>
+                                        <a href="{% url 'portfolio' %}" class="property-detail-link">View Details <i class="fas fa-arrow-right"></i></a>
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Featured Listings -->
+                    <div class="listing-section-block">
+                        <div class="listings-top-bar">
+                            <div class="section-header text-left m-0">
+                                <p>Featured Listings</p>
+                            </div>
+                            <a class="listings-view-all-inline" href="{% url 'portfolio' %}?filter=featured">View All <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                        <div class="property-grid">
+                            <div class="property-card-col">
+                                <article class="property-card">
+                                    <div class="property-card-media">
+                                        <img src="{% static 'img/portfolio-2.jpg' %}" alt="Luxury 3BHK Apartment">
+                                        <div class="property-badges">
+                                            <span class="badge-purpose badge-rent">For Rent</span>
+                                            <span class="badge-tier badge-featured"><i class="fas fa-star"></i> Featured</span>
+                                        </div>
+                                        <span class="property-photo-count"><i class="fas fa-camera"></i> 6</span>
+                                        <div class="property-price">Rs. 65,000 / mo</div>
+                                    </div>
+                                    <div class="property-card-body">
+                                        <span class="property-category-tag">Apartment</span>
+                                        <h3 class="property-title"><a href="{% url 'portfolio' %}">Luxury 3BHK Furnished Apartment</a></h3>
+                                        <p class="property-location"><i class="fas fa-map-marker-alt"></i> Jhamsikhel, Lalitpur</p>
+                                        <div class="property-specs">
+                                            <span><i class="fas fa-bed"></i> 3 Rooms</span>
+                                            <span><i class="fas fa-bath"></i> 3 Baths</span>
+                                            <span><i class="fas fa-vector-square"></i> 1,650 sq.ft</span>
+                                            <span><i class="fas fa-car"></i> 1 Parking</span>
+                                        </div>
+                                    </div>
+                                    <div class="property-card-footer">
+                                        <span class="property-meta"><i class="far fa-clock"></i> 3 days ago</span>
+                                        <a href="{% url 'portfolio' %}" class="property-detail-link">View Details <i class="fas fa-arrow-right"></i></a>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="property-card-col">
+                                <article class="property-card">
+                                    <div class="property-card-media">
+                                        <img src="{% static 'img/service-3.jpg' %}" alt="Highway Commercial Plot">
+                                        <div class="property-badges">
+                                            <span class="badge-purpose badge-sale">For Sale</span>
+                                            <span class="badge-tier badge-featured"><i class="fas fa-star"></i> Featured</span>
+                                        </div>
+                                        <span class="property-photo-count"><i class="fas fa-camera"></i> 4</span>
+                                        <div class="property-price">Rs. 62 Lakh / Aana</div>
+                                    </div>
+                                    <div class="property-card-body">
+                                        <span class="property-category-tag">Land</span>
+                                        <h3 class="property-title"><a href="{% url 'portfolio' %}">Highway Touch Commercial Plot</a></h3>
+                                        <p class="property-location"><i class="fas fa-map-marker-alt"></i> Suryabinayak, Bhaktapur</p>
+                                        <div class="property-specs">
+                                            <span><i class="fas fa-vector-square"></i> 10 Aana</span>
+                                            <span><i class="fas fa-road"></i> 26 ft Road</span>
+                                            <span><i class="fas fa-compass"></i> East</span>
+                                        </div>
+                                    </div>
+                                    <div class="property-card-footer">
+                                        <span class="property-meta"><i class="far fa-clock"></i> 3 days ago</span>
+                                        <a href="{% url 'portfolio' %}" class="property-detail-link">View Details <i class="fas fa-arrow-right"></i></a>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="property-card-col">
+                                <article class="property-card">
+                                    <div class="property-card-media">
+                                        <img src="{% static 'img/service-5.jpg' %}" alt="Family Residence">
+                                        <div class="property-badges">
+                                            <span class="badge-purpose badge-sale">For Sale</span>
+                                            <span class="badge-tier badge-featured"><i class="fas fa-star"></i> Featured</span>
+                                        </div>
+                                        <span class="property-photo-count"><i class="fas fa-camera"></i> 8</span>
+                                        <div class="property-price">Rs. 2.65 Cr</div>
+                                    </div>
+                                    <div class="property-card-body">
+                                        <span class="property-category-tag">House</span>
+                                        <h3 class="property-title"><a href="{% url 'portfolio' %}">Newly Built 4BHK Family Home</a></h3>
+                                        <p class="property-location"><i class="fas fa-map-marker-alt"></i> Imadol, Lalitpur</p>
+                                        <div class="property-specs">
+                                            <span><i class="fas fa-bed"></i> 4 Rooms</span>
+                                            <span><i class="fas fa-bath"></i> 3 Baths</span>
+                                            <span><i class="fas fa-vector-square"></i> 4.5 Aana</span>
+                                            <span><i class="fas fa-car"></i> 2 Parking</span>
+                                        </div>
+                                    </div>
+                                    <div class="property-card-footer">
+                                        <span class="property-meta"><i class="far fa-clock"></i> 4 days ago</span>
+                                        <a href="{% url 'portfolio' %}" class="property-detail-link">View Details <i class="fas fa-arrow-right"></i></a>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="property-card-col">
+                                <article class="property-card">
+                                    <div class="property-card-media">
+                                        <img src="{% static 'img/service-6.jpg' %}" alt="Showroom Space">
+                                        <div class="property-badges">
+                                            <span class="badge-purpose badge-rent">For Rent</span>
+                                            <span class="badge-tier badge-featured"><i class="fas fa-star"></i> Featured</span>
+                                        </div>
+                                        <span class="property-photo-count"><i class="fas fa-camera"></i> 5</span>
+                                        <div class="property-price">Rs. 95,000 / mo</div>
+                                    </div>
+                                    <div class="property-card-body">
+                                        <span class="property-category-tag">Commercial Building</span>
+                                        <h3 class="property-title"><a href="{% url 'portfolio' %}">Glass-Front Main Road Showroom</a></h3>
+                                        <p class="property-location"><i class="fas fa-map-marker-alt"></i> Putalisadak, Kathmandu</p>
+                                        <div class="property-specs">
+                                            <span><i class="fas fa-store"></i> 1,800 sq.ft</span>
+                                            <span><i class="fas fa-bath"></i> 2 Baths</span>
+                                            <span><i class="fas fa-car"></i> 3 Parking</span>
+                                        </div>
+                                    </div>
+                                    <div class="property-card-footer">
+                                        <span class="property-meta"><i class="far fa-clock"></i> 5 days ago</span>
+                                        <a href="{% url 'portfolio' %}" class="property-detail-link">View Details <i class="fas fa-arrow-right"></i></a>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="property-card-col">
+                                <article class="property-card">
+                                    <div class="property-card-media">
+                                        <img src="{% static 'img/blog-1.jpg' %}" alt="Duplex Villa">
+                                        <div class="property-badges">
+                                            <span class="badge-purpose badge-sale">For Sale</span>
+                                            <span class="badge-tier badge-featured"><i class="fas fa-star"></i> Featured</span>
+                                        </div>
+                                        <span class="property-photo-count"><i class="fas fa-camera"></i> 7</span>
+                                        <div class="property-price">Rs. 3.45 Cr</div>
+                                    </div>
+                                    <div class="property-card-body">
+                                        <span class="property-category-tag">House</span>
+                                        <h3 class="property-title"><a href="{% url 'portfolio' %}">Contemporary Duplex Colony Villa</a></h3>
+                                        <p class="property-location"><i class="fas fa-map-marker-alt"></i> Sitapaila, Kathmandu</p>
+                                        <div class="property-specs">
+                                            <span><i class="fas fa-bed"></i> 5 Rooms</span>
+                                            <span><i class="fas fa-bath"></i> 4 Baths</span>
+                                            <span><i class="fas fa-vector-square"></i> 5.5 Aana</span>
+                                            <span><i class="fas fa-car"></i> 2 Parking</span>
+                                        </div>
+                                    </div>
+                                    <div class="property-card-footer">
+                                        <span class="property-meta"><i class="far fa-clock"></i> 1 week ago</span>
+                                        <a href="{% url 'portfolio' %}" class="property-detail-link">View Details <i class="fas fa-arrow-right"></i></a>
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Top Listings -->
+                    <div class="listing-section-block mb-0">
+                        <div class="listings-top-bar">
+                            <div class="section-header text-left m-0">
+                                <p>Top Listings</p>
+                            </div>
+                            <a class="listings-view-all-inline" href="{% url 'portfolio' %}?filter=top">View All <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                        <div class="property-grid">
+                            <div class="property-card-col">
+                                <article class="property-card">
+                                    <div class="property-card-media">
+                                        <img src="{% static 'img/portfolio-1.jpg' %}" alt="Modern 2.5 Storey Bungalow">
+                                        <div class="property-badges">
+                                            <span class="badge-purpose badge-sale">For Sale</span>
+                                            <span class="badge-tier badge-top"><i class="fas fa-crown"></i> Top</span>
+                                        </div>
+                                        <span class="property-photo-count"><i class="fas fa-camera"></i> 8</span>
+                                        <div class="property-price">Rs. 3.25 Cr</div>
+                                    </div>
+                                    <div class="property-card-body">
+                                        <span class="property-category-tag">House</span>
+                                        <h3 class="property-title"><a href="{% url 'portfolio' %}">Modern 2.5 Storey Bungalow</a></h3>
+                                        <p class="property-location"><i class="fas fa-map-marker-alt"></i> Budhanilkantha, Kathmandu</p>
+                                        <div class="property-specs">
+                                            <span><i class="fas fa-bed"></i> 5 Rooms</span>
+                                            <span><i class="fas fa-bath"></i> 4 Baths</span>
+                                            <span><i class="fas fa-vector-square"></i> 6 Aana</span>
+                                            <span><i class="fas fa-car"></i> 2 Parking</span>
+                                        </div>
+                                    </div>
+                                    <div class="property-card-footer">
+                                        <span class="property-meta"><i class="far fa-clock"></i> 2 days ago</span>
+                                        <a href="{% url 'portfolio' %}" class="property-detail-link">View Details <i class="fas fa-arrow-right"></i></a>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="property-card-col">
+                                <article class="property-card">
+                                    <div class="property-card-media">
+                                        <img src="{% static 'img/portfolio-5.jpg' %}" alt="Commercial Building">
+                                        <div class="property-badges">
+                                            <span class="badge-purpose badge-sale">For Sale</span>
+                                            <span class="badge-tier badge-top"><i class="fas fa-crown"></i> Top</span>
+                                        </div>
+                                        <span class="property-photo-count"><i class="fas fa-camera"></i> 10</span>
+                                        <div class="property-price">Rs. 7.80 Cr</div>
+                                    </div>
+                                    <div class="property-card-body">
+                                        <span class="property-category-tag">Commercial Building</span>
+                                        <h3 class="property-title"><a href="{% url 'portfolio' %}">5-Storey Main Road Commercial Complex</a></h3>
+                                        <p class="property-location"><i class="fas fa-map-marker-alt"></i> New Baneshwor, Kathmandu</p>
+                                        <div class="property-specs">
+                                            <span><i class="fas fa-layer-group"></i> 5 Floors</span>
+                                            <span><i class="fas fa-door-open"></i> 18 Rooms</span>
+                                            <span><i class="fas fa-vector-square"></i> 7.5 Aana</span>
+                                            <span><i class="fas fa-car"></i> 6 Parking</span>
+                                        </div>
+                                    </div>
+                                    <div class="property-card-footer">
+                                        <span class="property-meta"><i class="far fa-clock"></i> 4 days ago</span>
+                                        <a href="{% url 'portfolio' %}" class="property-detail-link">View Details <i class="fas fa-arrow-right"></i></a>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="property-card-col">
+                                <article class="property-card">
+                                    <div class="property-card-media">
+                                        <img src="{% static 'img/service-1.jpg' %}" alt="Semi-Furnished Villa">
+                                        <div class="property-badges">
+                                            <span class="badge-purpose badge-sale">For Sale</span>
+                                            <span class="badge-tier badge-top"><i class="fas fa-crown"></i> Top</span>
+                                        </div>
+                                        <span class="property-photo-count"><i class="fas fa-camera"></i> 9</span>
+                                        <div class="property-price">Rs. 4.10 Cr</div>
+                                    </div>
+                                    <div class="property-card-body">
+                                        <span class="property-category-tag">House</span>
+                                        <h3 class="property-title"><a href="{% url 'portfolio' %}">Semi-Furnished Garden Villa</a></h3>
+                                        <p class="property-location"><i class="fas fa-map-marker-alt"></i> Maharajgunj, Kathmandu</p>
+                                        <div class="property-specs">
+                                            <span><i class="fas fa-bed"></i> 6 Rooms</span>
+                                            <span><i class="fas fa-bath"></i> 5 Baths</span>
+                                            <span><i class="fas fa-vector-square"></i> 8 Aana</span>
+                                            <span><i class="fas fa-car"></i> 3 Parking</span>
+                                        </div>
+                                    </div>
+                                    <div class="property-card-footer">
+                                        <span class="property-meta"><i class="far fa-clock"></i> 2 days ago</span>
+                                        <a href="{% url 'portfolio' %}" class="property-detail-link">View Details <i class="fas fa-arrow-right"></i></a>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="property-card-col">
+                                <article class="property-card">
+                                    <div class="property-card-media">
+                                        <img src="{% static 'img/blog-2.jpg' %}" alt="Penthouse Suite">
+                                        <div class="property-badges">
+                                            <span class="badge-purpose badge-sale">For Sale</span>
+                                            <span class="badge-tier badge-top"><i class="fas fa-crown"></i> Top</span>
+                                        </div>
+                                        <span class="property-photo-count"><i class="fas fa-camera"></i> 8</span>
+                                        <div class="property-price">Rs. 2.95 Cr</div>
+                                    </div>
+                                    <div class="property-card-body">
+                                        <span class="property-category-tag">Apartment</span>
+                                        <h3 class="property-title"><a href="{% url 'portfolio' %}">Skyline Terrace Penthouse 4BHK</a></h3>
+                                        <p class="property-location"><i class="fas fa-map-marker-alt"></i> Lazimpat, Kathmandu</p>
+                                        <div class="property-specs">
+                                            <span><i class="fas fa-bed"></i> 4 Rooms</span>
+                                            <span><i class="fas fa-bath"></i> 4 Baths</span>
+                                            <span><i class="fas fa-vector-square"></i> 2,400 sq.ft</span>
+                                            <span><i class="fas fa-car"></i> 2 Parking</span>
+                                        </div>
+                                    </div>
+                                    <div class="property-card-footer">
+                                        <span class="property-meta"><i class="far fa-clock"></i> 5 days ago</span>
+                                        <a href="{% url 'portfolio' %}" class="property-detail-link">View Details <i class="fas fa-arrow-right"></i></a>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="property-card-col">
+                                <article class="property-card">
+                                    <div class="property-card-media">
+                                        <img src="{% static 'img/blog-3.jpg' %}" alt="Resort Land Plot">
+                                        <div class="property-badges">
+                                            <span class="badge-purpose badge-sale">For Sale</span>
+                                            <span class="badge-tier badge-top"><i class="fas fa-crown"></i> Top</span>
+                                        </div>
+                                        <span class="property-photo-count"><i class="fas fa-camera"></i> 6</span>
+                                        <div class="property-price">Rs. 36 Lakh / Aana</div>
+                                    </div>
+                                    <div class="property-card-body">
+                                        <span class="property-category-tag">Land</span>
+                                        <h3 class="property-title"><a href="{% url 'portfolio' %}">Panoramic Hilltop Resort Land</a></h3>
+                                        <p class="property-location"><i class="fas fa-map-marker-alt"></i> Nagarkot, Bhaktapur</p>
+                                        <div class="property-specs">
+                                            <span><i class="fas fa-vector-square"></i> 1 Ropani</span>
+                                            <span><i class="fas fa-road"></i> 20 ft Road</span>
+                                            <span><i class="fas fa-mountain"></i> Mountain View</span>
+                                        </div>
+                                    </div>
+                                    <div class="property-card-footer">
+                                        <span class="property-meta"><i class="far fa-clock"></i> 6 days ago</span>
+                                        <a href="{% url 'portfolio' %}" class="property-detail-link">View Details <i class="fas fa-arrow-right"></i></a>
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <!-- Property Listings End -->
+
+
+            <!-- Bumper Offer Showcase Start -->
+            <div class="video video-bumper-section wow fadeIn" data-wow-delay="0.1s">
+                <div class="container-fluid px-4">
+                    <div class="bumper-carousel-wrap" id="bumperShowcase">
+                        <button type="button" class="bumper-nav-btn bumper-prev" aria-label="Previous offers"><i class="fas fa-chevron-left"></i></button>
+                        <button type="button" class="bumper-nav-btn bumper-next" aria-label="Next offers"><i class="fas fa-chevron-right"></i></button>
+
+                        <div class="bumper-slide is-active">
+                            <div class="bumper-two-col-grid">
+                                <div class="bumper-card">
+                                    <div class="bumper-media">
+                                        <img src="{% static 'img/portfolio-1.jpg' %}" alt="Budhanilkantha Luxury Bungalow">
+                                        <div class="bumper-media-top">
+                                            <span class="bumper-media-pill"><i class="fas fa-images"></i> 8</span>
+                                            <button type="button" class="bumper-media-pill bumper-video-btn" data-toggle="modal" data-src="https://www.youtube.com/embed/DWRcNpR6Kdc" data-target="#videoModal">
+                                                <i class="fas fa-play"></i> Video
+                                            </button>
+                                        </div>
+                                        <span class="bumper-status-pill"><i class="fas fa-fire"></i> Bumper Offer</span>
+                                    </div>
+                                    <div class="bumper-content">
+                                        <div class="bumper-top-meta">
+                                            <h3 class="bumper-prop-title"><a href="{% url 'portfolio' %}">Budhanilkantha Luxury Bungalow</a></h3>
+                                            <p class="bumper-prop-sub">5 BHK House, Kathmandu <a href="{% url 'contact' %}" class="bumper-map-link"><i class="fas fa-map-marker-alt"></i> Map</a></p>
+                                            <div class="bumper-price-row">
+                                                <span class="bumper-price-main">Rs. 2.95 Cr</span>
+                                                <span class="bumper-price-old">Rs. 3.25 Cr</span>
+                                            </div>
+                                        </div>
+                                        <div class="bumper-faded-hr"></div>
+                                        <div class="bumper-specs-grid">
+                                            <div class="bumper-spec-item"><i class="fas fa-bed"></i><div><small>Config</small><strong>5 BHK + 4 Baths</strong></div></div>
+                                            <div class="bumper-spec-item"><i class="fas fa-vector-square"></i><div><small>Area</small><strong>6 Aana</strong></div></div>
+                                            <div class="bumper-spec-item"><i class="fas fa-couch"></i><div><small>Furnishing</small><strong>Semi-Furnished</strong></div></div>
+                                            <div class="bumper-spec-item"><i class="fas fa-car"></i><div><small>Parking</small><strong>2 Cars + Bikes</strong></div></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="bumper-card">
+                                    <div class="bumper-media">
+                                        <img src="{% static 'img/portfolio-2.jpg' %}" alt="Jhamsikhel Sky Apartment">
+                                        <div class="bumper-media-top">
+                                            <span class="bumper-media-pill"><i class="fas fa-images"></i> 6</span>
+                                            <button type="button" class="bumper-media-pill bumper-video-btn" data-toggle="modal" data-src="https://www.youtube.com/embed/DWRcNpR6Kdc" data-target="#videoModal">
+                                                <i class="fas fa-play"></i> Video
+                                            </button>
+                                        </div>
+                                        <span class="bumper-status-pill bumper-status-green"><i class="fas fa-bolt"></i> 0% Brokerage</span>
+                                    </div>
+                                    <div class="bumper-content">
+                                        <div class="bumper-top-meta">
+                                            <h3 class="bumper-prop-title"><a href="{% url 'portfolio' %}">Jhamsikhel Sky Apartment</a></h3>
+                                            <p class="bumper-prop-sub">3 BHK Flat, Lalitpur <a href="{% url 'contact' %}" class="bumper-map-link"><i class="fas fa-map-marker-alt"></i> Map</a></p>
+                                            <div class="bumper-price-row">
+                                                <span class="bumper-price-main">Rs. 58,000 <small>/ mo</small></span>
+                                                <span class="bumper-price-old">Rs. 65,000</span>
+                                            </div>
+                                        </div>
+                                        <div class="bumper-faded-hr"></div>
+                                        <div class="bumper-specs-grid">
+                                            <div class="bumper-spec-item"><i class="fas fa-bed"></i><div><small>Config</small><strong>3 BHK + 3 Baths</strong></div></div>
+                                            <div class="bumper-spec-item"><i class="fas fa-vector-square"></i><div><small>Area</small><strong>1,650 Sq.Ft.</strong></div></div>
+                                            <div class="bumper-spec-item"><i class="fas fa-couch"></i><div><small>Furnishing</small><strong>Fully Furnished</strong></div></div>
+                                            <div class="bumper-spec-item"><i class="fas fa-car"></i><div><small>Parking</small><strong>1 Covered</strong></div></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bumper-slide">
+                            <div class="bumper-two-col-grid">
+                                <div class="bumper-card">
+                                    <div class="bumper-media">
+                                        <img src="{% static 'img/portfolio-5.jpg' %}" alt="New Baneshwor Commercial Hub">
+                                        <div class="bumper-media-top">
+                                            <span class="bumper-media-pill"><i class="fas fa-images"></i> 10</span>
+                                            <button type="button" class="bumper-media-pill bumper-video-btn" data-toggle="modal" data-src="https://www.youtube.com/embed/DWRcNpR6Kdc" data-target="#videoModal">
+                                                <i class="fas fa-play"></i> Video
+                                            </button>
+                                        </div>
+                                        <span class="bumper-status-pill"><i class="fas fa-crown"></i> Price Drop</span>
+                                    </div>
+                                    <div class="bumper-content">
+                                        <div class="bumper-top-meta">
+                                            <h3 class="bumper-prop-title"><a href="{% url 'portfolio' %}">New Baneshwor Commercial Hub</a></h3>
+                                            <p class="bumper-prop-sub">5-Storey Building, Kathmandu <a href="{% url 'contact' %}" class="bumper-map-link"><i class="fas fa-map-marker-alt"></i> Map</a></p>
+                                            <div class="bumper-price-row">
+                                                <span class="bumper-price-main">Rs. 7.20 Cr</span>
+                                                <span class="bumper-price-old">Rs. 7.80 Cr</span>
+                                            </div>
+                                        </div>
+                                        <div class="bumper-faded-hr"></div>
+                                        <div class="bumper-specs-grid">
+                                            <div class="bumper-spec-item"><i class="fas fa-door-open"></i><div><small>Config</small><strong>18 Rooms + 6 Baths</strong></div></div>
+                                            <div class="bumper-spec-item"><i class="fas fa-vector-square"></i><div><small>Area</small><strong>7.5 Aana</strong></div></div>
+                                            <div class="bumper-spec-item"><i class="fas fa-layer-group"></i><div><small>Floors</small><strong>5 Storeys</strong></div></div>
+                                            <div class="bumper-spec-item"><i class="fas fa-car"></i><div><small>Parking</small><strong>6 Cars Basement</strong></div></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="bumper-card">
+                                    <div class="bumper-media">
+                                        <img src="{% static 'img/service-3.jpg' %}" alt="Bhaisepati Residential Plot">
+                                        <div class="bumper-media-top">
+                                            <span class="bumper-media-pill"><i class="fas fa-images"></i> 5</span>
+                                            <button type="button" class="bumper-media-pill bumper-video-btn" data-toggle="modal" data-src="https://www.youtube.com/embed/DWRcNpR6Kdc" data-target="#videoModal">
+                                                <i class="fas fa-play"></i> Video
+                                            </button>
+                                        </div>
+                                        <span class="bumper-status-pill bumper-status-green"><i class="fas fa-tag"></i> Hot Deal</span>
+                                    </div>
+                                    <div class="bumper-content">
+                                        <div class="bumper-top-meta">
+                                            <h3 class="bumper-prop-title"><a href="{% url 'portfolio' %}">Bhaisepati Residential Plot</a></h3>
+                                            <p class="bumper-prop-sub">Prime Land, Lalitpur <a href="{% url 'contact' %}" class="bumper-map-link"><i class="fas fa-map-marker-alt"></i> Map</a></p>
+                                            <div class="bumper-price-row">
+                                                <span class="bumper-price-main">Rs. 41 Lakh <small>/ Aana</small></span>
+                                                <span class="bumper-price-old">Rs. 45 Lakh</span>
+                                            </div>
+                                        </div>
+                                        <div class="bumper-faded-hr"></div>
+                                        <div class="bumper-specs-grid">
+                                            <div class="bumper-spec-item"><i class="fas fa-vector-square"></i><div><small>Area</small><strong>8 Aana</strong></div></div>
+                                            <div class="bumper-spec-item"><i class="fas fa-road"></i><div><small>Road</small><strong>20 ft Pitched</strong></div></div>
+                                            <div class="bumper-spec-item"><i class="fas fa-compass"></i><div><small>Facing</small><strong>South-Facing</strong></div></div>
+                                            <div class="bumper-spec-item"><i class="fas fa-check-circle"></i><div><small>Status</small><strong>Ready to Build</strong></div></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bumper-dots" aria-label="Offer slides">
+                            <button type="button" class="bumper-dot is-active" data-slide="0" aria-label="Offers 1"></button>
+                            <button type="button" class="bumper-dot" data-slide="1" aria-label="Offers 2"></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modal fade" id="videoModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                        <div class="modal-body">
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>        
+                            <!-- 16:9 aspect ratio -->
+                            <div class="embed-responsive embed-responsive-16by9">
+                                <iframe class="embed-responsive-item" src="" id="video"  allowscriptaccess="always" allow="autoplay"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Video End -->
+
+
+            <!-- Service Start -->
+            <div class="service service-locations">
+                <div class="container-fluid px-4">
+                    <div class="listings-top-bar">
+                        <div class="section-header text-left m-0">
+                            <p>Explore by Location</p>
+                        </div>
+                        <a class="listings-view-all-inline" href="{% url 'portfolio' %}">View All <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="service-location-grid">
+                        <div class="service-location-col wow fadeInUp" data-wow-delay="0.1s">
+                            <div class="service-item">
+                                <div class="service-img">
+                                    <img src="{% static 'img/service-1.jpg' %}" alt="Kathmandu Properties">
+                                    <div class="service-overlay">
+                                        <p>Explore homes, apartments &amp; commercial spaces in Pashupati, Baneshwor, Maharajgunj &amp; Budhanilkantha.</p>
+                                    </div>
+                                </div>
+                                <div class="service-text">
+                                    <h3>Kathmandu</h3>
+                                    <a class="btn" href="{% url 'portfolio' %}?location=kathmandu" aria-label="View Kathmandu properties">&#8594;</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="service-location-col wow fadeInUp" data-wow-delay="0.15s">
+                            <div class="service-item">
+                                <div class="service-img">
+                                    <img src="{% static 'img/service-2.jpg' %}" alt="Lalitpur Properties">
+                                    <div class="service-overlay">
+                                        <p>Discover residential &amp; luxury listings in Imadol, Jhamsikhel, Bhaisepati, Sanepa &amp; Kupondole.</p>
+                                    </div>
+                                </div>
+                                <div class="service-text">
+                                    <h3>Lalitpur</h3>
+                                    <a class="btn" href="{% url 'portfolio' %}?location=lalitpur" aria-label="View Lalitpur properties">&#8594;</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="service-location-col wow fadeInUp" data-wow-delay="0.2s">
+                            <div class="service-item">
+                                <div class="service-img">
+                                    <img src="{% static 'img/service-3.jpg' %}" alt="Bhaktapur Properties">
+                                    <div class="service-overlay">
+                                        <p>Browse plots, family homes &amp; hilltop land in Suryabinayak, Madhyapur Thimi &amp; Nagarkot.</p>
+                                    </div>
+                                </div>
+                                <div class="service-text">
+                                    <h3>Bhaktapur</h3>
+                                    <a class="btn" href="{% url 'portfolio' %}?location=bhaktapur" aria-label="View Bhaktapur properties">&#8594;</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="service-location-col wow fadeInUp" data-wow-delay="0.25s">
+                            <div class="service-item">
+                                <div class="service-img">
+                                    <img src="{% static 'img/service-4.jpg' %}" alt="Pokhara Properties">
+                                    <div class="service-overlay">
+                                        <p>Find lake-view homes, retail shops &amp; hospitality spaces in Lakeside, Birauta &amp; New Road.</p>
+                                    </div>
+                                </div>
+                                <div class="service-text">
+                                    <h3>Pokhara</h3>
+                                    <a class="btn" href="{% url 'portfolio' %}?location=pokhara" aria-label="View Pokhara properties">&#8594;</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="service-location-col wow fadeInUp" data-wow-delay="0.3s">
+                            <div class="service-item">
+                                <div class="service-img">
+                                    <img src="{% static 'img/service-5.jpg' %}" alt="Chitwan Properties">
+                                    <div class="service-overlay">
+                                        <p>View residential plots, houses &amp; business spaces across Bharatpur, Narayangarh &amp; Sauraha.</p>
+                                    </div>
+                                </div>
+                                <div class="service-text">
+                                    <h3>Chitwan</h3>
+                                    <a class="btn" href="{% url 'portfolio' %}?location=chitwan" aria-label="View Chitwan properties">&#8594;</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="service-location-col wow fadeInUp" data-wow-delay="0.35s">
+                            <div class="service-item">
+                                <div class="service-img">
+                                    <img src="{% static 'img/service-6.jpg' %}" alt="Butwal Properties">
+                                    <div class="service-overlay">
+                                        <p>Explore growing commercial &amp; residential properties in Tilottama, Kalikanagar &amp; Traffic Chowk.</p>
+                                    </div>
+                                </div>
+                                <div class="service-text">
+                                    <h3>Butwal</h3>
+                                    <a class="btn" href="{% url 'portfolio' %}?location=butwal" aria-label="View Butwal properties">&#8594;</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="service-location-col wow fadeInUp" data-wow-delay="0.1s">
+                            <div class="service-item">
+                                <div class="service-img">
+                                    <img src="{% static 'img/portfolio-1.jpg' %}" alt="Patan Properties">
+                                    <div class="service-overlay">
+                                        <p>Explore heritage homes &amp; apartments in Pulchowk, Patan Dhoka &amp; Mangal Bazar.</p>
+                                    </div>
+                                </div>
+                                <div class="service-text">
+                                    <h3>Patan</h3>
+                                    <a class="btn" href="{% url 'portfolio' %}?location=patan" aria-label="View Patan properties">&#8594;</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="service-location-col wow fadeInUp" data-wow-delay="0.15s">
+                            <div class="service-item">
+                                <div class="service-img">
+                                    <img src="{% static 'img/portfolio-2.jpg' %}" alt="Kirtipur Properties">
+                                    <div class="service-overlay">
+                                        <p>Browse peaceful residential plots &amp; homes in Naya Bazar, Panga &amp; Chobhar.</p>
+                                    </div>
+                                </div>
+                                <div class="service-text">
+                                    <h3>Kirtipur</h3>
+                                    <a class="btn" href="{% url 'portfolio' %}?location=kirtipur" aria-label="View Kirtipur properties">&#8594;</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="service-location-col wow fadeInUp" data-wow-delay="0.2s">
+                            <div class="service-item">
+                                <div class="service-img">
+                                    <img src="{% static 'img/portfolio-3.jpg' %}" alt="Thimi Properties">
+                                    <div class="service-overlay">
+                                        <p>Find modern family houses &amp; land in Madhyapur Thimi, Lokanthali &amp; Bode.</p>
+                                    </div>
+                                </div>
+                                <div class="service-text">
+                                    <h3>Thimi</h3>
+                                    <a class="btn" href="{% url 'portfolio' %}?location=thimi" aria-label="View Thimi properties">&#8594;</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="service-location-col wow fadeInUp" data-wow-delay="0.25s">
+                            <div class="service-item">
+                                <div class="service-img">
+                                    <img src="{% static 'img/portfolio-4.jpg' %}" alt="Budhanilkantha Properties">
+                                    <div class="service-overlay">
+                                        <p>Discover luxury bungalows &amp; colony villas in Hattigauda, Chapali &amp; Golfutar.</p>
+                                    </div>
+                                </div>
+                                <div class="service-text">
+                                    <h3>Budhanilkantha</h3>
+                                    <a class="btn" href="{% url 'portfolio' %}?location=budhanilkantha" aria-label="View Budhanilkantha properties">&#8594;</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="service-location-col wow fadeInUp" data-wow-delay="0.3s">
+                            <div class="service-item">
+                                <div class="service-img">
+                                    <img src="{% static 'img/portfolio-5.jpg' %}" alt="Baneshwor Properties">
+                                    <div class="service-overlay">
+                                        <p>Explore prime commercial buildings &amp; offices in New Baneshwor &amp; Shankhamul.</p>
+                                    </div>
+                                </div>
+                                <div class="service-text">
+                                    <h3>Baneshwor</h3>
+                                    <a class="btn" href="{% url 'portfolio' %}?location=baneshwor" aria-label="View Baneshwor properties">&#8594;</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="service-location-col wow fadeInUp" data-wow-delay="0.35s">
+                            <div class="service-item">
+                                <div class="service-img">
+                                    <img src="{% static 'img/portfolio-6.jpg' %}" alt="Biratnagar Properties">
+                                    <div class="service-overlay">
+                                        <p>View commercial &amp; residential listings in Bargachhi, Kanchanbari &amp; Traffic Chowk.</p>
+                                    </div>
+                                </div>
+                                <div class="service-text">
+                                    <h3>Biratnagar</h3>
+                                    <a class="btn" href="{% url 'portfolio' %}?location=biratnagar" aria-label="View Biratnagar properties">&#8594;</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="service-location-col wow fadeInUp" data-wow-delay="0.1s">
+                            <div class="service-item">
+                                <div class="service-img">
+                                    <img src="{% static 'img/blog-1.jpg' %}" alt="Dharan Properties">
+                                    <div class="service-overlay">
+                                        <p>Find scenic homes &amp; retail spaces in Bhanuchowk, Putali Line &amp; Tinkune.</p>
+                                    </div>
+                                </div>
+                                <div class="service-text">
+                                    <h3>Dharan</h3>
+                                    <a class="btn" href="{% url 'portfolio' %}?location=dharan" aria-label="View Dharan properties">&#8594;</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="service-location-col wow fadeInUp" data-wow-delay="0.15s">
+                            <div class="service-item">
+                                <div class="service-img">
+                                    <img src="{% static 'img/blog-2.jpg' %}" alt="Itahari Properties">
+                                    <div class="service-overlay">
+                                        <p>Browse highway commercial plots &amp; houses in Main Chowk, Tarahara &amp; Khanar.</p>
+                                    </div>
+                                </div>
+                                <div class="service-text">
+                                    <h3>Itahari</h3>
+                                    <a class="btn" href="{% url 'portfolio' %}?location=itahari" aria-label="View Itahari properties">&#8594;</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="service-location-col wow fadeInUp" data-wow-delay="0.2s">
+                            <div class="service-item">
+                                <div class="service-img">
+                                    <img src="{% static 'img/blog-3.jpg' %}" alt="Hetauda Properties">
+                                    <div class="service-overlay">
+                                        <p>Explore residential &amp; commercial spaces in Main Road, Huprachaur &amp; Kamane.</p>
+                                    </div>
+                                </div>
+                                <div class="service-text">
+                                    <h3>Hetauda</h3>
+                                    <a class="btn" href="{% url 'portfolio' %}?location=hetauda" aria-label="View Hetauda properties">&#8594;</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Service End -->
+
+
+            <!-- Testimonial Start -->
+            <div class="testimonial wow fadeIn" data-wow-delay="0.1s">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="testimonial-slider-nav">
+                                <div class="slider-nav"><img src="{% static 'img/testimonial-1.jpg' %}" alt="Testimonial"></div>
+                                <div class="slider-nav"><img src="{% static 'img/testimonial-2.jpg' %}" alt="Testimonial"></div>
+                                <div class="slider-nav"><img src="{% static 'img/testimonial-3.jpg' %}" alt="Testimonial"></div>
+                                <div class="slider-nav"><img src="{% static 'img/testimonial-4.jpg' %}" alt="Testimonial"></div>
+                                <div class="slider-nav"><img src="{% static 'img/testimonial-1.jpg' %}" alt="Testimonial"></div>
+                                <div class="slider-nav"><img src="{% static 'img/testimonial-2.jpg' %}" alt="Testimonial"></div>
+                                <div class="slider-nav"><img src="{% static 'img/testimonial-3.jpg' %}" alt="Testimonial"></div>
+                                <div class="slider-nav"><img src="{% static 'img/testimonial-4.jpg' %}" alt="Testimonial"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="testimonial-slider">
+                                <div class="slider-item">
+                                    <h3>Customer Name</h3>
+                                    <h4>profession</h4>
+                                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus nec pretium mi. Curabitur facilisis ornare velit non vulputate. Aliquam metus tortor, auctor id gravida condimentum, viverra quis sem. Curabitur non nisl nec nisi scelerisque maximus.</p>
+                                </div>
+                                <div class="slider-item">
+                                    <h3>Customer Name</h3>
+                                    <h4>profession</h4>
+                                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus nec pretium mi. Curabitur facilisis ornare velit non vulputate. Aliquam metus tortor, auctor id gravida condimentum, viverra quis sem. Curabitur non nisl nec nisi scelerisque maximus.</p>
+                                </div>
+                                <div class="slider-item">
+                                    <h3>Customer Name</h3>
+                                    <h4>profession</h4>
+                                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus nec pretium mi. Curabitur facilisis ornare velit non vulputate. Aliquam metus tortor, auctor id gravida condimentum, viverra quis sem. Curabitur non nisl nec nisi scelerisque maximus.</p>
+                                </div>
+                                <div class="slider-item">
+                                    <h3>Customer Name</h3>
+                                    <h4>profession</h4>
+                                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus nec pretium mi. Curabitur facilisis ornare velit non vulputate. Aliquam metus tortor, auctor id gravida condimentum, viverra quis sem. Curabitur non nisl nec nisi scelerisque maximus.</p>
+                                </div>
+                                <div class="slider-item">
+                                    <h3>Customer Name</h3>
+                                    <h4>profession</h4>
+                                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus nec pretium mi. Curabitur facilisis ornare velit non vulputate. Aliquam metus tortor, auctor id gravida condimentum, viverra quis sem. Curabitur non nisl nec nisi scelerisque maximus.</p>
+                                </div>
+                                <div class="slider-item">
+                                    <h3>Customer Name</h3>
+                                    <h4>profession</h4>
+                                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus nec pretium mi. Curabitur facilisis ornare velit non vulputate. Aliquam metus tortor, auctor id gravida condimentum, viverra quis sem. Curabitur non nisl nec nisi scelerisque maximus.</p>
+                                </div>
+                                <div class="slider-item">
+                                    <h3>Customer Name</h3>
+                                    <h4>profession</h4>
+                                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus nec pretium mi. Curabitur facilisis ornare velit non vulputate. Aliquam metus tortor, auctor id gravida condimentum, viverra quis sem. Curabitur non nisl nec nisi scelerisque maximus.</p>
+                                </div>
+                                <div class="slider-item">
+                                    <h3>Customer Name</h3>
+                                    <h4>profession</h4>
+                                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus nec pretium mi. Curabitur facilisis ornare velit non vulputate. Aliquam metus tortor, auctor id gravida condimentum, viverra quis sem. Curabitur non nisl nec nisi scelerisque maximus.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Testimonial End -->
+
+
+            <!-- Blog Start -->
+            <div class="blog useful-collections">
+                <div class="container-fluid px-4">
+                    <div class="listings-top-bar">
+                        <div class="section-header text-left m-0">
+                            <p>Useful Collections</p>
+                        </div>
+                        <a class="listings-view-all-inline" href="{% url 'portfolio' %}">View All <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="useful-collections-grid">
+                        <div class="wow fadeInUp" data-wow-delay="0.1s">
+                            <div class="blog-item">
+                                <div class="blog-img">
+                                    <img src="{% static 'img/blog-1.jpg' %}" alt="Near Airport">
+                                </div>
+                                <div class="blog-title">
+                                    <h3>Near Airport</h3>
+                                    <a class="btn" href="{% url 'portfolio' %}?collection=near-airport">&#8594;</a>
+                                </div>
+                                <div class="blog-text">
+                                    <p>Sinamangal, Koteshwor &amp; Tinkune prime access</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="wow fadeInUp" data-wow-delay="0.15s">
+                            <div class="blog-item">
+                                <div class="blog-img">
+                                    <img src="{% static 'img/blog-2.jpg' %}" alt="Under 50 Lakhs">
+                                </div>
+                                <div class="blog-title">
+                                    <h3>Under 50 Lakhs</h3>
+                                    <a class="btn" href="{% url 'portfolio' %}?budget=50l">&#8594;</a>
+                                </div>
+                                <div class="blog-text">
+                                    <p>Budget-friendly plots &amp; starter homes</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="wow fadeInUp" data-wow-delay="0.2s">
+                            <div class="blog-item">
+                                <div class="blog-img">
+                                    <img src="{% static 'img/blog-3.jpg' %}" alt="Under 1 Crore">
+                                </div>
+                                <div class="blog-title">
+                                    <h3>Under 1 Crore</h3>
+                                    <a class="btn" href="{% url 'portfolio' %}?budget=1cr">&#8594;</a>
+                                </div>
+                                <div class="blog-text">
+                                    <p>Affordable residential houses &amp; flats</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="wow fadeInUp" data-wow-delay="0.25s">
+                            <div class="blog-item">
+                                <div class="blog-img">
+                                    <img src="{% static 'img/portfolio-1.jpg' %}" alt="Under 2 Crore">
+                                </div>
+                                <div class="blog-title">
+                                    <h3>Under 2 Crore</h3>
+                                    <a class="btn" href="{% url 'portfolio' %}?budget=2cr">&#8594;</a>
+                                </div>
+                                <div class="blog-text">
+                                    <p>Spacious family homes in prime areas</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="wow fadeInUp" data-wow-delay="0.3s">
+                            <div class="blog-item">
+                                <div class="blog-img">
+                                    <img src="{% static 'img/portfolio-2.jpg' %}" alt="Ring Road Touch">
+                                </div>
+                                <div class="blog-title">
+                                    <h3>Ring Road Touch</h3>
+                                    <a class="btn" href="{% url 'portfolio' %}?collection=ring-road">&#8594;</a>
+                                </div>
+                                <div class="blog-text">
+                                    <p>High-access commercial &amp; residential plots</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="wow fadeInUp" data-wow-delay="0.1s">
+                            <div class="blog-item">
+                                <div class="blog-img">
+                                    <img src="{% static 'img/portfolio-3.jpg' %}" alt="Newly Built Homes">
+                                </div>
+                                <div class="blog-title">
+                                    <h3>Newly Built Homes</h3>
+                                    <a class="btn" href="{% url 'portfolio' %}?filter=newest">&#8594;</a>
+                                </div>
+                                <div class="blog-text">
+                                    <p>Ready-to-move modern residences</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="wow fadeInUp" data-wow-delay="0.15s">
+                            <div class="blog-item">
+                                <div class="blog-img">
+                                    <img src="{% static 'img/portfolio-4.jpg' %}" alt="Furnished Rentals">
+                                </div>
+                                <div class="blog-title">
+                                    <h3>Furnished Rentals</h3>
+                                    <a class="btn" href="{% url 'portfolio' %}?type=rent&collection=furnished">&#8594;</a>
+                                </div>
+                                <div class="blog-text">
+                                    <p>Move-in ready apartments &amp; flats</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="wow fadeInUp" data-wow-delay="0.2s">
+                            <div class="blog-item">
+                                <div class="blog-img">
+                                    <img src="{% static 'img/portfolio-5.jpg' %}" alt="Colony & Housing">
+                                </div>
+                                <div class="blog-title">
+                                    <h3>Colony &amp; Housing</h3>
+                                    <a class="btn" href="{% url 'portfolio' %}?collection=colony">&#8594;</a>
+                                </div>
+                                <div class="blog-text">
+                                    <p>Gated community villas with security</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="wow fadeInUp" data-wow-delay="0.25s">
+                            <div class="blog-item">
+                                <div class="blog-img">
+                                    <img src="{% static 'img/service-5.jpg' %}" alt="Commercial Hubs">
+                                </div>
+                                <div class="blog-title">
+                                    <h3>Commercial Hubs</h3>
+                                    <a class="btn" href="{% url 'portfolio' %}?category=commercial">&#8594;</a>
+                                </div>
+                                <div class="blog-text">
+                                    <p>Main-road offices, shutters &amp; complexes</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="wow fadeInUp" data-wow-delay="0.3s">
+                            <div class="blog-item">
+                                <div class="blog-img">
+                                    <img src="{% static 'img/service-6.jpg' %}" alt="Hilltop & Scenic Plots">
+                                </div>
+                                <div class="blog-title">
+                                    <h3>Hilltop &amp; Scenic</h3>
+                                    <a class="btn" href="{% url 'portfolio' %}?category=land">&#8594;</a>
+                                </div>
+                                <div class="blog-text">
+                                    <p>Peaceful valley-view &amp; resort lands</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Blog End -->
+
+
+            <!-- Property Journal Start -->
+            <div class="property-journal wow fadeInUp" data-wow-delay="0.1s">
+                <div class="container-fluid px-4">
+                    <div class="listings-top-bar">
+                        <div class="section-header text-left m-0">
+                            <p>Property Journal</p>
+                        </div>
+                        <a class="listings-view-all-inline" href="{% url 'blog' %}">View All <i class="fas fa-arrow-right"></i></a>
+                    </div>
+
+                    <div class="journal-grid">
+                        <article class="journal-featured-card">
+                            <a href="{% url 'single' %}" class="journal-featured-media">
+                                <img src="{% static 'img/post-1.jpg' %}" alt="Kathmandu Valley Property Market Trends">
+                                <span class="journal-featured-badge">Market News</span>
+                                <div class="journal-featured-overlay">
+                                    <span class="journal-meta-line">Dec 2026 &bull; 4 min read</span>
+                                    <h3>Why Kathmandu Valley Home &amp; Land Demand Is Shifting Toward Planned Colonies</h3>
+                                    <p>From wider road access to modern security and utilities, explore what buyers prioritize most in 2026.</p>
+                                </div>
+                            </a>
+                        </article>
+
+                        <div class="journal-list-col">
+                            <article class="journal-list-item">
+                                <a href="{% url 'single' %}" class="journal-list-thumb">
+                                    <img src="{% static 'img/post-2.jpg' %}" alt="Home Loan Interest Rates">
+                                </a>
+                                <div class="journal-list-body">
+                                    <span class="journal-cat">Banking</span>
+                                    <h4><a href="{% url 'single' %}">Home Loan Interest Rates in Nepal: What Buyers Should Know</a></h4>
+                                    <span class="journal-date">Dec 2026</span>
+                                </div>
+                            </article>
+
+                            <article class="journal-list-item">
+                                <a href="{% url 'single' %}" class="journal-list-thumb">
+                                    <img src="{% static 'img/post-3.jpg' %}" alt="Land Registration Checklist">
+                                </a>
+                                <div class="journal-list-body">
+                                    <span class="journal-cat">Policy &amp; Law</span>
+                                    <h4><a href="{% url 'single' %}">Lalpurja, Trace Map &amp; Ownership Transfer Checklist Before Buying</a></h4>
+                                    <span class="journal-date">Nov 2026</span>
+                                </div>
+                            </article>
+
+                            <article class="journal-list-item">
+                                <a href="{% url 'single' %}" class="journal-list-thumb">
+                                    <img src="{% static 'img/post-4.jpg' %}" alt="Municipal Road Setback Rules">
+                                </a>
+                                <div class="journal-list-body">
+                                    <span class="journal-cat">Buyer Guide</span>
+                                    <h4><a href="{% url 'single' %}">How to Verify Road Access &amp; Municipal Setback Rules in Your Area</a></h4>
+                                    <span class="journal-date">Nov 2026</span>
+                                </div>
+                            </article>
+
+                            <article class="journal-list-item">
+                                <a href="{% url 'single' %}" class="journal-list-thumb">
+                                    <img src="{% static 'img/post-5.jpg' %}" alt="Rental Yield Guide">
+                                </a>
+                                <div class="journal-list-body">
+                                    <span class="journal-cat">Investment</span>
+                                    <h4><a href="{% url 'single' %}">Rental Yield Guide: Apartments vs. Commercial Shutters in Major Cities</a></h4>
+                                    <span class="journal-date">Oct 2026</span>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Property Journal End -->
+
+
+            
+{% endblock %}

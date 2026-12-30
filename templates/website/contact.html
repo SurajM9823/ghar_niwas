@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+            
+            
+            <div class="pd-page" id="contactPage">
+                <!-- Breadcrumb Bar -->
+                <div class="pd-breadcrumb-bar">
+                    <div class="container">
+                        <nav class="pd-breadcrumbs" aria-label="Breadcrumb">
+                            <a href="{% url 'index' %}">Home</a>
+                            <span class="pd-sep">/</span>
+                            <span class="pd-current" aria-current="page">Contact Us</span>
+                        </nav>
+                    </div>
+                </div>
+
+                <!-- Sticky Section Navigation Tabs -->
+                <nav class="pd-section-nav" id="contactSectionNav" aria-label="Contact sections">
+                    <div class="container">
+                        <div class="pd-nav-track">
+                            <a href="#contact-info" class="pd-sec-tab is-active">Contact Info</a>
+                            <a href="#contact-form" class="pd-sec-tab">Send Message</a>
+                        </div>
+                    </div>
+                </nav>
+
+
+            <!-- Contact Start -->
+            <div class="contact wow fadeInUp" id="contact-info">
+                <div class="container">
+                    <div class="ed-section-head">
+                        <span class="ed-eyebrow">Get In Touch</span>
+                        <p class="mt-2 mb-0" style="color:#556070;font-size:14px;">Tell us about your property, visit request, or inquiry using the form below.</p>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="contact-info contact-info-split">
+                                <div class="contact-inline-map">
+                                    <iframe
+                                        title="Ghar Niwas Office Location - Durbar Marg, Kathmandu"
+                                        src="https://www.google.com/maps?q=Durbar+Marg,+Kathmandu,+Nepal&amp;output=embed"
+                                        width="100%"
+                                        height="220"
+                                        style="border:0;display:block;"
+                                        allowfullscreen=""
+                                        loading="lazy"
+                                        referrerpolicy="no-referrer-when-downgrade">
+                                    </iframe>
+                                    <a href="https://maps.google.com/?q=Durbar+Marg,+Kathmandu,+Nepal" target="_blank" rel="noopener noreferrer" class="contact-map-link">
+                                        <i class="fas fa-external-link-alt"></i> Open in Maps
+                                    </a>
+                                </div>
+                                <div class="contact-item">
+                                    <i class="fas fa-map-marker-alt contact-fa-icon"></i>
+                                    <div class="contact-text">
+                                        <h2>Location &amp; Address</h2>
+                                        <p>Durbar Marg, Ward 1, Kathmandu 44600, Nepal</p>
+                                    </div>
+                                </div>
+                                <div class="contact-item">
+                                    <i class="fas fa-phone-alt contact-fa-icon"></i>
+                                    <div class="contact-text">
+                                        <h2>Phone Numbers</h2>
+                                        <p><a href="tel:+977014234567">+977-01-4234567</a> (Office)</p>
+                                        <p><a href="tel:+9779851000000">+977-9851000000</a> (Mobile / WhatsApp)</p>
+                                        <p><a href="tel:+9779801000000">+977-9801000000</a> (Sales &amp; Visits)</p>
+                                    </div>
+                                </div>
+                                <div class="contact-item">
+                                    <i class="fas fa-envelope contact-fa-icon"></i>
+                                    <div class="contact-text">
+                                        <h2>Email</h2>
+                                        <p><a href="mailto:info@gharniwas.com.np">info@gharniwas.com.np</a></p>
+                                        <p><a href="mailto:sales@gharniwas.com.np">sales@gharniwas.com.np</a></p>
+                                    </div>
+                                </div>
+                                <div class="contact-item contact-item-social">
+                                    <i class="fas fa-share-alt contact-fa-icon"></i>
+                                    <div class="contact-text">
+                                        <h2>Connect With Us</h2>
+                                        <div class="contact-social-links">
+                                            <a href="#" aria-label="Facebook" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                                            <a href="#" aria-label="Instagram" title="Instagram"><i class="fab fa-instagram"></i></a>
+                                            <a href="#" aria-label="WhatsApp" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                                            <a href="#" aria-label="Viber" title="Viber"><i class="fab fa-viber"></i></a>
+                                            <a href="#" aria-label="YouTube" title="YouTube"><i class="fab fa-youtube"></i></a>
+                                            <a href="#" aria-label="LinkedIn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6" id="contact-form">
+                            <div class="cchat-card" id="contactAiChat">
+                                <div class="cchat-head">
+                                    <div class="cchat-head-left">
+                                        <span class="cchat-spark">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                                <defs>
+                                                    <linearGradient id="cchatSparkGrad" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+                                                        <stop offset="0%" stop-color="#f97316"/>
+                                                        <stop offset="50%" stop-color="#ec4899"/>
+                                                        <stop offset="100%" stop-color="#6366f1"/>
+                                                    </linearGradient>
+                                                </defs>
+                                                <path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" fill="url(#cchatSparkGrad)"/>
+                                            </svg>
+                                        </span>
+                                        <div>
+                                            <strong>Ghar Niwas Quick Assistant</strong>
+                                            <small><span class="cchat-online-dot"></span> Instant callback &amp; office details</small>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="cchat-messages" id="cchatMessages">
+                                    <div class="cchat-msg cchat-msg-bot">
+                                        Hi! Share your <strong>phone number</strong> (or a short message / SMS note) and I'll log your callback request and send back our office contact details right away.
+                                        <div class="cchat-chips">
+                                            <button type="button" class="cchat-chip" data-msg="Please call me back regarding a property">Request callback</button>
+                                            <button type="button" class="cchat-chip" data-msg="I want to schedule a site visit">Schedule visit</button>
+                                            <button type="button" class="cchat-chip" data-msg="Share office address and phone numbers">Office details</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <form class="cchat-composer" id="cchatForm" autocomplete="off">
+                                    <input type="text" id="cchatInput" class="cchat-input" placeholder="Enter your phone number or SMS message..." aria-label="Phone number or message" required>
+                                    <button type="submit" class="cchat-send-btn" aria-label="Send message">
+                                        <i class="fas fa-paper-plane"></i>
+                                    </button>
+                                </form>
+                                <div class="cchat-foot">Noted messages receive a callback from our Durbar Marg office team.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Contact End -->
+            </div>
+
+
+            
+{% endblock %}

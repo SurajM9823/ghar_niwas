@@ -1,0 +1,813 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+            <!-- Unified Property Listings Workspace Start -->
+            <div class="listings-workspace" id="listingsWorkspace">
+                <!-- Compact Unified Toolbar -->
+                <div class="lw-header-bar">
+                    <div class="lw-header-row-1">
+                        <div class="lw-intent-group" role="group" aria-label="Property intent">
+                            <button type="button" data-intent="all" class="lw-intent-btn is-active">All</button>
+                            <button type="button" data-intent="sale" class="lw-intent-btn">Buy</button>
+                            <button type="button" data-intent="rent" class="lw-intent-btn">Rent</button>
+                        </div>
+
+                        <div class="lw-header-actions">
+                            <div class="lw-sort-wrap">
+                                <label for="lwSortSelect">Sort:</label>
+                                <select id="lwSortSelect">
+                                    <option value="relevance">Relevance</option>
+                                    <option value="price-asc">Price: Low to High</option>
+                                    <option value="price-desc">Price: High to Low</option>
+                                    <option value="newest">Newest First</option>
+                                </select>
+                            </div>
+                            <div class="lw-view-toggle" role="group" aria-label="View mode">
+                                <button type="button" class="lw-view-btn is-active" data-view="list" title="List View" aria-label="List View"><i class="fas fa-th-list"></i></button>
+                                <button type="button" class="lw-view-btn" data-view="grid" title="Grid View" aria-label="Grid View"><i class="fas fa-th-large"></i></button>
+                            </div>
+                            <button type="button" id="lwAllFiltersBtn" class="lw-all-filters-btn">
+                                <i class="fas fa-sliders-h"></i>
+                                <span>Filters</span>
+                                <span id="lwFilterBadge" class="lw-filter-badge">0</span>
+                            </button>
+                            <button type="button" id="lwMapToggleBtn" aria-pressed="false" class="lw-action-btn lw-map-toggle">
+                                <svg class="lw-map-real-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <path d="M3 6.5L9 4L15 6.5L21 4V17.5L15 20L9 17.5L3 20V6.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                                    <path d="M9 4V17.5M15 6.5V20" stroke="currentColor" stroke-width="1.5"/>
+                                    <circle cx="15" cy="11" r="2.2" fill="#CF0208" stroke="currentColor" stroke-width="1.2"/>
+                                </svg>
+                                <span>Explore on Map</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Workspace: Left Filters Sidebar + 2-Column Property Grid (+ Optional Map) -->
+                <div class="lw-split-grid no-map" id="lwSplitGrid">
+                    <!-- Always-Visible Left Filter Sidebar (Drawer on < 1200px) -->
+                    <aside id="lwFiltersDrawer" class="lw-filter-sidebar">
+                        <div class="lw-drawer-head">
+                            <h3><i class="fas fa-sliders-h mr-2"></i>Filters</h3>
+                            <button type="button" id="lwCloseDrawerBtn" class="lw-mobile-close" aria-label="Close filters">&times;</button>
+                        </div>
+                        <div class="lw-drawer-body">
+                            <div class="lw-explore-map-card" id="lwExploreMapCard">
+                                <div class="lw-emc-preview">
+                                    <svg class="lw-emc-svg" viewBox="0 0 260 88" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                                        <rect width="260" height="88" fill="#eaf0f6"/>
+                                        <path d="M0 24 L260 34 M0 62 L260 54 M70 0 L84 88 M175 0 L165 88" stroke="#ffffff" stroke-width="6"/>
+                                        <circle cx="130" cy="44" r="24" fill="none" stroke="#ffffff" stroke-width="5"/>
+                                        <circle cx="130" cy="44" r="13" fill="#d9e4ee"/>
+                                    </svg>
+                                    <span class="lw-emc-pin lw-emc-pin-left"><i class="fas fa-bus"></i> Transit</span>
+                                    <span class="lw-emc-pin lw-emc-pin-center">Rs. Prices</span>
+                                    <span class="lw-emc-pin lw-emc-pin-right"><i class="fas fa-map-marker-alt"></i> Landmarks</span>
+                                </div>
+                                <div class="lw-emc-body">
+                                    <div class="lw-emc-title">
+                                        <strong>Explore on Map</strong>
+                                    </div>
+                                    <button type="button" id="lwSidebarOpenMapBtn" class="lw-emc-btn">
+                                        <i class="far fa-map"></i>
+                                        <span>Open Map</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div id="lwSavedFiltersSection" class="lw-drawer-section d-none">
+                                <label>Saved Filters</label>
+                                <div id="lwSavedFiltersList" class="lw-saved-list"></div>
+                            </div>
+                            <div class="lw-drawer-section">
+                                <div class="lw-ai-box">
+                                    <div class="lw-ai-input-wrap">
+                                        <textarea id="lwKeywordInput" class="lw-ai-input" rows="3" placeholder="Ask anything... e.g. 3 BHK home with balcony near ring road"></textarea>
+                                        <button type="button" id="lwAiClearBtn" class="lw-ai-clear d-none" aria-label="Clear search">&times;</button>
+                                    </div>
+                                    <button type="button" id="lwAskAiBtn" class="lw-ask-ai-btn">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                            <defs>
+                                                <linearGradient id="lwSparkleGrad" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+                                                    <stop offset="0%" stop-color="#f97316"/>
+                                                    <stop offset="50%" stop-color="#ec4899"/>
+                                                    <stop offset="100%" stop-color="#6366f1"/>
+                                                </linearGradient>
+                                            </defs>
+                                            <path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" fill="url(#lwSparkleGrad)"/>
+                                        </svg>
+                                        <span>Ask AI</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="lw-drawer-section">
+                                <label>Property Category</label>
+                                <div class="lw-select2" id="lwMainCategorySelect2">
+                                    <button type="button" class="lw-select2-trigger" id="lwMainCatTrigger" aria-expanded="false">
+                                        <span class="lw-select2-value">All Categories</span>
+                                        <i class="fas fa-chevron-down lw-select2-arrow"></i>
+                                    </button>
+                                    <div class="lw-select2-dropdown d-none" id="lwMainCatDropdown">
+                                        <div class="lw-select2-search-wrap">
+                                            <input type="search" id="lwMainCatSearch" class="lw-select2-search" placeholder="Search category...">
+                                        </div>
+                                        <ul class="lw-select2-options" id="lwMainCatOptions" role="listbox">
+                                            <li class="lw-select2-option is-selected" data-val="all" role="option">All Categories</li>
+                                            <li class="lw-select2-option" data-val="residential" role="option">Residential Properties</li>
+                                            <li class="lw-select2-option" data-val="land_cat" role="option">Land &amp; Plots</li>
+                                            <li class="lw-select2-option" data-val="commercial_cat" role="option">Commercial Properties</li>
+                                            <li class="lw-select2-option" data-val="hospitality" role="option">Hospitality Properties</li>
+                                            <li class="lw-select2-option" data-val="institutional" role="option">Institutional Properties</li>
+                                            <li class="lw-select2-option" data-val="agricultural_cat" role="option">Agricultural Properties</li>
+                                            <li class="lw-select2-option" data-val="special" role="option">Special Purpose Properties</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="lw-drawer-section">
+                                <label>Property Type</label>
+                                <div class="lw-select2" id="lwPropertyTypeSelect2">
+                                    <button type="button" class="lw-select2-trigger" id="lwPropTypeTrigger" aria-expanded="false">
+                                        <span class="lw-select2-value">All Property Types</span>
+                                        <i class="fas fa-chevron-down lw-select2-arrow"></i>
+                                    </button>
+                                    <div class="lw-select2-dropdown d-none" id="lwPropTypeDropdown">
+                                        <div class="lw-select2-search-wrap">
+                                            <input type="search" id="lwPropTypeSearch" class="lw-select2-search" placeholder="Search property type...">
+                                        </div>
+                                        <ul class="lw-select2-options" id="lwPropTypeOptions" role="listbox">
+                                            <li class="lw-select2-option is-selected" data-val="all" role="option">All Property Types</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="lw-drawer-section">
+                                <label>Budget (Rs.)</label>
+                                <div class="lw-range-inputs">
+                                    <select id="lwMinBudget" class="lw-range-select" aria-label="Minimum Budget">
+                                        <option value="">Min</option>
+                                        <option value="10000">Rs. 10,000</option>
+                                        <option value="20000">Rs. 20,000</option>
+                                        <option value="35000">Rs. 35,000</option>
+                                        <option value="50000">Rs. 50,000</option>
+                                        <option value="100000">Rs. 1 Lakh</option>
+                                        <option value="2000000">Rs. 20 Lakh</option>
+                                        <option value="3500000">Rs. 35 Lakh</option>
+                                        <option value="5000000">Rs. 50 Lakh</option>
+                                        <option value="10000000">Rs. 1 Crore</option>
+                                        <option value="20000000">Rs. 2 Crore</option>
+                                        <option value="30000000">Rs. 3 Crore</option>
+                                        <option value="50000000">Rs. 5 Crore</option>
+                                    </select>
+                                    <select id="lwMaxBudget" class="lw-range-select" aria-label="Maximum Budget">
+                                        <option value="">Max</option>
+                                        <option value="25000">Rs. 25,000</option>
+                                        <option value="50000">Rs. 50,000</option>
+                                        <option value="100000">Rs. 1 Lakh</option>
+                                        <option value="150000">Rs. 1.5 Lakh</option>
+                                        <option value="5000000">Rs. 50 Lakh</option>
+                                        <option value="10000000">Rs. 1 Crore</option>
+                                        <option value="20000000">Rs. 2 Crore</option>
+                                        <option value="40000000">Rs. 4 Crore</option>
+                                        <option value="70000000">Rs. 7 Crore</option>
+                                        <option value="100000000">Rs. 10 Crore</option>
+                                        <option value="250000000">Rs. 25 Crore</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="lw-drawer-section">
+                                <label>Size (Sq.Ft.)</label>
+                                <div class="lw-range-inputs">
+                                    <input type="number" id="lwMinSize" class="lw-range-input" placeholder="Min" min="0">
+                                    <input type="number" id="lwMaxSize" class="lw-range-input" placeholder="Max" min="0">
+                                </div>
+                            </div>
+                            <div class="lw-drawer-section">
+                                <label>Bedrooms</label>
+                                <div class="lw-select2" id="lwRoomsSelect2">
+                                    <button type="button" class="lw-select2-trigger" id="lwRoomsTrigger" aria-expanded="false">
+                                        <span class="lw-select2-value">Any Bedrooms</span>
+                                        <i class="fas fa-chevron-down lw-select2-arrow"></i>
+                                    </button>
+                                    <div class="lw-select2-dropdown d-none" id="lwRoomsDropdown">
+                                        <div class="lw-select2-search-wrap">
+                                            <input type="search" id="lwRoomsSearch" class="lw-select2-search" placeholder="Type number (e.g. 3, 2-4, 5+)...">
+                                        </div>
+                                        <ul class="lw-select2-options" id="lwRoomsOptions" role="listbox">
+                                            <li class="lw-select2-option is-selected" data-val="all" role="option">Any Bedrooms</li>
+                                            <li class="lw-select2-group">Exact Bedrooms</li>
+                                            <li class="lw-select2-option" data-val="studio" role="option">Studio / 1 RK</li>
+                                            <li class="lw-select2-option" data-val="1" role="option">1 BHK</li>
+                                            <li class="lw-select2-option" data-val="1.5" role="option">1.5 BHK</li>
+                                            <li class="lw-select2-option" data-val="2" role="option">2 BHK</li>
+                                            <li class="lw-select2-option" data-val="2.5" role="option">2.5 BHK</li>
+                                            <li class="lw-select2-option" data-val="3" role="option">3 BHK</li>
+                                            <li class="lw-select2-option" data-val="3.5" role="option">3.5 BHK</li>
+                                            <li class="lw-select2-option" data-val="4" role="option">4 BHK</li>
+                                            <li class="lw-select2-option" data-val="5" role="option">5 BHK</li>
+                                            <li class="lw-select2-option" data-val="6" role="option">6 BHK</li>
+                                            <li class="lw-select2-option" data-val="7" role="option">7 BHK</li>
+                                            <li class="lw-select2-option" data-val="8" role="option">8 BHK</li>
+                                            <li class="lw-select2-group">Ranges &amp; Minimums</li>
+                                            <li class="lw-select2-option" data-val="1-2" role="option">1 - 2 BHK</li>
+                                            <li class="lw-select2-option" data-val="2-3" role="option">2 - 3 BHK</li>
+                                            <li class="lw-select2-option" data-val="3-4" role="option">3 - 4 BHK</li>
+                                            <li class="lw-select2-option" data-val="4-6" role="option">4 - 6 BHK</li>
+                                            <li class="lw-select2-option" data-val="2+" role="option">2+ BHK</li>
+                                            <li class="lw-select2-option" data-val="3+" role="option">3+ BHK</li>
+                                            <li class="lw-select2-option" data-val="4+" role="option">4+ BHK</li>
+                                            <li class="lw-select2-option" data-val="5+" role="option">5+ BHK</li>
+                                            <li class="lw-select2-option" data-val="6+" role="option">6+ BHK</li>
+                                            <li class="lw-select2-option" data-val="10+" role="option">10+ Rooms</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="lw-drawer-section">
+                                <label>District</label>
+                                <div class="lw-select2" id="lwDistrictSelect2">
+                                    <button type="button" class="lw-select2-trigger" id="lwDistrictTrigger" aria-expanded="false">
+                                        <span class="lw-select2-value">All Districts</span>
+                                        <i class="fas fa-chevron-down lw-select2-arrow"></i>
+                                    </button>
+                                    <div class="lw-select2-dropdown d-none" id="lwDistrictDropdown">
+                                        <div class="lw-select2-search-wrap">
+                                            <input type="search" id="lwDistrictSearch" class="lw-select2-search" placeholder="Search district...">
+                                        </div>
+                                        <ul class="lw-select2-options" id="lwDistrictOptions" role="listbox">
+                                            <li class="lw-select2-option is-selected" data-val="all" role="option">All Districts</li>
+                                            <li class="lw-select2-option" data-val="kathmandu" role="option">Kathmandu</li>
+                                            <li class="lw-select2-option" data-val="lalitpur" role="option">Lalitpur</li>
+                                            <li class="lw-select2-option" data-val="bhaktapur" role="option">Bhaktapur</li>
+                                            <li class="lw-select2-option" data-val="pokhara" role="option">Kaski (Pokhara)</li>
+                                            <li class="lw-select2-option" data-val="chitwan" role="option">Chitwan</li>
+                                            <li class="lw-select2-option" data-val="kavre" role="option">Kavrepalanchok</li>
+                                            <li class="lw-select2-option" data-val="morang" role="option">Morang (Biratnagar)</li>
+                                            <li class="lw-select2-option" data-val="sunsari" role="option">Sunsari (Dharan / Itahari)</li>
+                                            <li class="lw-select2-option" data-val="rupandehi" role="option">Rupandehi (Butwal / Bhairahawa)</li>
+                                            <li class="lw-select2-option" data-val="makwanpur" role="option">Makwanpur (Hetauda)</li>
+                                            <li class="lw-select2-option" data-val="jhapa" role="option">Jhapa (Birtamod)</li>
+                                            <li class="lw-select2-option" data-val="banke" role="option">Banke (Nepalgunj)</li>
+                                            <li class="lw-select2-option" data-val="kailali" role="option">Kailali (Dhangadhi)</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="lw-drawer-section">
+                                <label>Palika / Municipality</label>
+                                <div class="lw-select2" id="lwPalikaSelect2">
+                                    <button type="button" class="lw-select2-trigger" id="lwPalikaTrigger" aria-expanded="false">
+                                        <span class="lw-select2-value">All Palikas</span>
+                                        <i class="fas fa-chevron-down lw-select2-arrow"></i>
+                                    </button>
+                                    <div class="lw-select2-dropdown d-none" id="lwPalikaDropdown">
+                                        <div class="lw-select2-search-wrap">
+                                            <input type="search" id="lwPalikaSearch" class="lw-select2-search" placeholder="Search palika / municipality...">
+                                        </div>
+                                        <ul class="lw-select2-options" id="lwPalikaOptions" role="listbox">
+                                            <li class="lw-select2-option is-selected" data-val="all" role="option">All Palikas</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="lw-drawer-section">
+                                <label>Localities</label>
+                                <div class="lw-select2" id="lwLocalitySelect2">
+                                    <button type="button" class="lw-select2-trigger" id="lwLocalityTrigger" aria-expanded="false">
+                                        <span class="lw-select2-value">All Localities</span>
+                                        <i class="fas fa-chevron-down lw-select2-arrow"></i>
+                                    </button>
+                                    <div class="lw-select2-dropdown d-none" id="lwLocalityDropdown">
+                                        <div class="lw-select2-search-wrap">
+                                            <input type="search" id="lwLocalitySearch" class="lw-select2-search" placeholder="Search locality...">
+                                        </div>
+                                        <ul class="lw-select2-options" id="lwLocalityOptions" role="listbox">
+                                            <li class="lw-select2-option is-selected" data-val="all" role="option">All Localities</li>
+                                            <li class="lw-select2-option" data-val="budhanilkantha" role="option">Budhanilkantha</li>
+                                            <li class="lw-select2-option" data-val="maharajgunj" role="option">Maharajgunj</li>
+                                            <li class="lw-select2-option" data-val="jhamsikhel" role="option">Jhamsikhel</li>
+                                            <li class="lw-select2-option" data-val="bhaisepati" role="option">Bhaisepati</li>
+                                            <li class="lw-select2-option" data-val="baneshwor" role="option">Baneshwor / New Baneshwor</li>
+                                            <li class="lw-select2-option" data-val="sanepa" role="option">Sanepa</li>
+                                            <li class="lw-select2-option" data-val="kupondole" role="option">Kupondole</li>
+                                            <li class="lw-select2-option" data-val="imadol" role="option">Imadol</li>
+                                            <li class="lw-select2-option" data-val="durbar marg" role="option">Durbar Marg</li>
+                                            <li class="lw-select2-option" data-val="sitapaila" role="option">Sitapaila</li>
+                                            <li class="lw-select2-option" data-val="lazimpat" role="option">Lazimpat</li>
+                                            <li class="lw-select2-option" data-val="baluwatar" role="option">Baluwatar</li>
+                                            <li class="lw-select2-option" data-val="koteshwor" role="option">Koteshwor</li>
+                                            <li class="lw-select2-option" data-val="kalanki" role="option">Kalanki</li>
+                                            <li class="lw-select2-option" data-val="hattigauda" role="option">Hattigauda</li>
+                                            <li class="lw-select2-option" data-val="chabahil" role="option">Chabahil / Bouddha</li>
+                                            <li class="lw-select2-option" data-val="samakhusi" role="option">Samakhusi / Gongabu</li>
+                                            <li class="lw-select2-option" data-val="swoyambhu" role="option">Swoyambhu / Bafal</li>
+                                            <li class="lw-select2-option" data-val="pulchowk" role="option">Pulchowk</li>
+                                            <li class="lw-select2-option" data-val="patan" role="option">Patan Dhoka / Lagankhel</li>
+                                            <li class="lw-select2-option" data-val="satdobato" role="option">Satdobato / Hattiban</li>
+                                            <li class="lw-select2-option" data-val="godawari" role="option">Godawari / Thaiba</li>
+                                            <li class="lw-select2-option" data-val="suryabinayak" role="option">Suryabinayak</li>
+                                            <li class="lw-select2-option" data-val="thimi" role="option">Madhyapur Thimi</li>
+                                            <li class="lw-select2-option" data-val="lokanthali" role="option">Lokanthali / Kaushaltar</li>
+                                            <li class="lw-select2-option" data-val="nagarkot" role="option">Nagarkot / Changunarayan</li>
+                                            <li class="lw-select2-option" data-val="chobhar" role="option">Chobhar / Kirtipur</li>
+                                            <li class="lw-select2-option" data-val="lakeside" role="option">Lakeside (Pokhara)</li>
+                                            <li class="lw-select2-option" data-val="birauta" role="option">Birauta (Pokhara)</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="lw-drawer-section">
+                                <label class="lw-label-row">
+                                    <span>Map Location &amp; Radius</span>
+                                    <span id="lwRadiusVal" class="lw-radius-badge">Exact</span>
+                                </label>
+                                <div class="lw-save-filter-row">
+                                    <input type="text" id="lwMapLocationInput" class="lw-range-input" placeholder="Paste Google Maps link, lat,lng, or area...">
+                                    <button type="button" id="lwFocusMapBtn" class="lw-save-btn" title="Show on Map"><i class="fas fa-map-marker-alt"></i></button>
+                                </div>
+                                <div class="lw-radius-slider-wrap">
+                                    <input type="range" id="lwRadiusSlider" class="lw-radius-slider" min="0" max="100" step="1" value="0" aria-label="Search radius in kilometers">
+                                    <div class="lw-radius-ticks">
+                                        <span>Exact</span>
+                                        <span>25 km</span>
+                                        <span>50 km</span>
+                                        <span>100 km</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="lw-drawer-section">
+                                <label>Furnishing Status</label>
+                                <div class="lw-select2" id="lwFurnishingSelect2">
+                                    <button type="button" class="lw-select2-trigger" id="lwFurnishingTrigger" aria-expanded="false">
+                                        <span class="lw-select2-value">Any Furnishing</span>
+                                        <i class="fas fa-chevron-down lw-select2-arrow"></i>
+                                    </button>
+                                    <div class="lw-select2-dropdown d-none" id="lwFurnishingDropdown">
+                                        <div class="lw-select2-search-wrap">
+                                            <input type="search" id="lwFurnishingSearch" class="lw-select2-search" placeholder="Search furnishing...">
+                                        </div>
+                                        <ul class="lw-select2-options" id="lwFurnishingOptions" role="listbox">
+                                            <li class="lw-select2-option is-selected" data-val="all" role="option">Any Furnishing</li>
+                                            <li class="lw-select2-option" data-val="furnished" role="option">Fully Furnished</li>
+                                            <li class="lw-select2-option" data-val="semi" role="option">Semi-Furnished</li>
+                                            <li class="lw-select2-option" data-val="unfurnished" role="option">Unfurnished</li>
+                                            <li class="lw-select2-option" data-val="bareshell" role="option">Bare Shell / Warm Shell</li>
+                                            <li class="lw-select2-option" data-val="modular" role="option">Modular Kitchen Only</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="lw-drawer-section">
+                                <label>Commute &amp; Proximity</label>
+                                <div class="lw-select2" id="lwCommuteSelect2">
+                                    <button type="button" class="lw-select2-trigger" id="lwCommuteTrigger" aria-expanded="false">
+                                        <span class="lw-select2-value">Any Commute</span>
+                                        <i class="fas fa-chevron-down lw-select2-arrow"></i>
+                                    </button>
+                                    <div class="lw-select2-dropdown d-none" id="lwCommuteDropdown">
+                                        <div class="lw-select2-search-wrap">
+                                            <input type="search" id="lwCommuteSearch" class="lw-select2-search" placeholder="Search commute &amp; proximity...">
+                                        </div>
+                                        <ul class="lw-select2-options" id="lwCommuteOptions" role="listbox">
+                                            <li class="lw-select2-option is-selected" data-val="all" role="option">Any Commute</li>
+                                            <li class="lw-select2-option" data-val="transit" role="option">Nearby Transit / Bus Stop</li>
+                                            <li class="lw-select2-option" data-val="ringroad" role="option">Near Ring Road (&lt; 5 min)</li>
+                                            <li class="lw-select2-option" data-val="15min" role="option">Travel Time &lt; 15 min</li>
+                                            <li class="lw-select2-option" data-val="nearme" role="option">Near Me Properties</li>
+                                            <li class="lw-select2-option" data-val="highway" role="option">Highway / Main Road Touch</li>
+                                            <li class="lw-select2-option" data-val="airport" role="option">Near Airport (&lt; 15 min)</li>
+                                            <li class="lw-select2-option" data-val="walkable" role="option">Walkable to Market &amp; School</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="lw-drawer-section">
+                                <label>Property Highlights &amp; Amenities</label>
+                                <input type="search" id="lwAmenitySearch" class="lw-side-search" placeholder="Search 90+ amenities, legal, land...">
+                                <div id="lwAmenityGroups" class="lw-amen-groups"></div>
+                            </div>
+                        </div>
+                        <div class="lw-drawer-foot">
+                            <button type="button" id="lwDrawerResetBtn" class="lw-btn-outline">Reset All</button>
+                            <button type="button" id="lwDrawerApplyBtn" class="lw-btn-primary lw-mobile-apply">Apply</button>
+                        </div>
+                    </aside>
+
+                    <!-- Center: Active Chips + Property Cards -->
+                    <section id="lwFeedPane" class="lw-feed-pane">
+                        <div id="lwActiveChips" class="lw-active-chips d-none">
+                            <div id="lwChipsList" class="lw-chips-list"></div>
+                            <button type="button" id="lwSaveFilterBtn" class="lw-save-link">Save filter</button>
+                            <button type="button" id="lwResetAllBtn" class="lw-reset-link">Reset all</button>
+                        </div>
+
+                        <!-- Loading Skeleton Placeholder -->
+                        <div class="lw-feed-list lw-skeleton-list d-none" id="lwSkeletonList" aria-hidden="true">
+                            <div class="lw-card lw-skeleton-card">
+                                <div class="lw-card-media lw-skel-box"></div>
+                                <div class="lw-card-body">
+                                    <div class="lw-card-top">
+                                        <div class="lw-skel-line lw-skel-w65"></div>
+                                        <div class="lw-skel-line lw-skel-w20"></div>
+                                    </div>
+                                    <div class="lw-skel-line lw-skel-w80"></div>
+                                    <div class="lw-spec-grid">
+                                        <div class="lw-skel-line lw-skel-w75"></div>
+                                        <div class="lw-skel-line lw-skel-w75"></div>
+                                        <div class="lw-skel-line lw-skel-w75"></div>
+                                    </div>
+                                    <div class="lw-card-footer lw-skel-footer">
+                                        <div class="lw-skel-line lw-skel-w30"></div>
+                                        <div class="lw-skel-line lw-skel-w25"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="lw-card lw-skeleton-card">
+                                <div class="lw-card-media lw-skel-box"></div>
+                                <div class="lw-card-body">
+                                    <div class="lw-card-top">
+                                        <div class="lw-skel-line lw-skel-w65"></div>
+                                        <div class="lw-skel-line lw-skel-w20"></div>
+                                    </div>
+                                    <div class="lw-skel-line lw-skel-w80"></div>
+                                    <div class="lw-spec-grid">
+                                        <div class="lw-skel-line lw-skel-w75"></div>
+                                        <div class="lw-skel-line lw-skel-w75"></div>
+                                        <div class="lw-skel-line lw-skel-w75"></div>
+                                    </div>
+                                    <div class="lw-card-footer lw-skel-footer">
+                                        <div class="lw-skel-line lw-skel-w30"></div>
+                                        <div class="lw-skel-line lw-skel-w25"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="lw-card lw-skeleton-card">
+                                <div class="lw-card-media lw-skel-box"></div>
+                                <div class="lw-card-body">
+                                    <div class="lw-card-top">
+                                        <div class="lw-skel-line lw-skel-w65"></div>
+                                        <div class="lw-skel-line lw-skel-w20"></div>
+                                    </div>
+                                    <div class="lw-skel-line lw-skel-w80"></div>
+                                    <div class="lw-spec-grid">
+                                        <div class="lw-skel-line lw-skel-w75"></div>
+                                        <div class="lw-skel-line lw-skel-w75"></div>
+                                        <div class="lw-skel-line lw-skel-w75"></div>
+                                    </div>
+                                    <div class="lw-card-footer lw-skel-footer">
+                                        <div class="lw-skel-line lw-skel-w30"></div>
+                                        <div class="lw-skel-line lw-skel-w25"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="lw-card lw-skeleton-card">
+                                <div class="lw-card-media lw-skel-box"></div>
+                                <div class="lw-card-body">
+                                    <div class="lw-card-top">
+                                        <div class="lw-skel-line lw-skel-w65"></div>
+                                        <div class="lw-skel-line lw-skel-w20"></div>
+                                    </div>
+                                    <div class="lw-skel-line lw-skel-w80"></div>
+                                    <div class="lw-spec-grid">
+                                        <div class="lw-skel-line lw-skel-w75"></div>
+                                        <div class="lw-skel-line lw-skel-w75"></div>
+                                        <div class="lw-skel-line lw-skel-w75"></div>
+                                    </div>
+                                    <div class="lw-card-footer lw-skel-footer">
+                                        <div class="lw-skel-line lw-skel-w30"></div>
+                                        <div class="lw-skel-line lw-skel-w25"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Property Feed Cards -->
+                        <div class="lw-feed-list" id="lwFeedList">
+                            <!-- Card 1 -->
+                            <article class="lw-card" data-intent="sale" data-tier="top featured" data-category="house" data-location="kathmandu" data-furnishing="semi" data-segment="upper" data-price="29500000" data-road="1" data-parking="1" data-verified="1">
+                                <div class="lw-card-media">
+                                    <img src="{% static 'img/portfolio-1.jpg' %}" alt="Budhanilkantha Luxury Bungalow">
+                                    <span class="lw-card-badge lw-badge-top">Top Deal</span>
+                                    <span class="lw-card-photos"><i class="fas fa-camera"></i> 8</span>
+                                    <button type="button" class="lw-fav-btn" aria-label="Save property"><i class="far fa-heart"></i></button>
+                                </div>
+                                <div class="lw-card-body">
+                                    <div class="lw-card-top">
+                                        <div class="lw-card-title-row">
+                                            <h2>Budhanilkantha Luxury Bungalow</h2>
+                                            <span class="lw-prox-tag">20 ft Road</span>
+                                        </div>
+                                        <div class="lw-card-price">
+                                            <strong>Rs. 2.95 Cr</strong>
+                                            <span>For Sale</span>
+                                        </div>
+                                    </div>
+                                    <p class="lw-card-sub">5 BHK Independent House in Budhanilkantha, Kathmandu <button type="button" class="lw-map-pin-link" data-pin="0">See on Map</button></p>
+                                    <div class="lw-spec-grid">
+                                        <div><small>Config</small><strong>5 BHK + 4 Baths</strong></div>
+                                        <div><small>Area</small><strong>6 Aana (2,850 sq.ft)</strong></div>
+                                        <div><small>Additional</small><strong>Terrace + Garden</strong></div>
+                                        <div><small>Furnishing</small><strong>Semi-Furnished</strong></div>
+                                        <div><small>Facing</small><strong>South-East</strong></div>
+                                        <div><small>Parking</small><strong>2 Cars + 3 Bikes</strong></div>
+                                    </div>
+                                    <footer class="lw-card-footer">
+                                        <span class="property-meta"><i class="far fa-clock"></i> 2 days ago</span>
+                                        <a href="{% url 'property' %}" class="property-detail-link">View Details <i class="fas fa-arrow-right"></i></a>
+                                    </footer>
+                                </div>
+                            </article>
+
+                            <!-- Card 2 -->
+                            <article class="lw-card" data-intent="rent" data-tier="featured" data-category="apartment" data-location="lalitpur" data-furnishing="furnished" data-segment="mid" data-price="58000" data-road="1" data-parking="1" data-verified="1">
+                                <div class="lw-card-media">
+                                    <img src="{% static 'img/portfolio-2.jpg' %}" alt="Jhamsikhel Sky Apartment">
+                                    <span class="lw-card-badge lw-badge-verified">0% Brokerage</span>
+                                    <span class="lw-card-photos"><i class="fas fa-camera"></i> 6</span>
+                                    <button type="button" class="lw-fav-btn" aria-label="Save property"><i class="far fa-heart"></i></button>
+                                </div>
+                                <div class="lw-card-body">
+                                    <div class="lw-card-top">
+                                        <div class="lw-card-title-row">
+                                            <h2>Jhamsikhel Sky Apartment</h2>
+                                            <span class="lw-prox-tag">Gated Society</span>
+                                        </div>
+                                        <div class="lw-card-price">
+                                            <strong>Rs. 58,000</strong>
+                                            <span>/ Per Month</span>
+                                        </div>
+                                    </div>
+                                    <p class="lw-card-sub">3 BHK Furnished Flat for Rent in Jhamsikhel, Lalitpur <button type="button" class="lw-map-pin-link" data-pin="1">See on Map</button></p>
+                                    <div class="lw-spec-grid">
+                                        <div><small>Config</small><strong>3 BHK + 3 Baths</strong></div>
+                                        <div><small>Area</small><strong>1,650 Sq.Ft.</strong></div>
+                                        <div><small>Additional</small><strong>2 Balconies + Lift</strong></div>
+                                        <div><small>Furnishing</small><strong>Fully Furnished</strong></div>
+                                        <div><small>Facing</small><strong>West Facing</strong></div>
+                                        <div><small>Parking</small><strong>1 Covered Parking</strong></div>
+                                    </div>
+                                    <footer class="lw-card-footer">
+                                        <span class="property-meta"><i class="far fa-clock"></i> 3 days ago</span>
+                                        <a href="{% url 'property' %}" class="property-detail-link">View Details <i class="fas fa-arrow-right"></i></a>
+                                    </footer>
+                                </div>
+                            </article>
+
+                            <!-- Card 3 -->
+                            <article class="lw-card" data-intent="sale" data-tier="newest top" data-category="land" data-location="lalitpur" data-furnishing="unfurnished" data-segment="affordable" data-price="4500000" data-road="1" data-parking="0" data-verified="1">
+                                <div class="lw-card-media">
+                                    <img src="{% static 'img/portfolio-3.jpg' %}" alt="Bhaisepati Residential Plot">
+                                    <span class="lw-card-badge lw-badge-newest">Recently Added</span>
+                                    <span class="lw-card-photos"><i class="fas fa-camera"></i> 5</span>
+                                    <button type="button" class="lw-fav-btn" aria-label="Save property"><i class="far fa-heart"></i></button>
+                                </div>
+                                <div class="lw-card-body">
+                                    <div class="lw-card-top">
+                                        <div class="lw-card-title-row">
+                                            <h2>Bhaisepati Prime Residential Plot</h2>
+                                            <span class="lw-prox-tag">20 ft Road</span>
+                                        </div>
+                                        <div class="lw-card-price">
+                                            <strong>Rs. 45 Lakh</strong>
+                                            <span>/ Per Aana</span>
+                                        </div>
+                                    </div>
+                                    <p class="lw-card-sub">South-Facing Residential Land in Bhaisepati, Lalitpur <button type="button" class="lw-map-pin-link" data-pin="2">See on Map</button></p>
+                                    <div class="lw-spec-grid">
+                                        <div><small>Plot Size</small><strong>8 Aana</strong></div>
+                                        <div><small>Road Access</small><strong>20 ft Pitched</strong></div>
+                                        <div><small>Shape</small><strong>Rectangular Plot</strong></div>
+                                        <div><small>Utilities</small><strong>Water + 3-Phase</strong></div>
+                                        <div><small>Facing</small><strong>South Facing</strong></div>
+                                        <div><small>Status</small><strong>Ready to Build</strong></div>
+                                    </div>
+                                    <footer class="lw-card-footer">
+                                        <span class="property-meta"><i class="far fa-clock"></i> 5 hours ago</span>
+                                        <a href="{% url 'property' %}" class="property-detail-link">View Details <i class="fas fa-arrow-right"></i></a>
+                                    </footer>
+                                </div>
+                            </article>
+
+                            <!-- Card 4 -->
+                            <article class="lw-card" data-intent="rent commercial" data-tier="newest" data-category="office" data-location="kathmandu" data-furnishing="furnished" data-segment="upper" data-price="110000" data-road="1" data-parking="1" data-verified="1">
+                                <div class="lw-card-media">
+                                    <img src="{% static 'img/portfolio-4.jpg' %}" alt="Durbar Marg Corporate Office">
+                                    <span class="lw-card-badge lw-badge-newest">Newest</span>
+                                    <span class="lw-card-photos"><i class="fas fa-camera"></i> 7</span>
+                                    <button type="button" class="lw-fav-btn" aria-label="Save property"><i class="far fa-heart"></i></button>
+                                </div>
+                                <div class="lw-card-body">
+                                    <div class="lw-card-top">
+                                        <div class="lw-card-title-row">
+                                            <h2>Durbar Marg Corporate Floor</h2>
+                                            <span class="lw-prox-tag">Main Road</span>
+                                        </div>
+                                        <div class="lw-card-price">
+                                            <strong>Rs. 1.10 Lakh</strong>
+                                            <span>/ Per Month</span>
+                                        </div>
+                                    </div>
+                                    <p class="lw-card-sub">6-Room Office Space for Rent in Durbar Marg, Kathmandu <button type="button" class="lw-map-pin-link" data-pin="3">See on Map</button></p>
+                                    <div class="lw-spec-grid">
+                                        <div><small>Config</small><strong>6 Rooms + 2 Baths</strong></div>
+                                        <div><small>Area</small><strong>2,200 Sq.Ft.</strong></div>
+                                        <div><small>Additional</small><strong>Conference + Pantry</strong></div>
+                                        <div><small>Furnishing</small><strong>Fully Furnished</strong></div>
+                                        <div><small>Floor</small><strong>3rd of 6 Floors</strong></div>
+                                        <div><small>Parking</small><strong>4 Cars Basement</strong></div>
+                                    </div>
+                                    <footer class="lw-card-footer">
+                                        <span class="property-meta"><i class="far fa-clock"></i> Today</span>
+                                        <a href="{% url 'property' %}" class="property-detail-link">View Details <i class="fas fa-arrow-right"></i></a>
+                                    </footer>
+                                </div>
+                            </article>
+
+                            <!-- Card 5 -->
+                            <article class="lw-card" data-intent="sale commercial" data-tier="top featured" data-category="commercial" data-location="kathmandu" data-furnishing="semi" data-segment="premium" data-price="72000000" data-road="1" data-parking="1" data-verified="1">
+                                <div class="lw-card-media">
+                                    <img src="{% static 'img/portfolio-5.jpg' %}" alt="New Baneshwor Commercial Hub">
+                                    <span class="lw-card-badge lw-badge-top">Price Drop</span>
+                                    <span class="lw-card-photos"><i class="fas fa-camera"></i> 10</span>
+                                    <button type="button" class="lw-fav-btn" aria-label="Save property"><i class="far fa-heart"></i></button>
+                                </div>
+                                <div class="lw-card-body">
+                                    <div class="lw-card-top">
+                                        <div class="lw-card-title-row">
+                                            <h2>New Baneshwor Commercial Complex</h2>
+                                            <span class="lw-prox-tag">Ring Road</span>
+                                        </div>
+                                        <div class="lw-card-price">
+                                            <strong>Rs. 7.20 Cr</strong>
+                                            <span>For Sale</span>
+                                        </div>
+                                    </div>
+                                    <p class="lw-card-sub">5-Storey Commercial Building in Baneshwor, Kathmandu <button type="button" class="lw-map-pin-link" data-pin="4">See on Map</button></p>
+                                    <div class="lw-spec-grid">
+                                        <div><small>Config</small><strong>18 Rooms + 6 Baths</strong></div>
+                                        <div><small>Area</small><strong>7.5 Aana</strong></div>
+                                        <div><small>Income</small><strong>High Rental Yield</strong></div>
+                                        <div><small>Furnishing</small><strong>Semi-Furnished</strong></div>
+                                        <div><small>Facing</small><strong>East Facing</strong></div>
+                                        <div><small>Parking</small><strong>6 Cars Basement</strong></div>
+                                    </div>
+                                    <footer class="lw-card-footer">
+                                        <span class="property-meta"><i class="far fa-clock"></i> 4 days ago</span>
+                                        <a href="{% url 'property' %}" class="property-detail-link">View Details <i class="fas fa-arrow-right"></i></a>
+                                    </footer>
+                                </div>
+                            </article>
+
+                            <!-- Card 6 -->
+                            <article class="lw-card" data-intent="rent commercial" data-tier="featured newest" data-category="shop" data-location="pokhara" data-furnishing="unfurnished" data-segment="affordable" data-price="38000" data-road="1" data-parking="0" data-verified="1">
+                                <div class="lw-card-media">
+                                    <img src="{% static 'img/portfolio-6.jpg' %}" alt="Lakeside Retail Shutter">
+                                    <span class="lw-card-badge lw-badge-verified">Featured</span>
+                                    <span class="lw-card-photos"><i class="fas fa-camera"></i> 4</span>
+                                    <button type="button" class="lw-fav-btn" aria-label="Save property"><i class="far fa-heart"></i></button>
+                                </div>
+                                <div class="lw-card-body">
+                                    <div class="lw-card-top">
+                                        <div class="lw-card-title-row">
+                                            <h2>Lakeside Double-Shutter Retail Space</h2>
+                                            <span class="lw-prox-tag">Main Road</span>
+                                        </div>
+                                        <div class="lw-card-price">
+                                            <strong>Rs. 38,000</strong>
+                                            <span>/ Per Month</span>
+                                        </div>
+                                    </div>
+                                    <p class="lw-card-sub">Ground Floor Shop for Rent in Lakeside, Pokhara <button type="button" class="lw-map-pin-link" data-pin="5">See on Map</button></p>
+                                    <div class="lw-spec-grid">
+                                        <div><small>Config</small><strong>2 Shutters + 1 Bath</strong></div>
+                                        <div><small>Area</small><strong>540 Sq.Ft.</strong></div>
+                                        <div><small>Frontage</small><strong>22 ft Glass Front</strong></div>
+                                        <div><small>Furnishing</small><strong>Unfurnished</strong></div>
+                                        <div><small>Floor</small><strong>Ground Floor</strong></div>
+                                        <div><small>Footfall</small><strong>High Tourist Zone</strong></div>
+                                    </div>
+                                    <footer class="lw-card-footer">
+                                        <span class="property-meta"><i class="far fa-clock"></i> 1 day ago</span>
+                                        <a href="{% url 'property' %}" class="property-detail-link">View Details <i class="fas fa-arrow-right"></i></a>
+                                    </footer>
+                                </div>
+                            </article>
+
+                            {% for item in extra_listings %}
+                            <article class="lw-card" data-intent="{{ item.intent }}" data-tier="featured" data-category="{{ item.cat }}" data-location="{{ item.loc }}" data-furnishing="{{ item.furn }}" data-segment="{{ item.seg }}" data-price="{{ item.num }}" data-road="1" data-parking="1" data-verified="1">
+                                <div class="lw-card-media">
+                                    <img src="{% static item.img %}" alt="{{ item.title }}">
+                                    <span class="lw-card-badge {{ item.badge_cls }}">{{ item.badge }}</span>
+                                    <span class="lw-card-photos"><i class="fas fa-camera"></i> {{ item.photos }}</span>
+                                    <button type="button" class="lw-fav-btn" aria-label="Save property"><i class="far fa-heart"></i></button>
+                                </div>
+                                <div class="lw-card-body">
+                                    <div class="lw-card-top">
+                                        <div class="lw-card-title-row">
+                                            <h2>{{ item.title }}</h2>
+                                            <span class="lw-prox-tag">{{ item.tag }}</span>
+                                        </div>
+                                        <div class="lw-card-price">
+                                            <strong>{{ item.price }}</strong>
+                                            <span>{{ item.unit }}</span>
+                                        </div>
+                                    </div>
+                                    <p class="lw-card-sub">{{ item.sub }} <button type="button" class="lw-map-pin-link" data-pin="{{ item.pin }}">See on Map</button></p>
+                                    <div class="lw-spec-grid">
+                                        <div><small>{{ item.s1.0 }}</small><strong>{{ item.s1.1 }}</strong></div>
+                                        <div><small>{{ item.s2.0 }}</small><strong>{{ item.s2.1 }}</strong></div>
+                                        <div><small>{{ item.s3.0 }}</small><strong>{{ item.s3.1 }}</strong></div>
+                                        <div><small>{{ item.s4.0 }}</small><strong>{{ item.s4.1 }}</strong></div>
+                                        <div><small>{{ item.s5.0 }}</small><strong>{{ item.s5.1 }}</strong></div>
+                                        <div><small>{{ item.s6.0 }}</small><strong>{{ item.s6.1 }}</strong></div>
+                                    </div>
+                                    <footer class="lw-card-footer">
+                                        <span class="property-meta"><i class="far fa-clock"></i> {{ item.ago }}</span>
+                                        <a href="{% url 'property' %}" class="property-detail-link">View Details <i class="fas fa-arrow-right"></i></a>
+                                    </footer>
+                                </div>
+                            </article>
+                            {% endfor %}
+                        </div>
+
+                        <div id="lwEmptyState" class="lw-empty-state d-none">
+                            <i class="fas fa-search"></i>
+                            <h3>No matching properties found</h3>
+                            <p>Try clearing some filters or searching another city.</p>
+                            <button type="button" id="lwEmptyResetBtn" class="lw-btn-primary">Reset All Filters</button>
+                        </div>
+                    </section>
+
+                    <!-- Right: Interactive Vector Map Pane (Hidden by default) -->
+                    <aside id="lwMapPane" class="lw-map-pane d-none">
+                        <div class="lw-map-toolbar">
+                            <div class="lw-map-title">
+                                <i class="fas fa-layer-group"></i>
+                                <span>Nepal Valley &amp; Locality Map</span>
+                            </div>
+                            <label class="lw-map-sync">
+                                <input type="checkbox" checked>
+                                <span>Search as I move map</span>
+                            </label>
+                        </div>
+
+                        <div class="lw-map-canvas">
+                            <svg class="lw-map-svg" viewBox="0 0 600 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                                <defs>
+                                    <pattern id="lwGridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+                                        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(3,15,39,0.08)" stroke-width="0.8"></path>
+                                    </pattern>
+                                </defs>
+                                <rect width="100%" height="100%" fill="url(#lwGridPattern)"></rect>
+                                <path d="M 0 170 L 600 215" stroke="#ffffff" stroke-width="10"></path>
+                                <path d="M 215 0 L 265 760" stroke="#ffffff" stroke-width="12"></path>
+                                <path d="M 0 490 L 600 440" stroke="#ffffff" stroke-width="8"></path>
+                                <path d="M 50 110 L 245 270 L 470 390 L 575 540" fill="none" stroke="#030f27" stroke-width="3.5" stroke-dasharray="6 4"></path>
+                                <circle cx="245" cy="270" r="7" fill="#fdbe33" stroke="#030f27" stroke-width="2.5"></circle>
+                                <circle cx="470" cy="390" r="7" fill="#fdbe33" stroke="#030f27" stroke-width="2.5"></circle>
+                            </svg>
+
+                            <div class="lw-map-hub-badge">
+                                <i class="fas fa-road"></i>
+                                <span>Ring Road &amp; Prime Corridors</span>
+                            </div>
+
+                            <div class="lw-map-pins">
+                                <div class="lw-pin-row">
+                                    <button type="button" class="lw-map-pin is-active" data-pin="0">Rs. 2.95 Cr</button>
+                                    <button type="button" class="lw-map-pin" data-pin="1">Rs. 58K/mo</button>
+                                </div>
+                                <div class="lw-pin-row">
+                                    <button type="button" class="lw-map-pin" data-pin="2">Rs. 45L/Aana</button>
+                                    <button type="button" class="lw-map-pin" data-pin="3">Rs. 1.1L/mo</button>
+                                </div>
+                                <div class="lw-pin-row">
+                                    <button type="button" class="lw-map-pin" data-pin="4">Rs. 7.20 Cr</button>
+                                    <button type="button" class="lw-map-pin" data-pin="5">Rs. 38K/mo</button>
+                                </div>
+                            </div>
+
+                            <!-- Selected Map Pin Preview Card -->
+                            <div class="lw-map-preview" id="lwMapPreview">
+                                <img id="lwPreviewImg" src="{% static 'img/portfolio-1.jpg' %}" alt="Selected property">
+                                <div class="lw-preview-body">
+                                    <div class="lw-preview-top">
+                                        <strong id="lwPreviewTitle">Budhanilkantha Luxury Bungalow</strong>
+                                        <span id="lwPreviewPrice">Rs. 2.95 Cr</span>
+                                    </div>
+                                    <p id="lwPreviewMeta">5 BHK &bull; 6 Aana &bull; Budhanilkantha, Kathmandu</p>
+                                    <div class="lw-preview-foot">
+                                        <span class="lw-avail-tag">Available Now</span>
+                                        <a href="{% url 'contact' %}">Contact Agent &#8594;</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+            <!-- Unified Property Listings Workspace End -->
+
+
+            
+{% endblock %}

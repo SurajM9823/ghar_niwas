@@ -1,0 +1,494 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+            
+            
+            <div class="pd-page" id="aboutPage">
+                <!-- Breadcrumb Bar -->
+                <div class="pd-breadcrumb-bar">
+                    <div class="container">
+                        <nav class="pd-breadcrumbs" aria-label="Breadcrumb">
+                            <a href="{% url 'index' %}">Home</a>
+                            <span class="pd-sep">/</span>
+                            <span class="pd-current" aria-current="page">About Us</span>
+                        </nav>
+                    </div>
+                </div>
+
+                <!-- Sticky Section Navigation Tabs -->
+                <nav class="pd-section-nav" id="aboutSectionNav" aria-label="About sections">
+                    <div class="container">
+                        <div class="pd-nav-track">
+                            <a href="#about-overview" class="pd-sec-tab is-active">Overview</a>
+                            <a href="#about-facts" class="pd-sec-tab">Milestones</a>
+                            <a href="#about-faqs" class="pd-sec-tab">FAQs</a>
+                            <a href="#about-team" class="pd-sec-tab">Verified Agents</a>
+                            <a href="#about-deals" class="pd-sec-tab">Track Record</a>
+                        </div>
+                    </div>
+                </nav>
+
+
+            <!-- About Start -->
+            <div class="about wow fadeInUp" id="about-overview" data-wow-delay="0.1s">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-lg-4 col-md-5">
+                            <div class="about-img">
+                                <img src="{% static 'img/about.jpg' %}" alt="Image">
+                            </div>
+                        </div>
+                        <div class="col-lg-8 col-md-7">
+                            <div class="section-header text-left">
+                                <p>Welcome to Ghar Niwas</p>
+                                <h2>25 Years Experience</h2>
+                            </div>
+                            <div class="about-text">
+                                <p>
+                                    Ghar Niwas is a trusted real estate and property advisory platform built for Nepal. From independent houses, luxury bungalows, and modern apartments to prime residential plots and commercial spaces, we help families, investors, and businesses discover verified properties across Kathmandu Valley and major cities with complete transparency.
+                                </p>
+                                <p>
+                                    With powerful map and radius search, Nepal-specific legal and amenity filters, direct inquiry scheduling, and our smart <strong>Ghar Niwas AI</strong> assistant, finding, comparing, and securing your next property is faster and safer than ever. Alongside buying and renting, our experienced team supports home construction, renovation, and advisory services every step of the way.
+                                </p>
+                                <a class="btn" href="{% url 'portfolio' %}">Explore Listings</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- About End -->
+            
+            
+            <!-- Fact Start -->
+            <div class="fact" id="about-facts">
+                <div class="container-fluid">
+                    <div class="row counters">
+                        <div class="col-md-6 fact-left wow slideInLeft">
+                            <div class="row">
+                                <div class="col-6">
+                                    <div class="fact-icon">
+                                        <i class="flaticon-worker"></i>
+                                    </div>
+                                    <div class="fact-text">
+                                        <h2 data-toggle="counter-up">109</h2>
+                                        <p>Expert Workers</p>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="fact-icon">
+                                        <i class="flaticon-building"></i>
+                                    </div>
+                                    <div class="fact-text">
+                                        <h2 data-toggle="counter-up">485</h2>
+                                        <p>Happy Clients</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 fact-right wow slideInRight">
+                            <div class="row">
+                                <div class="col-6">
+                                    <div class="fact-icon">
+                                        <i class="flaticon-address"></i>
+                                    </div>
+                                    <div class="fact-text">
+                                        <h2 data-toggle="counter-up">789</h2>
+                                        <p>Completed Projects</p>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="fact-icon">
+                                        <i class="flaticon-crane"></i>
+                                    </div>
+                                    <div class="fact-text">
+                                        <h2 data-toggle="counter-up">890</h2>
+                                        <p>Running Projects</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Fact End -->
+            
+            
+            <!-- FAQs Start -->
+            <div class="faqs" id="about-faqs">
+                <div class="container">
+                    <div class="section-header text-center">
+                        <p>Frequently Asked Question</p>
+                        <h2>You May Ask</h2>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div id="accordion-1">
+                                <div class="card wow fadeInLeft" data-wow-delay="0.1s">
+                                    <div class="card-header">
+                                        <a class="card-link collapsed" data-toggle="collapse" href="#collapseOne">
+                                            What types of properties are listed on Ghar Niwas?
+                                        </a>
+                                    </div>
+                                    <div id="collapseOne" class="collapse" data-parent="#accordion-1">
+                                        <div class="card-body">
+                                            Ghar Niwas lists residential houses, bungalows, villas, apartments/flats, studio rooms, residential &amp; commercial land plots, office spaces, retail shutters, and full commercial buildings for both sale and rent across Nepal.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card wow fadeInLeft" data-wow-delay="0.15s">
+                                    <div class="card-header">
+                                        <a class="card-link collapsed" data-toggle="collapse" href="#collapseTwo">
+                                            Which cities and areas does Ghar Niwas cover?
+                                        </a>
+                                    </div>
+                                    <div id="collapseTwo" class="collapse" data-parent="#accordion-1">
+                                        <div class="card-body">
+                                            We primarily cover Kathmandu, Lalitpur, and Bhaktapur (including Budhanilkantha, Maharajgunj, Jhamsikhel, Bhaisepati, Baneshwor, Sanepa, Imadol, and Thimi), along with Pokhara, Chitwan, Biratnagar, Dharan, Itahari, Butwal, Hetauda, Birtamod, Nepalgunj, and Dhangadhi.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card wow fadeInLeft" data-wow-delay="0.2s">
+                                    <div class="card-header">
+                                        <a class="card-link collapsed" data-toggle="collapse" href="#collapseThree">
+                                            How do I schedule a site visit for a property?
+                                        </a>
+                                    </div>
+                                    <div id="collapseThree" class="collapse" data-parent="#accordion-1">
+                                        <div class="card-body">
+                                            Open any property detail page and click <strong>Schedule Visit</strong> or <strong>Send Inquiry</strong>. You can also ask <strong>Ghar Niwas AI</strong> to help coordinate a visit date and compare similar homes before you go.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card wow fadeInLeft" data-wow-delay="0.25s">
+                                    <div class="card-header">
+                                        <a class="card-link collapsed" data-toggle="collapse" href="#collapseFour">
+                                            What legal documents should I verify before buying in Nepal?
+                                        </a>
+                                    </div>
+                                    <div id="collapseFour" class="collapse" data-parent="#accordion-1">
+                                        <div class="card-body">
+                                            Always inspect the original <strong>Lalpurja</strong> (ownership certificate), <strong>Napi Naksa / Blueprint</strong>, approved building plan (Naksa), completion certificate (for houses), latest Malpot/property tax receipt, and Kitta/Charkilla confirmation before paying any advance.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card wow fadeInLeft" data-wow-delay="0.3s">
+                                    <div class="card-header">
+                                        <a class="card-link collapsed" data-toggle="collapse" href="#collapseFive">
+                                            Can I filter properties by road width, facing, and water supply?
+                                        </a>
+                                    </div>
+                                    <div id="collapseFive" class="collapse" data-parent="#accordion-1">
+                                        <div class="card-body">
+                                            Yes! On the Listings page, you can filter by 20 ft+ pitched road access, facing direction (East, South-East, South, West, North), municipal water supply, reserve tanks, 3-phase electricity, solar backup, parking, and 90+ Nepal-specific amenities and legal tags.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card wow fadeInLeft" data-wow-delay="0.35s">
+                                    <div class="card-header">
+                                        <a class="card-link collapsed" data-toggle="collapse" href="#collapseEleven">
+                                            Are the property prices shown on Ghar Niwas negotiable?
+                                        </a>
+                                    </div>
+                                    <div id="collapseEleven" class="collapse" data-parent="#accordion-1">
+                                        <div class="card-body">
+                                            Many listings marked <em>Negotiable</em> allow direct discussion on final pricing, payment schedules, and handover terms with the owner or advisor after you complete a site visit.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card wow fadeInLeft" data-wow-delay="0.4s">
+                                    <div class="card-header">
+                                        <a class="card-link collapsed" data-toggle="collapse" href="#collapseTwelve">
+                                            Are properties eligible for bank home loans?
+                                        </a>
+                                    </div>
+                                    <div id="collapseTwelve" class="collapse" data-parent="#accordion-1">
+                                        <div class="card-body">
+                                            Properties with clear Lalpurja titles, proper road access (typically 13 ft+ for vehicles), and approved municipal drawings are generally eligible for home loans from commercial banks in Nepal. Use the <strong>Bank Loan Eligible</strong> filter on the Listings page.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card wow fadeInLeft" data-wow-delay="0.45s">
+                                    <div class="card-header">
+                                        <a class="card-link collapsed" data-toggle="collapse" href="#collapseThirteen">
+                                            How do I convert land sizes like Aana, Ropani, and Sq.Ft.?
+                                        </a>
+                                    </div>
+                                    <div id="collapseThirteen" class="collapse" data-parent="#accordion-1">
+                                        <div class="card-body">
+                                            In the hill regions (including Kathmandu Valley), <strong>1 Ropani = 16 Aana = 5,476 sq.ft.</strong>, and <strong>1 Aana = 342.25 sq.ft.</strong> (4 Paisa). On our listing cards and detail pages, we show area in Aana/Ropani and Sq.Ft. where available.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div id="accordion-2">
+                                <div class="card wow fadeInRight" data-wow-delay="0.1s">
+                                    <div class="card-header">
+                                        <a class="card-link collapsed" data-toggle="collapse" href="#collapseSix">
+                                            How does Ghar Niwas AI help me find a property?
+                                        </a>
+                                    </div>
+                                    <div id="collapseSix" class="collapse" data-parent="#accordion-2">
+                                        <div class="card-body">
+                                            Click the floating AI button or <strong>Ask AI</strong> on any listing to search using natural language (e.g., <em>"3 BHK in Kathmandu"</em> or <em>"Rent under 60k"</em>). You can also filter results by Buy/Rent, property type, location, and sort by price right inside the chat modal.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card wow fadeInRight" data-wow-delay="0.15s">
+                                    <div class="card-header">
+                                        <a class="card-link collapsed" data-toggle="collapse" href="#collapseSeven">
+                                            Can I use voice search inside Ghar Niwas AI?
+                                        </a>
+                                    </div>
+                                    <div id="collapseSeven" class="collapse" data-parent="#accordion-2">
+                                        <div class="card-body">
+                                            Yes! On supported browsers (Chrome/Edge), click the microphone icon inside the Ghar Niwas AI chat bar and speak your requirements to get matching properties instantly.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card wow fadeInRight" data-wow-delay="0.2s">
+                                    <div class="card-header">
+                                        <a class="card-link collapsed" data-toggle="collapse" href="#collapseEight">
+                                            How can I post or list my own property on Ghar Niwas?
+                                        </a>
+                                    </div>
+                                    <div id="collapseEight" class="collapse" data-parent="#accordion-2">
+                                        <div class="card-body">
+                                            Click <strong>Post Property</strong> in the top bar or visit our Contact page to submit your property details, photos, location, and asking price. Our team will review and help publish it to reach serious buyers and tenants.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card wow fadeInRight" data-wow-delay="0.25s">
+                                    <div class="card-header">
+                                        <a class="card-link collapsed" data-toggle="collapse" href="#collapseNine">
+                                            Do you charge brokerage on all listings?
+                                        </a>
+                                    </div>
+                                    <div id="collapseNine" class="collapse" data-parent="#accordion-2">
+                                        <div class="card-body">
+                                            Several listings on Ghar Niwas are clearly marked <strong>0% Brokerage</strong> or direct owner deals. For advisory-assisted transactions, any applicable service fee is transparently discussed upfront before finalizing.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card wow fadeInRight" data-wow-delay="0.3s">
+                                    <div class="card-header">
+                                        <a class="card-link collapsed" data-toggle="collapse" href="#collapseTen">
+                                            Does Ghar Niwas also offer construction and renovation services?
+                                        </a>
+                                    </div>
+                                    <div id="collapseTen" class="collapse" data-parent="#accordion-2">
+                                        <div class="card-body">
+                                            Yes! Alongside real estate listings, Ghar Niwas provides home construction, remodeling, architectural planning, and interior design services. Explore our <strong>Services</strong> page or send an inquiry to discuss your project.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card wow fadeInRight" data-wow-delay="0.35s">
+                                    <div class="card-header">
+                                        <a class="card-link collapsed" data-toggle="collapse" href="#collapseFourteen">
+                                            Can I save my favorite properties and custom filters?
+                                        </a>
+                                    </div>
+                                    <div id="collapseFourteen" class="collapse" data-parent="#accordion-2">
+                                        <div class="card-body">
+                                            Yes! Click the heart icon on any listing card or property detail page to bookmark it, and use <strong>Save filter</strong> on the Listings page to quickly re-apply your favorite search combinations later.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card wow fadeInRight" data-wow-delay="0.4s">
+                                    <div class="card-header">
+                                        <a class="card-link collapsed" data-toggle="collapse" href="#collapseFifteen">
+                                            How can I explore properties by map and radius?
+                                        </a>
+                                    </div>
+                                    <div id="collapseFifteen" class="collapse" data-parent="#accordion-2">
+                                        <div class="card-body">
+                                            On the Listings page, click <strong>Explore on Map</strong> to open the split map view. You can paste a Google Maps link, enter coordinates or an area name, and adjust the search radius slider from Exact up to 100 km.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card wow fadeInRight" data-wow-delay="0.45s">
+                                    <div class="card-header">
+                                        <a class="card-link collapsed" data-toggle="collapse" href="#collapseSixteen">
+                                            How do I stay safe from fraudulent property listings?
+                                        </a>
+                                    </div>
+                                    <div id="collapseSixteen" class="collapse" data-parent="#accordion-2">
+                                        <div class="card-body">
+                                            Never transfer advance money before inspecting the property in person and checking original ownership documents at the local ward/Malpot office. Contact our team immediately if you ever notice inaccurate or suspicious details.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- FAQs End -->
+
+
+            <!-- Team Start -->
+            <div class="team" id="about-team">
+                <div class="container">
+                    <div class="ed-section-head">
+                        <span class="ed-eyebrow">Trusted Experts</span>
+                        <h2 class="ed-title">Meet Our Verified Agents</h2>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                            <div class="team-item">
+                                <div class="team-img">
+                                    <img src="{% static 'img/team-1.jpg' %}" alt="Team Image">
+                                </div>
+                                <div class="team-text">
+                                    <h2>Adam Phillips</h2>
+                                    <p>Senior Property Advisor</p>
+                                </div>
+                                <div class="team-social">
+                                    <a class="social-tw" href="{% url 'contact' %}"><i class="fab fa-twitter"></i></a>
+                                    <a class="social-fb" href="{% url 'contact' %}"><i class="fab fa-facebook-f"></i></a>
+                                    <a class="social-li" href="{% url 'contact' %}"><i class="fab fa-linkedin-in"></i></a>
+                                    <a class="social-in" href="{% url 'contact' %}"><i class="fab fa-instagram"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.2s">
+                            <div class="team-item">
+                                <div class="team-img">
+                                    <img src="{% static 'img/team-2.jpg' %}" alt="Team Image">
+                                </div>
+                                <div class="team-text">
+                                    <h2>Dylan Adams</h2>
+                                    <p>Residential Property Specialist</p>
+                                </div>
+                                <div class="team-social">
+                                    <a class="social-tw" href="{% url 'contact' %}"><i class="fab fa-twitter"></i></a>
+                                    <a class="social-fb" href="{% url 'contact' %}"><i class="fab fa-facebook-f"></i></a>
+                                    <a class="social-li" href="{% url 'contact' %}"><i class="fab fa-linkedin-in"></i></a>
+                                    <a class="social-in" href="{% url 'contact' %}"><i class="fab fa-instagram"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+                            <div class="team-item">
+                                <div class="team-img">
+                                    <img src="{% static 'img/team-3.jpg' %}" alt="Team Image">
+                                </div>
+                                <div class="team-text">
+                                    <h2>Jhon Doe</h2>
+                                    <p>Land &amp; Plot Advisor</p>
+                                </div>
+                                <div class="team-social">
+                                    <a class="social-tw" href="{% url 'contact' %}"><i class="fab fa-twitter"></i></a>
+                                    <a class="social-fb" href="{% url 'contact' %}"><i class="fab fa-facebook-f"></i></a>
+                                    <a class="social-li" href="{% url 'contact' %}"><i class="fab fa-linkedin-in"></i></a>
+                                    <a class="social-in" href="{% url 'contact' %}"><i class="fab fa-instagram"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.4s">
+                            <div class="team-item">
+                                <div class="team-img">
+                                    <img src="{% static 'img/team-4.jpg' %}" alt="Team Image">
+                                </div>
+                                <div class="team-text">
+                                    <h2>Josh Dunn</h2>
+                                    <p>Commercial Leasing Agent</p>
+                                </div>
+                                <div class="team-social">
+                                    <a class="social-tw" href="{% url 'contact' %}"><i class="fab fa-twitter"></i></a>
+                                    <a class="social-fb" href="{% url 'contact' %}"><i class="fab fa-facebook-f"></i></a>
+                                    <a class="social-li" href="{% url 'contact' %}"><i class="fab fa-linkedin-in"></i></a>
+                                    <a class="social-in" href="{% url 'contact' %}"><i class="fab fa-instagram"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Team End -->
+
+            <!-- Previous Sales & Achievement Deals Start -->
+            <section class="ab-deals-section" id="about-deals">
+                <div class="container">
+                    <div class="ed-section-head">
+                        <span class="ed-eyebrow">Track Record</span>
+                        <h2 class="ed-title">Previous Sales &amp; Notable Deals</h2>
+                    </div>
+
+                    <div class="ab-deals-list" id="abDealsList">
+                        <div class="ab-deal-row" data-status="sold">
+                            <img src="{% static 'img/portfolio-1.jpg' %}" alt="Maharajgunj Bungalow" class="ab-deal-thumb" loading="lazy">
+                            <div class="ab-deal-main">
+                                <h3>Maharajgunj Heritage Bungalow</h3>
+                                <p><i class="fas fa-map-marker-alt"></i> Maharajgunj, Kathmandu &middot; 8 Aana &middot; Independent House</p>
+                            </div>
+                            <span class="ab-deal-price">Rs. 4.85 Cr</span>
+                            <span class="ab-deal-badge ab-badge-sold">Sold</span>
+                            <span class="ab-deal-date">Nov 2026</span>
+                        </div>
+                        <div class="ab-deal-row" data-status="sold">
+                            <img src="{% static 'img/portfolio-5.jpg' %}" alt="New Baneshwor Commercial Building" class="ab-deal-thumb" loading="lazy">
+                            <div class="ab-deal-main">
+                                <h3>New Baneshwor Commercial Complex</h3>
+                                <p><i class="fas fa-map-marker-alt"></i> Baneshwor, Kathmandu &middot; 7.5 Aana &middot; 5-Storey Building</p>
+                            </div>
+                            <span class="ab-deal-price">Rs. 7.20 Cr</span>
+                            <span class="ab-deal-badge ab-badge-sold">Sold</span>
+                            <span class="ab-deal-date">Sep 2026</span>
+                        </div>
+                        <div class="ab-deal-row" data-status="sold">
+                            <img src="{% static 'img/portfolio-3.jpg' %}" alt="Bhaisepati Residential Plot" class="ab-deal-thumb" loading="lazy">
+                            <div class="ab-deal-main">
+                                <h3>Bhaisepati Corner Residential Plot</h3>
+                                <p><i class="fas fa-map-marker-alt"></i> Bhaisepati, Lalitpur &middot; 10 Aana &middot; 20 ft Pitched Road</p>
+                            </div>
+                            <span class="ab-deal-price">Rs. 4.20 Cr</span>
+                            <span class="ab-deal-badge ab-badge-sold">Sold</span>
+                            <span class="ab-deal-date">Aug 2026</span>
+                        </div>
+                        <div class="ab-deal-row" data-status="leased">
+                            <img src="{% static 'img/portfolio-4.jpg' %}" alt="Durbar Marg Corporate Floor" class="ab-deal-thumb" loading="lazy">
+                            <div class="ab-deal-main">
+                                <h3>Durbar Marg Corporate Office Floor</h3>
+                                <p><i class="fas fa-map-marker-alt"></i> Durbar Marg, Kathmandu &middot; 2,400 sq.ft. &middot; Long-Term Lease</p>
+                            </div>
+                            <span class="ab-deal-price">Rs. 1.35 L/mo</span>
+                            <span class="ab-deal-badge ab-badge-leased">Leased</span>
+                            <span class="ab-deal-date">Jul 2026</span>
+                        </div>
+                        <div class="ab-deal-row" data-status="sold">
+                            <img src="{% static 'img/portfolio-2.jpg' %}" alt="Jhamsikhel Sky Apartment" class="ab-deal-thumb" loading="lazy">
+                            <div class="ab-deal-main">
+                                <h3>Jhamsikhel Executive Penthouse</h3>
+                                <p><i class="fas fa-map-marker-alt"></i> Jhamsikhel, Lalitpur &middot; 2,150 sq.ft. &middot; 3 BHK Luxury</p>
+                            </div>
+                            <span class="ab-deal-price">Rs. 2.75 Cr</span>
+                            <span class="ab-deal-badge ab-badge-sold">Sold</span>
+                            <span class="ab-deal-date">May 2026</span>
+                        </div>
+                        <div class="ab-deal-row" data-status="leased">
+                            <img src="{% static 'img/portfolio-6.jpg' %}" alt="Lakeside Retail Space" class="ab-deal-thumb" loading="lazy">
+                            <div class="ab-deal-main">
+                                <h3>Lakeside Tourist Zone Retail Space</h3>
+                                <p><i class="fas fa-map-marker-alt"></i> Lakeside, Pokhara &middot; 820 sq.ft. &middot; Ground Floor Showroom</p>
+                            </div>
+                            <span class="ab-deal-price">Rs. 68,000/mo</span>
+                            <span class="ab-deal-badge ab-badge-leased">Leased</span>
+                            <span class="ab-deal-date">Apr 2026</span>
+                        </div>
+                    </div>
+
+                    <div class="ab-deals-foot">
+                        <span class="ab-deals-count" id="abDealsCount">Showing 6 deals</span>
+                        <button type="button" class="ab-load-more-btn" id="abLoadMoreDeals">
+                            Load More (+10) <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+            <!-- Previous Sales & Achievement Deals End -->
+            </div>
+            
+{% endblock %}

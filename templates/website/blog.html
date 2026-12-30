@@ -1,0 +1,234 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<main class="pd-page" id="blogPage">
+    <!-- Breadcrumb Bar -->
+    <div class="pd-breadcrumb-bar">
+        <div class="container">
+            <nav class="pd-breadcrumbs" aria-label="Breadcrumb">
+                <a href="{% url 'index' %}">Home</a>
+                <span class="pd-sep">/</span>
+                <span class="pd-current" aria-current="page">Property Journal</span>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Sticky Section Navigation Tabs -->
+    <nav class="pd-section-nav" id="blogSectionNav" aria-label="Blog sections">
+        <div class="container">
+            <div class="pd-nav-track">
+                <a href="#blog-top" class="pd-sec-tab is-active">Top Story</a>
+                <a href="#blog-latest" class="pd-sec-tab">Latest News</a>
+                <a href="#blog-guides" class="pd-sec-tab">Buyer Guides</a>
+                <a href="#blog-insights" class="pd-sec-tab">Market Insights</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Editorial Masthead + Newspaper Top Story -->
+    <section class="bn-section" id="blog-top">
+        <div class="container">
+            <div class="ed-section-head">
+                <span class="ed-eyebrow">Insights &amp; News</span>
+                <h1 class="ed-title">Property Journal</h1>
+            </div>
+
+            <div class="journal-grid">
+                <article class="journal-featured-card">
+                    <a href="{% url 'single' %}" class="journal-featured-media">
+                        <img src="{% static 'img/post-1.jpg' %}" alt="Kathmandu Valley Property Market Trends">
+                        <span class="journal-featured-badge">Market News</span>
+                        <div class="journal-featured-overlay">
+                            <span class="journal-meta-line">Dec 2026 &bull; 4 min read</span>
+                            <h3>Why Kathmandu Valley Home &amp; Land Demand Is Shifting Toward Planned Colonies</h3>
+                            <p>From wider road access to modern security and utilities, explore what buyers prioritize most in 2026.</p>
+                        </div>
+                    </a>
+                </article>
+
+                <div class="journal-list-col">
+                    <article class="journal-list-item">
+                        <a href="{% url 'single' %}" class="journal-list-thumb">
+                            <img src="{% static 'img/post-2.jpg' %}" alt="Home Loan Interest Rates">
+                        </a>
+                        <div class="journal-list-body">
+                            <span class="journal-cat">Banking</span>
+                            <h4><a href="{% url 'single' %}">Home Loan Interest Rates in Nepal: What Buyers Should Know</a></h4>
+                            <span class="journal-date">Dec 2026 &bull; 5 min read</span>
+                        </div>
+                    </article>
+
+                    <article class="journal-list-item">
+                        <a href="{% url 'single' %}" class="journal-list-thumb">
+                            <img src="{% static 'img/post-3.jpg' %}" alt="Land Registration Checklist">
+                        </a>
+                        <div class="journal-list-body">
+                            <span class="journal-cat">Policy &amp; Law</span>
+                            <h4><a href="{% url 'single' %}">Lalpurja, Trace Map &amp; Ownership Transfer Checklist Before Buying</a></h4>
+                            <span class="journal-date">Nov 2026 &bull; 6 min read</span>
+                        </div>
+                    </article>
+
+                    <article class="journal-list-item">
+                        <a href="{% url 'single' %}" class="journal-list-thumb">
+                            <img src="{% static 'img/post-4.jpg' %}" alt="Municipal Road Setback Rules">
+                        </a>
+                        <div class="journal-list-body">
+                            <span class="journal-cat">Buyer Guide</span>
+                            <h4><a href="{% url 'single' %}">How to Verify Road Access &amp; Municipal Setback Rules in Your Area</a></h4>
+                            <span class="journal-date">Nov 2026 &bull; 4 min read</span>
+                        </div>
+                    </article>
+
+                    <article class="journal-list-item">
+                        <a href="{% url 'single' %}" class="journal-list-thumb">
+                            <img src="{% static 'img/post-5.jpg' %}" alt="Rental Yield Guide">
+                        </a>
+                        <div class="journal-list-body">
+                            <span class="journal-cat">Investment</span>
+                            <h4><a href="{% url 'single' %}">Rental Yield Guide: Apartments vs. Commercial Shutters in Major Cities</a></h4>
+                            <span class="journal-date">Oct 2026 &bull; 5 min read</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Latest News 3-Column Newspaper Grid -->
+    <section class="bn-section bn-section-alt" id="blog-latest">
+        <div class="container">
+            <div class="bn-bar-head">
+                <h2>Latest News</h2>
+                <span class="bn-bar-sub">Fresh dispatches across Nepal real estate</span>
+            </div>
+
+            <div class="bn-grid-3">
+                <article class="bn-card">
+                    <a href="{% url 'single' %}" class="bn-card-img">
+                        <img src="{% static 'img/blog-1.jpg' %}" alt="Outer Ring Road Plots" loading="lazy">
+                    </a>
+                    <div class="bn-card-body">
+                        <span class="journal-cat">Infrastructure</span>
+                        <h3><a href="{% url 'single' %}">Outer Ring Road &amp; Fast-Track Impact on Bhaisepati and Imadol Land Rates</a></h3>
+                        <p>Improved highway connectivity is pushing residential and commercial plot demand across southern Lalitpur corridors.</p>
+                        <div class="bn-meta"><span>Dec 2026</span><span>&bull; 4 min read</span></div>
+                    </div>
+                </article>
+
+                <article class="bn-card">
+                    <a href="{% url 'single' %}" class="bn-card-img">
+                        <img src="{% static 'img/blog-2.jpg' %}" alt="Earthquake Resistant Homes" loading="lazy">
+                    </a>
+                    <div class="bn-card-body">
+                        <span class="journal-cat">Construction</span>
+                        <h3><a href="{% url 'single' %}">Earthquake-Resistant RCC Pillar Standards Every Homebuyer Should Inspect</a></h3>
+                        <p>Column sizing, soil tests, and municipal completion certificates explained in plain language for first-time buyers.</p>
+                        <div class="bn-meta"><span>Nov 2026</span><span>&bull; 6 min read</span></div>
+                    </div>
+                </article>
+
+                <article class="bn-card">
+                    <a href="{% url 'single' %}" class="bn-card-img">
+                        <img src="{% static 'img/blog-3.jpg' %}" alt="Pokhara Tourism Real Estate" loading="lazy">
+                    </a>
+                    <div class="bn-card-body">
+                        <span class="journal-cat">Regional</span>
+                        <h3><a href="{% url 'single' %}">Pokhara Lakeside &amp; Birauta: Where Boutique Hospitality Demand Is Growing</a></h3>
+                        <p>How rising domestic travel and airport access are shaping commercial lease and villa demand outside the Valley.</p>
+                        <div class="bn-meta"><span>Nov 2026</span><span>&bull; 5 min read</span></div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Buyer Guides (Two-Column Newspaper Headline Rows) -->
+    <section class="bn-section" id="blog-guides">
+        <div class="container">
+            <div class="bn-bar-head">
+                <h2>Buyer &amp; Seller Guides</h2>
+                <span class="bn-bar-sub">Practical checklists before you sign</span>
+            </div>
+
+            <div class="bn-rows-2">
+                <article class="bn-row">
+                    <a href="{% url 'single' %}" class="bn-row-thumb">
+                        <img src="{% static 'img/portfolio-1.jpg' %}" alt="Aana Ropani Conversion" loading="lazy">
+                    </a>
+                    <div>
+                        <span class="journal-cat">Land Units</span>
+                        <h4><a href="{% url 'single' %}">Complete Guide to Aana, Ropani, Bigha &amp; Sq.Ft. Conversion in Nepal</a></h4>
+                        <span class="journal-date">Oct 2026 &bull; 3 min read</span>
+                    </div>
+                </article>
+                <article class="bn-row">
+                    <a href="{% url 'single' %}" class="bn-row-thumb">
+                        <img src="{% static 'img/portfolio-2.jpg' %}" alt="Rental Agreement Tips" loading="lazy">
+                    </a>
+                    <div>
+                        <span class="journal-cat">Renting</span>
+                        <h4><a href="{% url 'single' %}">5 Clauses Every Landlord &amp; Tenant Should Check in a Rental Agreement</a></h4>
+                        <span class="journal-date">Oct 2026 &bull; 4 min read</span>
+                    </div>
+                </article>
+                <article class="bn-row">
+                    <a href="{% url 'single' %}" class="bn-row-thumb">
+                        <img src="{% static 'img/portfolio-3.jpg' %}" alt="Facing Direction Guide" loading="lazy">
+                    </a>
+                    <div>
+                        <span class="journal-cat">Design &amp; Vastu</span>
+                        <h4><a href="{% url 'single' %}">East vs. South-East Facing Homes: Sunlight, Warmth &amp; Resale Value</a></h4>
+                        <span class="journal-date">Sep 2026 &bull; 4 min read</span>
+                    </div>
+                </article>
+                <article class="bn-row">
+                    <a href="{% url 'single' %}" class="bn-row-thumb">
+                        <img src="{% static 'img/portfolio-4.jpg' %}" alt="Commercial Leasing" loading="lazy">
+                    </a>
+                    <div>
+                        <span class="journal-cat">Commercial</span>
+                        <h4><a href="{% url 'single' %}">Choosing the Right Office Floor or Retail Shutter in Kathmandu Valley</a></h4>
+                        <span class="journal-date">Sep 2026 &bull; 5 min read</span>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Market Insights Strip -->
+    <section class="bn-section bn-section-alt" id="blog-insights">
+        <div class="container">
+            <div class="bn-bar-head">
+                <h2>Market Insights</h2>
+                <a href="{% url 'portfolio' %}" class="pd-see-all">Explore Live Listings <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="bn-insights-grid">
+                <a href="{% url 'single' %}" class="bn-insight-item">
+                    <span class="bn-num">01</span>
+                    <div>
+                        <h4>20 ft+ Pitched Roads Lead Buyer Shortlists Across Kathmandu &amp; Lalitpur</h4>
+                        <span class="journal-date">Market Brief &bull; Dec 2026</span>
+                    </div>
+                </a>
+                <a href="{% url 'single' %}" class="bn-insight-item">
+                    <span class="bn-num">02</span>
+                    <div>
+                        <h4>Semi-Furnished 3 BHK Apartments See Faster Leasing Near Corporate Hubs</h4>
+                        <span class="journal-date">Rental Brief &bull; Nov 2026</span>
+                    </div>
+                </a>
+                <a href="{% url 'single' %}" class="bn-insight-item">
+                    <span class="bn-num">03</span>
+                    <div>
+                        <h4>Solar Water Heating &amp; Backup Power Rank Top Among Utility Preferences</h4>
+                        <span class="journal-date">Home Trends &bull; Oct 2026</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+</main>
+
+{% endblock %}

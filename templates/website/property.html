@@ -1,0 +1,371 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<main class="pd-page" id="propertyDetailPage">
+    <!-- Breadcrumb Bar -->
+    <div class="pd-breadcrumb-bar">
+        <div class="container">
+            <nav class="pd-breadcrumbs" aria-label="Breadcrumb">
+                <a href="{% url 'index' %}">Home</a>
+                <span class="pd-sep">/</span>
+                <a href="{% url 'portfolio' %}">Listings</a>
+                <span class="pd-sep">/</span>
+                <a href="{% url 'portfolio' %}?location=kathmandu">Kathmandu</a>
+                <span class="pd-sep">/</span>
+                <a href="{% url 'portfolio' %}?category=house">Houses</a>
+                <span class="pd-sep">/</span>
+                <span class="pd-current" aria-current="page">Budhanilkantha Luxury Bungalow</span>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Hero Section: Gallery + Key Summary Card -->
+    <section class="pd-hero-section">
+        <div class="container">
+            <div class="pd-hero-grid">
+                <!-- Left: Gallery -->
+                <div class="pd-gallery-card">
+                    <div class="pd-gallery-main">
+                        <img id="pdMainImg" src="{% static 'img/portfolio-1.jpg' %}" alt="Budhanilkantha Luxury Bungalow main view">
+                        <button type="button" class="pd-nav-arrow pd-nav-prev" id="pdPrevImg" aria-label="Previous photo">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button type="button" class="pd-nav-arrow pd-nav-next" id="pdNextImg" aria-label="Next photo">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                        <span class="pd-photo-counter" id="pdPhotoCounter"><i class="fas fa-camera"></i> 1 / 5</span>
+                    </div>
+                    <div class="pd-thumbs" id="pdThumbs">
+                        <button type="button" class="pd-thumb is-active" data-src="{% static 'img/portfolio-1.jpg' %}" aria-label="View photo 1">
+                            <img src="{% static 'img/portfolio-1.jpg' %}" alt="Exterior view">
+                        </button>
+                        <button type="button" class="pd-thumb" data-src="{% static 'img/portfolio-2.jpg' %}" aria-label="View photo 2">
+                            <img src="{% static 'img/portfolio-2.jpg' %}" alt="Living room">
+                        </button>
+                        <button type="button" class="pd-thumb" data-src="{% static 'img/portfolio-3.jpg' %}" aria-label="View photo 3">
+                            <img src="{% static 'img/portfolio-3.jpg' %}" alt="Plot and lawn">
+                        </button>
+                        <button type="button" class="pd-thumb" data-src="{% static 'img/portfolio-4.jpg' %}" aria-label="View photo 4">
+                            <img src="{% static 'img/portfolio-4.jpg' %}" alt="Interior hall">
+                        </button>
+                        <button type="button" class="pd-thumb" data-src="{% static 'img/portfolio-5.jpg' %}" aria-label="View photo 5">
+                            <img src="{% static 'img/portfolio-5.jpg' %}" alt="Terrace and facade">
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right: Summary Card -->
+                <aside class="pd-summary-card">
+                    <div class="pd-summary-type">
+                        <div class="pd-inline-badges">
+                            <span class="pd-type-pill"><i class="fas fa-home"></i> Independent House</span>
+                            <span class="pd-status-pill">For Sale</span>
+                            <span class="pd-badge pd-badge-top"><i class="fas fa-bolt"></i> Top Deal</span>
+                        </div>
+                        <div class="pd-inline-actions">
+                            <button type="button" class="pd-btn-ai pd-btn-ai-top" id="pdAskAiBtn" data-ai-prompt="Discuss Budhanilkantha Luxury Bungalow (Rs. 2.95 Cr, 5 BHK, 6 Aana) — compare value, answer questions, or help with schedule visit and inquiry.">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <defs>
+                                        <linearGradient id="pdSparkleGrad" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+                                            <stop offset="0%" stop-color="#f97316"/>
+                                            <stop offset="50%" stop-color="#ec4899"/>
+                                            <stop offset="100%" stop-color="#6366f1"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" fill="url(#pdSparkleGrad)"/>
+                                </svg>
+                                <span>Ask AI</span>
+                            </button>
+                            <button type="button" class="pd-icon-btn-flat" id="pdFavBtn" aria-label="Save property" title="Save property">
+                                <i class="far fa-heart"></i>
+                            </button>
+                            <button type="button" class="pd-icon-btn-flat" id="pdShareBtn" aria-label="Share property" title="Share property">
+                                <i class="fas fa-share-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="pd-ai-callout-row">
+                        <div class="pd-ai-callout" id="pdAiCallout" role="button" tabindex="0" aria-label="Ask AI about this property">
+                            <span class="pd-ai-type-text" id="pdAiTypeText"></span><span class="pd-ai-cursor" aria-hidden="true">|</span>
+                            <svg class="pd-ai-connector" width="22" height="16" viewBox="0 0 22 16" fill="none" aria-hidden="true">
+                                <defs>
+                                    <linearGradient id="pdCurveGrad" x1="22" y1="0" x2="0" y2="16" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#d946ef"/>
+                                        <stop offset="100%" stop-color="#3b82f6"/>
+                                    </linearGradient>
+                                </defs>
+                                <path d="M20 0 L16 12 Q15 15 11 15 L0 15" stroke="url(#pdCurveGrad)" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <h1 class="pd-title">Budhanilkantha Luxury Bungalow</h1>
+                    <p class="pd-location"><i class="fas fa-map-marker-alt"></i> Budhanilkantha-4, Kathmandu Valley &middot; <a href="#pd-location">See on Map</a></p>
+
+                    <div class="pd-price-box">
+                        <div>
+                            <strong class="pd-price">Rs. 2.95 Cr</strong>
+                            <span class="pd-price-note">Negotiable &middot; Est. Rs. 49.1 Lakh / Aana</span>
+                        </div>
+                    </div>
+
+                    <div class="pd-quick-specs">
+                        <div class="pd-qspec">
+                            <i class="fas fa-vector-square"></i>
+                            <div><small>Land Area</small><strong>6 Aana (2,053 sq.ft)</strong></div>
+                        </div>
+                        <div class="pd-qspec">
+                            <i class="fas fa-bed"></i>
+                            <div><small>Configuration</small><strong>5 BHK + 4 Baths</strong></div>
+                        </div>
+                        <div class="pd-qspec">
+                            <i class="fas fa-road"></i>
+                            <div><small>Road Access</small><strong>20 ft Pitched</strong></div>
+                        </div>
+                        <div class="pd-qspec">
+                            <i class="fas fa-couch"></i>
+                            <div><small>Furnishing</small><strong>Semi-Furnished</strong></div>
+                        </div>
+                        <div class="pd-qspec">
+                            <i class="fas fa-compass"></i>
+                            <div><small>Facing</small><strong>South-East</strong></div>
+                        </div>
+                        <div class="pd-qspec">
+                            <i class="fas fa-car"></i>
+                            <div><small>Parking</small><strong>2 Cars + 3 Bikes</strong></div>
+                        </div>
+                    </div>
+
+                    <div class="pd-summary-actions">
+                        <a href="{% url 'contact' %}" class="pd-btn pd-btn-outline"><i class="far fa-calendar-check"></i> Schedule Visit</a>
+                        <a href="{% url 'contact' %}" class="pd-btn pd-btn-primary"><i class="fas fa-paper-plane"></i> Send Inquiry</a>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sticky Section Navigation Tabs -->
+    <nav class="pd-section-nav" id="pdSectionNav" aria-label="Property sections">
+        <div class="container">
+            <div class="pd-nav-track">
+                <a href="#pd-overview" class="pd-sec-tab is-active">Overview</a>
+                <a href="#pd-info" class="pd-sec-tab">Property Info</a>
+                <a href="#pd-furnishing" class="pd-sec-tab">Furnishing</a>
+                <a href="#pd-amenities" class="pd-sec-tab">Amenities</a>
+                <a href="#pd-location" class="pd-sec-tab">Location &amp; Map</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Grid + Sticky Sidebar -->
+    <section class="pd-body-section">
+        <div class="container">
+            <div class="pd-body-grid">
+                <!-- Left Main Column -->
+                <div class="pd-main-col">
+
+                    <!-- 1. Property Details / Description -->
+                    <article class="pd-overview-clean" id="pd-overview">
+                        <h2 class="pd-card-title">Property Details</h2>
+                        <p class="pd-desc-text" id="pdDescText">
+                            Well-maintained 2.5-storey modern bungalow built on 6 Aana of prime South-East facing land in a peaceful residential pocket of Budhanilkantha, Kathmandu. Designed with abundant natural light, cross ventilation, modular kitchen, spacious terrace, and private front garden.
+                        </p>
+                        <div class="pd-highlights-row">
+                            <span><i class="fas fa-check-circle"></i> 20 ft Pitched Road</span>
+                            <span><i class="fas fa-check-circle"></i> Clear Lalpurja Title</span>
+                            <span><i class="fas fa-check-circle"></i> RCC Pillar (2021 Build)</span>
+                            <span><i class="fas fa-check-circle"></i> 24/7 Water &amp; Solar</span>
+                        </div>
+                        <div class="pd-desc-more" id="pdDescMore">
+                            <div class="pd-floor-list">
+                                <div class="pd-floor-row">
+                                    <strong>Ground Floor</strong>
+                                    <span>Living hall, dining area, modular kitchen, guest bedroom &amp; common bath.</span>
+                                </div>
+                                <div class="pd-floor-row">
+                                    <strong>First Floor</strong>
+                                    <span>3 bedrooms (2 attached baths) &amp; sunny balcony overlooking Shivapuri hills.</span>
+                                </div>
+                                <div class="pd-floor-row">
+                                    <strong>Top Floor</strong>
+                                    <span>Master suite, puja room, laundry space &amp; wide open terrace.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 2. Property Information Grid -->
+                    <article class="pd-card" id="pd-info">
+                        <h2 class="pd-card-title">Property Information</h2>
+                        <div class="pd-info-grid">
+                            <div class="pd-info-item"><small>Listing For</small><strong>For Sale</strong></div>
+                            <div class="pd-info-item"><small>Category</small><strong>Residential</strong></div>
+                            <div class="pd-info-item"><small>Property Type</small><strong>Independent House</strong></div>
+                            <div class="pd-info-item"><small>Property ID</small><strong>GN-KTM-4021</strong></div>
+                            <div class="pd-info-item"><small>Built-up Area</small><strong>2,850 Sq.Ft.</strong></div>
+                            <div class="pd-info-item"><small>Land Area</small><strong>6 Aana</strong></div>
+                            <div class="pd-info-item"><small>Storeys</small><strong>2.5 Floors</strong></div>
+                            <div class="pd-info-item"><small>Structure</small><strong>RCC Pillar (12&times;12)</strong></div>
+                            <div class="pd-info-item"><small>Possession</small><strong>Immediate</strong></div>
+                            <div class="pd-info-item"><small>Bedrooms</small><strong>5 BHK</strong></div>
+                            <div class="pd-info-item"><small>Bathrooms</small><strong>4 (2 Attached)</strong></div>
+                            <div class="pd-info-item"><small>Facing</small><strong>South-East</strong></div>
+                            <div class="pd-info-item"><small>Road Access</small><strong>20 ft Pitched</strong></div>
+                            <div class="pd-info-item"><small>Water Supply</small><strong>Municipal + Reserve</strong></div>
+                            <div class="pd-info-item"><small>Ownership</small><strong>Individual (Lalpurja)</strong></div>
+                            <div class="pd-info-item"><small>Posted On</small><strong>2 days ago</strong></div>
+                        </div>
+                    </article>
+
+                    <!-- 3. Furnishing Details -->
+                    <article class="pd-card" id="pd-furnishing">
+                        <h2 class="pd-card-title">Furnishing Details</h2>
+                        <div class="pd-furn-grid">
+                            <div class="pd-furn-item"><i class="fas fa-utensils"></i><span>Modular Kitchen</span></div>
+                            <div class="pd-furn-item"><i class="fas fa-door-closed"></i><span>Built-in Wardrobes</span></div>
+                            <div class="pd-furn-item"><i class="fas fa-solar-panel"></i><span>Solar Water Heater</span></div>
+                            <div class="pd-furn-item"><i class="fas fa-wifi"></i><span>Fiber Internet Ready</span></div>
+                            <div class="pd-furn-item"><i class="fas fa-video"></i><span>CCTV Installed</span></div>
+                            <div class="pd-furn-item"><i class="fas fa-tint"></i><span>12,000L Water Tank</span></div>
+                            <div class="pd-furn-item"><i class="fas fa-fan"></i><span>Exhaust &amp; Chimney</span></div>
+                            <div class="pd-furn-item"><i class="fas fa-lightbulb"></i><span>LED False Ceiling</span></div>
+                        </div>
+                    </article>
+
+                    <!-- 4. Amenities -->
+                    <article class="pd-card" id="pd-amenities">
+                        <h2 class="pd-card-title">Amenities &amp; Features</h2>
+                        <div class="pd-amen-block">
+                            <h3><i class="fas fa-tree"></i> Outdoor &amp; Leisure</h3>
+                            <div class="pd-amen-pills">
+                                <span><i class="fas fa-check"></i> Private Garden</span>
+                                <span><i class="fas fa-check"></i> Rooftop Terrace</span>
+                                <span><i class="fas fa-check"></i> Sunny Balconies</span>
+                                <span><i class="fas fa-check"></i> Hill View</span>
+                            </div>
+                        </div>
+                        <div class="pd-amen-block">
+                            <h3><i class="fas fa-bolt"></i> Utilities &amp; Convenience</h3>
+                            <div class="pd-amen-pills">
+                                <span><i class="fas fa-check"></i> 24/7 Water Supply</span>
+                                <span><i class="fas fa-check"></i> Power Backup Line</span>
+                                <span><i class="fas fa-check"></i> Drainage Connected</span>
+                                <span><i class="fas fa-check"></i> 3-Phase Electricity</span>
+                            </div>
+                        </div>
+                        <div class="pd-amen-block">
+                            <h3><i class="fas fa-shield-alt"></i> Safety &amp; Security</h3>
+                            <div class="pd-amen-pills">
+                                <span><i class="fas fa-check"></i> Compound Wall</span>
+                                <span><i class="fas fa-check"></i> Heavy Steel Gate</span>
+                                <span><i class="fas fa-check"></i> CCTV Ready</span>
+                                <span><i class="fas fa-check"></i> Quiet Colony Road</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 5. Location & Connectivity -->
+                    <article class="pd-card" id="pd-location">
+                        <h2 class="pd-card-title">Location &amp; Connectivity Around Budhanilkantha</h2>
+                        <p class="pd-desc-text">Strategically located in Budhanilkantha-4 with quick access to Ring Road, international schools, leading hospitals, and daily essentials.</p>
+
+                        <div class="pd-loc-tabs" role="tablist">
+                            <button type="button" class="pd-loc-tab is-active" data-loc-tab="landmarks">Nearby Landmarks</button>
+                            <button type="button" class="pd-loc-tab" data-loc-tab="commute">Commute &amp; Transit</button>
+                        </div>
+
+                        <div class="pd-loc-grid">
+                            <div class="pd-map-box">
+                                <svg viewBox="0 0 380 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                                    <rect width="380" height="210" fill="#eaf0f6"/>
+                                    <path d="M0 55 L380 70 M0 140 L380 120 M110 0 L135 210 M270 0 L245 210" stroke="#ffffff" stroke-width="10"/>
+                                    <circle cx="190" cy="105" r="46" fill="none" stroke="#ffffff" stroke-width="8"/>
+                                    <circle cx="190" cy="105" r="24" fill="#d9e4ee"/>
+                                </svg>
+                                <span class="pd-map-center-pin"><i class="fas fa-map-marker-alt"></i> Budhanilkantha-4</span>
+                                <a href="{% url 'portfolio' %}" class="pd-map-open-btn"><i class="far fa-map"></i> Explore on Map</a>
+                            </div>
+
+                            <div class="pd-landmarks-list" id="pdLandmarksPanel">
+                                <div class="pd-lm-item">
+                                    <span class="pd-lm-icon"><i class="fas fa-graduation-cap"></i></span>
+                                    <div><strong>Budhanilkantha School</strong><small>Education</small></div>
+                                    <span class="pd-lm-dist">1.4 km</span>
+                                </div>
+                                <div class="pd-lm-item">
+                                    <span class="pd-lm-icon"><i class="fas fa-hospital"></i></span>
+                                    <div><strong>Grande International Hospital</strong><small>Healthcare</small></div>
+                                    <span class="pd-lm-dist">3.2 km</span>
+                                </div>
+                                <div class="pd-lm-item">
+                                    <span class="pd-lm-icon"><i class="fas fa-shopping-basket"></i></span>
+                                    <div><strong>Big Mart Budhanilkantha</strong><small>Shopping</small></div>
+                                    <span class="pd-lm-dist">0.9 km</span>
+                                </div>
+                                <div class="pd-lm-item">
+                                    <span class="pd-lm-icon"><i class="fas fa-landmark"></i></span>
+                                    <div><strong>Budhanilkantha Temple</strong><small>Landmark</small></div>
+                                    <span class="pd-lm-dist">1.8 km</span>
+                                </div>
+                            </div>
+
+                            <div class="pd-landmarks-list d-none" id="pdCommutePanel">
+                                <div class="pd-lm-item">
+                                    <span class="pd-lm-icon"><i class="fas fa-road"></i></span>
+                                    <div><strong>Maharajgunj Ring Road</strong><small>Major Junction</small></div>
+                                    <span class="pd-lm-dist">10 min</span>
+                                </div>
+                                <div class="pd-lm-item">
+                                    <span class="pd-lm-icon"><i class="fas fa-bus"></i></span>
+                                    <div><strong>Public Bus Stop</strong><small>Main Road</small></div>
+                                    <span class="pd-lm-dist">4 min walk</span>
+                                </div>
+                                <div class="pd-lm-item">
+                                    <span class="pd-lm-icon"><i class="fas fa-plane-departure"></i></span>
+                                    <div><strong>Tribhuvan Airport (TIA)</strong><small>Domestic &amp; Intl</small></div>
+                                    <span class="pd-lm-dist">28 min</span>
+                                </div>
+                                <div class="pd-lm-item">
+                                    <span class="pd-lm-icon"><i class="fas fa-city"></i></span>
+                                    <div><strong>Durbar Marg Center</strong><small>Business Hub</small></div>
+                                    <span class="pd-lm-dist">22 min</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+
+                <!-- Right Sticky Sidebar: Newspaper-Style Similar Listings -->
+                <aside class="pd-sidebar" id="pd-sidebar-contact">
+                    <div class="pd-side-card pd-news-list-card">
+                        <div class="pd-news-head">
+                            <h3>Similar Listings</h3>
+                            <a href="{% url 'portfolio' %}">View All</a>
+                        </div>
+                        <div class="pd-news-list">
+                            {% for item in sidebar_listings %}
+                            <a href="{% url 'property' %}" class="pd-news-row">
+                                <div class="pd-news-thumb">
+                                    <img src="{% static item.img %}" alt="{{ item.title }}">
+                                </div>
+                                <div class="pd-news-body">
+                                    <h4>{{ item.title }}</h4>
+                                    <p>{{ item.sub }}</p>
+                                    <div class="pd-news-meta">
+                                        <strong>{{ item.price }}</strong>
+                                        <span>{{ item.ago }}</span>
+                                    </div>
+                                </div>
+                            </a>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+</main>
+
+{% endblock %}

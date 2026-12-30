@@ -1,0 +1,36 @@
+from django.conf import settings
+from django.contrib import messages
+from django.http import HttpResponse
+from django.shortcuts import redirect, render
+from django.urls import reverse
+from django.views.decorators.http import require_http_methods, require_safe
+from django.utils.html import escape
+from .forms import InquiryForm
+from .page_data import EXTRA_LISTINGS, PAGES
+
+@require_http_methods(['GET', 'HEAD', 'POST'])
+def page(request, name='index'):
+    if request.method == 'POST' and name != 'contact':
+        return HttpResponse(status=405, headers={'Allow': 'GET, HEAD'})
+    form = InquiryForm(request.POST if request.method == 'POST' else None)
+    if request.method == 'POST' and form.is_valid():
+        form.save()
+        messages.success(request, 'Thank you. Your inquiry has been received by Ghar Niwas.')
+        return redirect('contact')
+    title, description = PAGES[name]
+    ctx = {'page_name': name, 'page_title': title, 'page_description': description, 'canonical_url': settings.SITE_URL + reverse(name), 'social_image_url': settings.SITE_URL + settings.STATIC_URL + 'img/about.jpg', 'form': form}
+    if name == 'portfolio':
+        ctx['extra_listings'] = EXTRA_LISTINGS
+    if name == 'property':
+        ctx['similar_listings'] = EXTRA_LISTINGS[:4]
+        ctx['sidebar_listings'] = EXTRA_LISTINGS[:8]
+    return render(request, f'website/{name}.html', ctx)
+
+@require_safe
+def robots(request):
+    return HttpResponse(f'User-agent: *\nDisallow: /admin/\nSitemap: {settings.SITE_URL}/sitemap.xml\n', content_type='text/plain')
+
+@require_safe
+def sitemap(request):
+    entries = ''.join(f'<url><loc>{escape(settings.SITE_URL + reverse(name))}</loc></url>' for name in PAGES)
+    return HttpResponse('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + entries + '</urlset>', content_type='application/xml')
