@@ -3636,14 +3636,15 @@ body {overflow-x:hidden;overflow-x:clip;max-width:100%;width:100%;}
 /* Show only first 6 locations in Explore by Location; click View All to see more */
 .service-locations .service-location-grid > :nth-child(n+7) {display:none !important;}
 
-/* ===== Mobile Expanded Navbar: Horizontal Wrap Layout ===== */
+/* ===== Mobile Expanded Navbar: Single-Row Horizontal Swipe/Scroll ===== */
 @media (max-width: 991.98px) {
     .nav-bar .navbar-collapse {width:100%;padding-top:8px;border-top:1px solid rgba(255, 255, 255, 0.12);margin-top:6px;}
-    .nav-bar .navbar-nav {display:flex !important;flex-direction:row !important;flex-wrap:wrap !important;align-items:center !important;justify-content:center !important;gap:4px 8px;width:100%;}
-    .nav-bar .navbar-nav > .nav-item {display:inline-flex;align-items:center;flex-direction:column;}
-    .nav-bar .navbar-nav .nav-link {padding:5px 8px !important;font-size:12px !important;white-space:nowrap;}
+    .nav-bar .navbar-nav {display:flex !important;flex-direction:row !important;flex-wrap:nowrap !important;align-items:center !important;justify-content:flex-start !important;gap:6px;width:100%;overflow-x:auto;overflow-y:visible;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px;}
+    .nav-bar .navbar-nav::-webkit-scrollbar {display:none;}
+    .nav-bar .navbar-nav > .nav-item {display:inline-flex;align-items:center;flex-direction:column;flex:0 0 auto;}
+    .nav-bar .navbar-nav .nav-link {padding:5px 10px !important;font-size:12px !important;white-space:nowrap;}
     .nav-bar .navbar-collapse .ml-auto.navbar-actions {display:flex;justify-content:center;margin-top:8px !important;padding-top:8px;border-top:1px solid rgba(255, 255, 255, 0.08);width:100%;}
     .nav-bar .navbar-nav .dropdown-menu {width:100%;position:static;}
-    .nav-bar .navbar-nav .gn-mega-parent.show {width:100%;}
-    .nav-bar .navbar-nav .gn-mega-parent.show > .gn-mega-menu {width:100%;margin-top:6px;}
+    .nav-bar .navbar-nav .gn-mega-parent.show {position:static;}
+    .nav-bar .navbar-nav .gn-mega-parent.show > .gn-mega-menu {position:absolute;left:0;right:0;top:100%;width:100%;margin-top:0;z-index:1030;}
 }
