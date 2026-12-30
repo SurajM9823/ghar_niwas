@@ -3396,8 +3396,22 @@ html {scrollbar-width:thin;scrollbar-color:rgba(3, 15, 39, 0.2) transparent;scro
 
 /* ===== Fix Mobile Horizontal Overflow / Shaking ===== */
 html,
-body {overflow-x:clip;max-width:100%;}
-.wrapper {overflow-x:clip;}
+body {overflow-x:hidden;overflow-x:clip;max-width:100%;width:100%;}
+.wrapper {overflow-x:hidden;overflow-x:clip;max-width:100%;}
+.top-bar,
+.hero-video-section,
+.feature-categories,
+.bumper-section,
+.bumper-showcase,
+.service,
+.testimonial,
+.blog,
+.property-journal,
+.footer,
+.listings-section,
+.slick-slider,
+.slick-list {overflow-x:hidden;max-width:100%;}
+.container-fluid.p-0 > .row {margin-left:0;margin-right:0;}
 .wow {max-width:100%;}
 .bumper-carousel-wrap {overflow:hidden;}
 .journal-grid > *,
@@ -3409,14 +3423,14 @@ body {overflow-x:clip;max-width:100%;}
 .journal-list-body,
 .bumper-card > * {min-width:0;}
 @media (max-width: 991.98px) {
-    .top-bar .row {flex-wrap:wrap;}
+    .top-bar .row {flex-wrap:wrap;margin-left:0;margin-right:0;}
     .top-bar .logo img.brand-image {transform:none;max-width:100%;}
     .bumper-carousel-wrap {padding:0 10px;}
-    .bumper-prev {left:2px;}
-    .bumper-next {right:2px;}
+    .bumper-prev {left:4px !important;}
+    .bumper-next {right:4px !important;}
     .feature-categories .feature-category-grid {grid-template-columns:repeat(3, minmax(0, 1fr));}
     .service-location-grid {grid-template-columns:repeat(3, minmax(0, 1fr));}
-    .container-fluid {overflow-x:clip;}
+    .container-fluid {overflow-x:hidden;}
 }
 @media (max-width: 575.98px) {
     .feature-categories .feature-category-grid {grid-template-columns:repeat(2, minmax(0, 1fr));}
