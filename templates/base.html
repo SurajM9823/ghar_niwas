@@ -82,9 +82,8 @@
                     var el = document.getElementById('gnPreloader');
                     if (!el) return;
                     var isHome = {% if page_name == 'index' %}true{% else %}false{% endif %};
-                    var minShow = isHome ? 850 : 380;
-                    var start = Date.now();
                     var hidden = false;
+                    var navTimer = null;
 
                     function replayAnim(){
                         el.querySelectorAll('.gn-pl-fill, .gn-pl-progress').forEach(function(node){
@@ -94,6 +93,7 @@
                         });
                     }
                     function hideLoader(){
+                        if (navTimer) { clearTimeout(navTimer); navTimer = null; }
                         if (hidden) return;
                         hidden = true;
                         el.classList.remove('is-leaving');
@@ -105,33 +105,24 @@
                         el.classList.add('is-leaving');
                         replayAnim();
                     }
-                    function finishWhenReady(){
-                        var elapsed = Date.now() - start;
-                        setTimeout(hideLoader, Math.max(0, minShow - elapsed));
-                    }
                     function onReady(){
-                        var heroVid = isHome ? document.getElementById('heroVideo') : null;
-                        if (!heroVid || heroVid.readyState >= 3) {
-                            finishWhenReady();
-                            return;
-                        }
-                        var settled = false;
-                        function done(){ if (settled) return; settled = true; finishWhenReady(); }
-                        heroVid.addEventListener('canplay', done, { once: true });
-                        heroVid.addEventListener('error', done, { once: true });
-                        setTimeout(done, 2500);
+                        // Hide immediately once page is loaded (no artificial delay)
+                        hideLoader();
                     }
 
                     if (document.readyState === 'complete') onReady();
-                    else window.addEventListener('load', onReady, { once: true });
-                    setTimeout(hideLoader, isHome ? 4000 : 1800);
+                    else {
+                        window.addEventListener('load', onReady, { once: true });
+                        // Safety cap so slow networks never stay stuck
+                        setTimeout(hideLoader, isHome ? 3500 : 1800);
+                    }
 
                     // Restore cleanly on browser Back / Forward cache
                     window.addEventListener('pageshow', function(ev){
                         if (ev.persisted) hideLoader();
                     });
 
-                    // Show loader smoothly when navigating to another internal page
+                    // Show loader only if the next page actually takes a moment to load (>120ms)
                     document.addEventListener('click', function(e){
                         if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
                         var a = e.target.closest && e.target.closest('a[href]');
@@ -144,7 +135,8 @@
                             var url = new URL(a.href, window.location.href);
                             if (url.origin !== window.location.origin) return;
                             if (url.pathname === window.location.pathname && url.search === window.location.search) return;
-                            showLoader();
+                            if (navTimer) clearTimeout(navTimer);
+                            navTimer = setTimeout(showLoader, 120);
                         } catch (err) {}
                     }, true);
                 })();
