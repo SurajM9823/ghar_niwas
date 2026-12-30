@@ -114,13 +114,9 @@
                                         </div>
                                         <ul class="lw-select2-options" id="lwMainCatOptions" role="listbox">
                                             <li class="lw-select2-option is-selected" data-val="all" role="option">All Categories</li>
-                                            <li class="lw-select2-option" data-val="residential" role="option">Residential Properties</li>
-                                            <li class="lw-select2-option" data-val="land_cat" role="option">Land &amp; Plots</li>
-                                            <li class="lw-select2-option" data-val="commercial_cat" role="option">Commercial Properties</li>
-                                            <li class="lw-select2-option" data-val="hospitality" role="option">Hospitality Properties</li>
-                                            <li class="lw-select2-option" data-val="institutional" role="option">Institutional Properties</li>
-                                            <li class="lw-select2-option" data-val="agricultural_cat" role="option">Agricultural Properties</li>
-                                            <li class="lw-select2-option" data-val="special" role="option">Special Purpose Properties</li>
+                                            {% for cat in PROPERTY_CATEGORIES %}
+                                            <li class="lw-select2-option" data-val="{{ cat.key }}" role="option">{{ cat.label }}</li>
+                                            {% endfor %}
                                         </ul>
                                     </div>
                                 </div>

@@ -33,7 +33,8 @@
         <link href="{% static 'lib/slick/slick-theme.css' %}" rel="stylesheet">
 
         <!-- Template Stylesheet -->
-        <link href="{% static 'css/style.css' %}?v=107" rel="stylesheet">
+        <script id="gnCategoriesData" type="application/json">{{ PROPERTY_CATEGORIES_JSON|safe }}</script>
+        <link href="{% static 'css/style.css' %}?v=109" rel="stylesheet">
         {% if page_name == 'index' %}
         <link rel="preload" as="video" href="{% static 'img/carsoul.mp4' %}" type="video/mp4">
         {% endif %}
@@ -253,118 +254,61 @@
                                 <div class="nav-item dropdown gn-mega-parent">
                                     <a href="{% url 'portfolio' %}" class="nav-link dropdown-toggle {% if page_name == 'portfolio' %}active{% endif %}" data-toggle="dropdown">Listings</a>
                                     <div class="dropdown-menu gn-mega-menu">
-                                        <div class="gn-mega-grid">
-                                            <div class="gn-mega-col">
-                                                <h4><a href="{% url 'portfolio' %}?category=house">Residential</a></h4>
-                                                <a href="{% url 'portfolio' %}?category=house">Explore All</a>
-                                                <a href="{% url 'portfolio' %}?filter=top&amp;category=house">Top Residential</a>
-                                                <a href="{% url 'portfolio' %}?filter=premium&amp;category=house">Premium Residential</a>
-                                                <a href="{% url 'portfolio' %}?filter=newest&amp;category=house">Newest Residential</a>
-                                                <a href="{% url 'portfolio' %}?filter=featured&amp;category=house">Featured Residential</a>
+                                        <div class="gn-mega-slider-wrap">
+                                            <button type="button" class="gn-mega-arrow gn-mega-prev" aria-label="Previous categories"><i class="fas fa-angle-double-left"></i></button>
+                                            <div class="gn-mega-grid">
+                                                {% for cat in PROPERTY_CATEGORIES %}
+                                                <div class="gn-mega-col">
+                                                    <h4><a href="{% url 'portfolio' %}?mainCategory={{ cat.key }}">{{ cat.short_label }}</a></h4>
+                                                    <a href="{% url 'portfolio' %}?mainCategory={{ cat.key }}">Explore All</a>
+                                                    <a href="{% url 'portfolio' %}?filter=top&amp;mainCategory={{ cat.key }}">Top {{ cat.short_label }}</a>
+                                                    <a href="{% url 'portfolio' %}?filter=premium&amp;mainCategory={{ cat.key }}">Premium {{ cat.short_label }}</a>
+                                                    <a href="{% url 'portfolio' %}?filter=newest&amp;mainCategory={{ cat.key }}">Newest {{ cat.short_label }}</a>
+                                                    <a href="{% url 'portfolio' %}?filter=featured&amp;mainCategory={{ cat.key }}">Featured {{ cat.short_label }}</a>
+                                                </div>
+                                                {% endfor %}
                                             </div>
-                                            <div class="gn-mega-col">
-                                                <h4><a href="{% url 'portfolio' %}?category=land">Land &amp; Plots</a></h4>
-                                                <a href="{% url 'portfolio' %}?category=land">Explore All</a>
-                                                <a href="{% url 'portfolio' %}?filter=top&amp;category=land">Top Land &amp; Plots</a>
-                                                <a href="{% url 'portfolio' %}?filter=premium&amp;category=land">Premium Land &amp; Plots</a>
-                                                <a href="{% url 'portfolio' %}?filter=newest&amp;category=land">Newest Land &amp; Plots</a>
-                                                <a href="{% url 'portfolio' %}?filter=featured&amp;category=land">Featured Land &amp; Plots</a>
-                                            </div>
-                                            <div class="gn-mega-col">
-                                                <h4><a href="{% url 'portfolio' %}?category=commercial">Commercial</a></h4>
-                                                <a href="{% url 'portfolio' %}?category=commercial">Explore All</a>
-                                                <a href="{% url 'portfolio' %}?filter=top&amp;category=commercial">Top Commercial</a>
-                                                <a href="{% url 'portfolio' %}?filter=premium&amp;category=commercial">Premium Commercial</a>
-                                                <a href="{% url 'portfolio' %}?filter=newest&amp;category=commercial">Newest Commercial</a>
-                                                <a href="{% url 'portfolio' %}?filter=featured&amp;category=commercial">Featured Commercial</a>
-                                            </div>
-                                            <div class="gn-mega-col">
-                                                <h4><a href="{% url 'portfolio' %}?category=apartment">Apartments &amp; Rentals</a></h4>
-                                                <a href="{% url 'portfolio' %}?category=apartment">Explore All</a>
-                                                <a href="{% url 'portfolio' %}?filter=top&amp;category=apartment">Top Apartments</a>
-                                                <a href="{% url 'portfolio' %}?filter=premium&amp;category=apartment">Premium Apartments</a>
-                                                <a href="{% url 'portfolio' %}?filter=newest&amp;category=apartment">Newest Apartments</a>
-                                                <a href="{% url 'portfolio' %}?filter=featured&amp;category=apartment">Featured Apartments</a>
-                                            </div>
+                                            <button type="button" class="gn-mega-arrow gn-mega-next" aria-label="More categories"><i class="fas fa-angle-double-right"></i></button>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="nav-item dropdown gn-mega-parent">
                                     <a href="{% url 'portfolio' %}?type=sale" class="nav-link dropdown-toggle" data-toggle="dropdown">For Sale</a>
                                     <div class="dropdown-menu gn-mega-menu">
-                                        <div class="gn-mega-grid">
-                                            <div class="gn-mega-col">
-                                                <h4><a href="{% url 'portfolio' %}?type=sale&amp;category=house">Residential</a></h4>
-                                                <a href="{% url 'portfolio' %}?type=sale&amp;category=house">Explore All</a>
-                                                <a href="{% url 'portfolio' %}?type=sale&amp;category=house">House For Sale</a>
-                                                <a href="{% url 'portfolio' %}?type=sale&amp;category=house">Bungalow / Villa</a>
-                                                <a href="{% url 'portfolio' %}?type=sale&amp;category=apartment">Apartment / Flat</a>
-                                                <a href="{% url 'portfolio' %}?type=sale&amp;category=apartment">Penthouse / Duplex</a>
-                                                <a href="{% url 'portfolio' %}?type=sale&amp;category=house">Colony / Gated Home</a>
+                                        <div class="gn-mega-slider-wrap">
+                                            <button type="button" class="gn-mega-arrow gn-mega-prev" aria-label="Previous categories"><i class="fas fa-angle-double-left"></i></button>
+                                            <div class="gn-mega-grid">
+                                                {% for cat in PROPERTY_CATEGORIES %}
+                                                <div class="gn-mega-col">
+                                                    <h4><a href="{% url 'portfolio' %}?type=sale&amp;mainCategory={{ cat.key }}">{{ cat.short_label }}</a></h4>
+                                                    <a href="{% url 'portfolio' %}?type=sale&amp;mainCategory={{ cat.key }}">Explore All</a>
+                                                    {% for label, qs in cat.sale_links %}
+                                                    <a href="{% url 'portfolio' %}?{{ qs }}">{{ label }}</a>
+                                                    {% endfor %}
+                                                </div>
+                                                {% endfor %}
                                             </div>
-                                            <div class="gn-mega-col">
-                                                <h4><a href="{% url 'portfolio' %}?type=sale&amp;category=land">Land &amp; Plots</a></h4>
-                                                <a href="{% url 'portfolio' %}?type=sale&amp;category=land">Explore All</a>
-                                                <a href="{% url 'portfolio' %}?type=sale&amp;category=land">Residential Plot</a>
-                                                <a href="{% url 'portfolio' %}?type=sale&amp;category=land">Commercial Land</a>
-                                                <a href="{% url 'portfolio' %}?type=sale&amp;category=land">Agricultural Land</a>
-                                                <a href="{% url 'portfolio' %}?type=sale&amp;category=land">Highway / Corner Plot</a>
-                                            </div>
-                                            <div class="gn-mega-col">
-                                                <h4><a href="{% url 'portfolio' %}?type=sale&amp;category=commercial">Commercial</a></h4>
-                                                <a href="{% url 'portfolio' %}?type=sale&amp;category=commercial">Explore All</a>
-                                                <a href="{% url 'portfolio' %}?type=sale&amp;category=commercial">Commercial Building</a>
-                                                <a href="{% url 'portfolio' %}?type=sale&amp;category=office">Office Space</a>
-                                                <a href="{% url 'portfolio' %}?type=sale&amp;category=shop">Shutter &amp; Shop</a>
-                                                <a href="{% url 'portfolio' %}?type=sale&amp;category=commercial">Showroom / Warehouse</a>
-                                            </div>
-                                            <div class="gn-mega-col">
-                                                <h4><a href="{% url 'portfolio' %}?type=sale&amp;category=commercial">Hospitality &amp; Other</a></h4>
-                                                <a href="{% url 'portfolio' %}?type=sale&amp;category=commercial">Explore All</a>
-                                                <a href="{% url 'portfolio' %}?type=sale&amp;category=commercial">Hotel / Resort</a>
-                                                <a href="{% url 'portfolio' %}?type=sale&amp;category=commercial">Guest House</a>
-                                                <a href="{% url 'portfolio' %}?type=sale&amp;category=commercial">School / College</a>
-                                                <a href="{% url 'portfolio' %}?type=sale&amp;category=commercial">Clinic / Hospital</a>
-                                            </div>
+                                            <button type="button" class="gn-mega-arrow gn-mega-next" aria-label="More categories"><i class="fas fa-angle-double-right"></i></button>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="nav-item dropdown gn-mega-parent">
                                     <a href="{% url 'portfolio' %}?type=rent" class="nav-link dropdown-toggle" data-toggle="dropdown">For Rent</a>
                                     <div class="dropdown-menu gn-mega-menu">
-                                        <div class="gn-mega-grid">
-                                            <div class="gn-mega-col">
-                                                <h4><a href="{% url 'portfolio' %}?type=rent&amp;category=apartment">Residential</a></h4>
-                                                <a href="{% url 'portfolio' %}?type=rent&amp;category=apartment">Explore All</a>
-                                                <a href="{% url 'portfolio' %}?type=rent&amp;category=apartment">Flats / Apartments</a>
-                                                <a href="{% url 'portfolio' %}?type=rent&amp;category=house">Houses For Rent</a>
-                                                <a href="{% url 'portfolio' %}?type=rent&amp;category=apartment">Studio / 1 BHK</a>
-                                                <a href="{% url 'portfolio' %}?type=rent&amp;category=apartment">Furnished Flats</a>
-                                                <a href="{% url 'portfolio' %}?type=rent&amp;category=house">Bungalow / Villa</a>
+                                        <div class="gn-mega-slider-wrap">
+                                            <button type="button" class="gn-mega-arrow gn-mega-prev" aria-label="Previous categories"><i class="fas fa-angle-double-left"></i></button>
+                                            <div class="gn-mega-grid">
+                                                {% for cat in PROPERTY_CATEGORIES %}
+                                                <div class="gn-mega-col">
+                                                    <h4><a href="{% url 'portfolio' %}?type=rent&amp;mainCategory={{ cat.key }}">{{ cat.short_label }}</a></h4>
+                                                    <a href="{% url 'portfolio' %}?type=rent&amp;mainCategory={{ cat.key }}">Explore All</a>
+                                                    {% for label, qs in cat.rent_links %}
+                                                    <a href="{% url 'portfolio' %}?{{ qs }}">{{ label }}</a>
+                                                    {% endfor %}
+                                                </div>
+                                                {% endfor %}
                                             </div>
-                                            <div class="gn-mega-col">
-                                                <h4><a href="{% url 'portfolio' %}?type=rent&amp;category=commercial">Commercial</a></h4>
-                                                <a href="{% url 'portfolio' %}?type=rent&amp;category=commercial">Explore All</a>
-                                                <a href="{% url 'portfolio' %}?type=rent&amp;category=office">Office Space</a>
-                                                <a href="{% url 'portfolio' %}?type=rent&amp;category=shop">Shutter &amp; Shop Space</a>
-                                                <a href="{% url 'portfolio' %}?type=rent&amp;category=commercial">Commercial Building</a>
-                                                <a href="{% url 'portfolio' %}?type=rent&amp;category=office">Coworking Space</a>
-                                                <a href="{% url 'portfolio' %}?type=rent&amp;category=commercial">Showroom / Godown</a>
-                                            </div>
-                                            <div class="gn-mega-col">
-                                                <h4><a href="{% url 'portfolio' %}?type=rent&amp;category=land">Land &amp; Lease</a></h4>
-                                                <a href="{% url 'portfolio' %}?type=rent&amp;category=land">Explore All</a>
-                                                <a href="{% url 'portfolio' %}?type=rent&amp;category=land">Land For Lease</a>
-                                                <a href="{% url 'portfolio' %}?type=rent&amp;category=land">Commercial Plot Lease</a>
-                                                <a href="{% url 'portfolio' %}?type=rent&amp;category=land">Agricultural Lease</a>
-                                            </div>
-                                            <div class="gn-mega-col">
-                                                <h4><a href="{% url 'portfolio' %}?type=rent&amp;category=commercial">Hospitality &amp; Living</a></h4>
-                                                <a href="{% url 'portfolio' %}?type=rent&amp;category=commercial">Explore All</a>
-                                                <a href="{% url 'portfolio' %}?type=rent&amp;category=apartment">Hostel / PG</a>
-                                                <a href="{% url 'portfolio' %}?type=rent&amp;category=commercial">Guest House</a>
-                                                <a href="{% url 'portfolio' %}?type=rent&amp;category=commercial">Restaurant / Cafe Space</a>
-                                            </div>
+                                            <button type="button" class="gn-mega-arrow gn-mega-next" aria-label="More categories"><i class="fas fa-angle-double-right"></i></button>
                                         </div>
                                     </div>
                                 </div>
@@ -601,6 +545,6 @@
         <script src="{% static 'lib/slick/slick.min.js' %}"></script>
 
         <!-- Template Javascript -->
-        <script src="{% static 'js/main.js' %}?v=106"></script>
+        <script src="{% static 'js/main.js' %}?v=107"></script>
     </body>
 </html>

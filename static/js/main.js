@@ -902,7 +902,15 @@
                 g.items.forEach(function (it) { AMENITY_INDEX[it.key] = it; });
             });
 
-            var CATEGORY_TYPES = {
+            // Sync CATEGORY_TYPES from Django single source of truth (#gnCategoriesData)
+            var CATEGORY_TYPES = {};
+            try {
+                var catDataEl = document.getElementById('gnCategoriesData');
+                if (catDataEl && catDataEl.textContent) {
+                    CATEGORY_TYPES = JSON.parse(catDataEl.textContent);
+                }
+            } catch (e) {}
+            if (!Object.keys(CATEGORY_TYPES).length) CATEGORY_TYPES = {
                 'residential': {
                     label: 'Residential Properties',
                     items: [
@@ -2604,6 +2612,33 @@
                 if (typeof window.showGnLoader === 'function') window.showGnLoader();
                 window.location.href = href;
             }
+        });
+
+        // Mega-menu << / >> horizontal slider arrows (desktop: scroll across all 7 categories)
+        function updateMegaArrows($wrap) {
+            var grid = $wrap.find('.gn-mega-grid')[0];
+            if (!grid) return;
+            var maxScroll = Math.max(0, grid.scrollWidth - grid.clientWidth - 2);
+            $wrap.find('.gn-mega-prev').prop('disabled', grid.scrollLeft <= 2);
+            $wrap.find('.gn-mega-next').prop('disabled', grid.scrollLeft >= maxScroll);
+        }
+        $(document).on('click', '.gn-mega-prev, .gn-mega-next', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            var $wrap = $(this).closest('.gn-mega-slider-wrap');
+            var grid = $wrap.find('.gn-mega-grid')[0];
+            if (!grid) return;
+            var step = Math.max(220, Math.round(grid.clientWidth * 0.52));
+            var dir = $(this).hasClass('gn-mega-next') ? 1 : -1;
+            grid.scrollBy({ left: dir * step, behavior: 'smooth' });
+            setTimeout(function () { updateMegaArrows($wrap); }, 360);
+        });
+        $('.nav-bar .gn-mega-parent').on('mouseenter', function () {
+            var $wrap = $(this).find('.gn-mega-slider-wrap');
+            setTimeout(function () { updateMegaArrows($wrap); }, 60);
+        });
+        $('.gn-mega-grid').on('scroll', function () {
+            updateMegaArrows($(this).closest('.gn-mega-slider-wrap'));
         });
 
         // Mobile-only Load More (+6 items / 3 rows) per home page property grid
