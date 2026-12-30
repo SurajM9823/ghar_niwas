@@ -2223,6 +2223,14 @@
         // Sticky Section Nav Scroll-Spy & Active Tab (About & Property Detail pages)
         var $secNav = $('.pd-section-nav');
         if ($secNav.length) {
+            function syncStickySectionTop() {
+                var navEl = document.querySelector('.nav-bar');
+                var h = navEl ? Math.round(navEl.getBoundingClientRect().height) : 56;
+                document.documentElement.style.setProperty('--pd-sticky-top', (window.scrollY > 90 ? h : 0) + 'px');
+            }
+            syncStickySectionTop();
+            $(window).on('scroll.pdTop resize.pdTop', syncStickySectionTop);
+
             var $secTabs = $secNav.find('.pd-sec-tab');
             var spySections = [];
             $secTabs.each(function () {

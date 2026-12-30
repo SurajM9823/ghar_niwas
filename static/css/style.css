@@ -3912,3 +3912,46 @@ body {overflow-x:hidden;overflow-x:clip;max-width:100%;width:100%;}
     .lw-view-toggle {display:none !important;}
     .lw-mob-count {display:inline-flex !important;align-items:center;order:4;font-size:11.5px;font-weight:700;color:#030f27;white-space:nowrap;padding:0 4px;}
 }
+
+/* ===== /property/ Mobile Refresh: Compact Summary Card + Sticky Section Bar Below Navbar ===== */
+.pd-section-nav {top:var(--pd-sticky-top, 64px) !important;z-index:985 !important;}
+@media (max-width: 767.98px) {
+    .pd-page .container {padding-left:10px !important;padding-right:10px !important;}
+    .pd-breadcrumb-bar {padding:7px 0 !important;}
+    .pd-breadcrumbs {font-size:11px;gap:5px;}
+    .pd-hero-section {padding:8px 0 10px !important;}
+    .pd-hero-grid {gap:10px !important;}
+
+    /* Compact summary card on mobile */
+    .pd-summary-card {padding:2px 0 6px !important;gap:6px !important;}
+    .pd-summary-type {gap:6px !important;}
+    .pd-inline-badges {gap:5px !important;}
+    .pd-type-pill {font-size:10.5px !important;}
+    .pd-status-pill,.pd-inline-badges .pd-badge {font-size:9.5px !important;padding:2px 6px !important;}
+    .pd-btn-ai-top {height:28px !important;padding:0 9px !important;font-size:11px !important;}
+    .pd-icon-btn-flat {width:28px !important;height:28px !important;font-size:12px !important;}
+    .pd-ai-callout-row {padding-right:0 !important;margin-top:-2px !important;justify-content:flex-start !important;min-height:15px !important;}
+    .pd-ai-type-text,.pd-ai-cursor {font-size:10.5px !important;}
+
+    .pd-title {font-size:17px !important;line-height:1.25 !important;}
+    .pd-location {font-size:11.5px !important;}
+    .pd-price-box {padding:6px 0 !important;}
+    .pd-price {font-size:20px !important;}
+    .pd-price-note {font-size:10.5px !important;margin-top:1px !important;}
+
+    /* Compact 3-column quick specs on phone (no tall 1-col stack!) */
+    .pd-quick-specs {grid-template-columns:repeat(3, minmax(0, 1fr)) !important;gap:8px 6px !important;padding:2px 0 !important;}
+    .pd-qspec {flex-direction:column !important;align-items:flex-start !important;gap:3px !important;}
+    .pd-qspec > i {width:24px !important;height:24px !important;font-size:11px !important;}
+    .pd-qspec small {font-size:9.5px !important;line-height:1.1 !important;}
+    .pd-qspec strong {font-size:10.5px !important;line-height:1.2 !important;}
+
+    /* Keep Schedule Visit & Send Inquiry side by side in 1 compact row */
+    .pd-summary-actions {grid-template-columns:1fr 1fr !important;gap:8px !important;margin-top:4px !important;}
+    .pd-summary-actions .pd-btn {padding:8px 10px !important;font-size:11.5px !important;}
+
+    /* Compact sticky section tabs pinned neatly below sticky navbar */
+    .pd-section-nav {top:var(--pd-sticky-top, 52px) !important;}
+    .pd-nav-track {padding:5px 0 !important;gap:6px !important;}
+    .pd-sec-tab {padding:5px 9px !important;font-size:11px !important;}
+}
