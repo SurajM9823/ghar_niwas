@@ -2291,6 +2291,44 @@
             }
         }
 
+        // About Page: Mobile slider dots for Meet Our Verified Agents
+        var $teamRow = $('#about-team .row');
+        if ($teamRow.length) {
+            var $teamCols = $teamRow.children('[class*="col-"]');
+            if ($teamCols.length > 1 && !$('#aboutTeamDots').length) {
+                var $tDots = $('<div class="about-team-dots" id="aboutTeamDots" aria-label="Agent slider pagination"></div>');
+                $teamCols.each(function (i) {
+                    $('<button type="button" class="about-team-dot"></button>')
+                        .attr('aria-label', 'Show agent ' + (i + 1))
+                        .toggleClass('is-active', i === 0)
+                        .on('click', function () {
+                            var rowEl = $teamRow[0];
+                            var colEl = $teamCols.eq(i)[0];
+                            if (rowEl && colEl) {
+                                rowEl.scrollTo({ left: colEl.offsetLeft, behavior: 'smooth' });
+                            }
+                        })
+                        .appendTo($tDots);
+                });
+                $teamRow.after($tDots);
+                var tdTimer = null;
+                $teamRow.on('scroll', function () {
+                    if (tdTimer) return;
+                    tdTimer = setTimeout(function () {
+                        tdTimer = null;
+                        var scrollLeft = $teamRow[0].scrollLeft;
+                        var activeIdx = 0;
+                        var bestDist = Infinity;
+                        $teamCols.each(function (i) {
+                            var dist = Math.abs(this.offsetLeft - scrollLeft);
+                            if (dist < bestDist) { bestDist = dist; activeIdx = i; }
+                        });
+                        $tDots.find('.about-team-dot').removeClass('is-active').eq(activeIdx).addClass('is-active');
+                    }, 60);
+                });
+            }
+        }
+
         // About Page: Load More (+10) Previous Sales & Achievement Deals
         var $abDealsList = $('#abDealsList');
         if ($abDealsList.length) {
