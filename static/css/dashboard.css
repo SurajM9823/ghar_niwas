@@ -97,6 +97,11 @@ html, body { margin: 0; padding: 0; font-family: 'Poppins', -apple-system, Blink
 .gn-status-pending, .gn-status-scheduled { background: #fef3c7; color: #92400e; }
 .gn-status-new { background: #dbeafe; color: #1e40af; }
 .gn-status-rejected, .gn-status-inactive { background: #fee2e2; color: #991b1b; }
+.gn-status-draft { background: #e2e8f0; color: #334155; }
+.gn-db-listing-pages { display: flex; align-items: center; justify-content: flex-end; gap: 7px; flex-wrap: wrap; margin: 0 0 10px; color: var(--gn-muted); font-size: 11px; }
+.gn-db-listing-pages input { width: 58px; height: 26px; padding: 0 6px; border: 1px solid var(--gn-border); border-radius: 4px; color: var(--gn-text); font: inherit; }
+.gn-db-listing-pages select { min-width: 62px; width: auto; height: 26px; }
+.gn-db-listing-pages button { height: 26px; }
 
 /* Compact Permission Toggles */
 .gn-perm-grid { display: flex; flex-wrap: wrap; gap: 5px; }

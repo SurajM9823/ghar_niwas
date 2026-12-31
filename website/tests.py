@@ -48,6 +48,21 @@ class WebsiteTests(TestCase):
         self.assertContains(self.client.get('/robots.txt'), 'Sitemap:')
         self.assertContains(self.client.get('/sitemap.xml'), '<url>', count=len(PAGES))
 
+    def test_property_create_and_edit_forms(self):
+        create_response = self.client.get(reverse('add_property'))
+        self.assertEqual(create_response.status_code, 200)
+        self.assertContains(create_response, 'name="water_supply"')
+        self.assertContains(create_response, 'id="apPalika"')
+        self.assertContains(create_response, 'id="apUseLocation"')
+        self.assertContains(create_response, 'id="apUploadBox"')
+        self.assertContains(create_response, 'value="draft"')
+        self.assertContains(create_response, 'value="publish"')
+
+        edit_response = self.client.get(reverse('edit_property', kwargs={'property_id': 'GN-1234'}))
+        self.assertEqual(edit_response.status_code, 200)
+        self.assertContains(edit_response, 'data-property-id="GN-1234"')
+        self.assertContains(edit_response, 'Edit Property')
+
     def test_unknown_page_and_wrong_method(self):
         self.assertEqual(self.client.get('/unknown/').status_code, 404)
         self.assertEqual(self.client.post('/about/').status_code, 405)

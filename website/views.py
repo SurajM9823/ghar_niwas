@@ -51,14 +51,16 @@ def dashboard(request, role='user'):
 
 
 @require_safe
-def add_property(request):
+def add_property(request, property_id=None):
     role = request.GET.get('role', 'user')
     if role not in DASHBOARD_META:
         role = 'user'
     ctx = {
         'page_name': 'add_property',
         'role': role,
-        'page_title': 'Add Property',
+        'property_id': property_id or '',
+        'is_edit': property_id is not None,
+        'page_title': 'Edit Property' if property_id else 'Add Property',
         'page_description': 'List a property on Ghar Niwas with complete details, specs, amenities, and landmarks.',
         'canonical_url': settings.SITE_URL + reverse('add_property'),
     }

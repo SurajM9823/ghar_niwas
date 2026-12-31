@@ -10,6 +10,7 @@ urlpatterns = [
     path('agent-dashboard/', views.dashboard, {'role': 'agent'}, name='agent_dashboard'),
     path('user-dashboard/', views.dashboard, {'role': 'user'}, name='user_dashboard'),
     path('add-property/', views.add_property, name='add_property'),
+    path('edit-property/<str:property_id>/', views.add_property, name='edit_property'),
 ]
 for name in PAGES:
     urlpatterns.append(path('' if name == 'index' else f'{name}/', views.page, {'name': name}, name=name))

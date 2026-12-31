@@ -552,6 +552,29 @@ WATER_SUPPLY_OPTIONS = (
     ('spring', 'Natural Spring'),
 )
 
+PALIKA_OPTIONS = (
+    ('kathmandu', 'kathmandu_metropolitan', 'Kathmandu Metropolitan City'),
+    ('kathmandu', 'budhanilkantha', 'Budhanilkantha Municipality'),
+    ('kathmandu', 'tokha', 'Tokha Municipality'),
+    ('kathmandu', 'tarakeshwar', 'Tarakeshwar Municipality'),
+    ('lalitpur', 'lalitpur_metropolitan', 'Lalitpur Metropolitan City'),
+    ('lalitpur', 'godawari', 'Godawari Municipality'),
+    ('lalitpur', 'mahalaxmi', 'Mahalaxmi Municipality'),
+    ('bhaktapur', 'bhaktapur', 'Bhaktapur Municipality'),
+    ('bhaktapur', 'madhyapur_thimi', 'Madhyapur Thimi Municipality'),
+    ('bhaktapur', 'suryabinayak', 'Suryabinayak Municipality'),
+    ('bhaktapur', 'changunarayan', 'Changunarayan Municipality'),
+    ('pokhara', 'pokhara', 'Pokhara Metropolitan City'),
+    ('chitwan', 'bharatpur', 'Bharatpur Metropolitan City'),
+    ('chitwan', 'ratnanagar', 'Ratnanagar Municipality'),
+    ('butwal', 'butwal', 'Butwal Sub-Metropolitan City'),
+    ('butwal', 'siddharthanagar', 'Siddharthanagar Municipality'),
+    ('biratnagar', 'biratnagar', 'Biratnagar Metropolitan City'),
+    ('dharan', 'dharan', 'Dharan Sub-Metropolitan City'),
+    ('itahari', 'itahari', 'Itahari Sub-Metropolitan City'),
+    ('hetauda', 'hetauda', 'Hetauda Sub-Metropolitan City'),
+)
+
 AREA_UNITS = (
     ('aana', 'Aana'),
     ('ropani', 'Ropani'),

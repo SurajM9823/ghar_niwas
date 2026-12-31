@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#030f27">
-    <title>Add Property | Ghar Niwas</title>
+    <title>{% if is_edit %}Edit Property{% else %}Add Property{% endif %} | Ghar Niwas</title>
     <link href="{% static 'img/ghar_niwas_logo.png' %}" rel="icon">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
@@ -39,13 +39,22 @@
         .ap-prev-item { position: relative; width: 88px; height: 66px; border-radius: 5px; overflow: hidden; border: 1px solid rgba(3, 15, 39, 0.12); }
         .ap-prev-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
         .ap-prev-item button { position: absolute; top: 2px; right: 2px; width: 18px; height: 18px; border: none; border-radius: 50%; background: rgba(3, 15, 39, 0.8); color: #fff; font-size: 12px; line-height: 1; cursor: pointer; }
-        .ap-lm-row { display: grid; grid-template-columns: 150px 1fr 100px auto; gap: 8px; align-items: center; margin-bottom: 8px; }
+        .ap-lm-row { display: grid; grid-template-columns: 150px 1fr 100px auto; gap: 8px; align-items: center; margin-bottom: 8px; padding: 8px; border: 1px solid rgba(3, 15, 39, 0.08); border-radius: 6px; }
+        .ap-lm-extra { grid-column: 2 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .ap-map-preview { width: 100%; height: 190px; border: 0; border-radius: 6px; background: #f1f5f9; }
+        .ap-map-actions { display: flex; flex-wrap: wrap; gap: 7px; margin: 8px 0; }
+        .ap-amen-scroll { max-height: 340px; overflow-y: auto; padding-right: 4px; }
+        .ap-live-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 6px; margin-bottom: 8px; background: #f1f5f9; }
+        .ap-live-card h3 { margin: 0 0 4px; font-size: 13px; }
+        .ap-live-card p { margin: 0 0 8px; color: #64748b; font-size: 11px; }
+        .ap-upload-box.is-dragging { border-color: #c78a09; background: #fff8df; }
+        .ap-landmark-photo { width: 54px; height: 40px; border-radius: 4px; object-fit: cover; }
         .ap-side { position: sticky; top: 64px; }
         .ap-sum-row { display: flex; justify-content: space-between; font-size: 12px; padding: 5px 0; border-bottom: 1px solid rgba(3, 15, 39, 0.06); gap: 8px; }
         .ap-sum-row strong { text-align: right; max-width: 145px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .ap-submit-bar { position: sticky; bottom: 0; background: #ffffff; border-top: 1px solid rgba(3, 15, 39, 0.12); padding: 10px 16px; display: flex; align-items: center; justify-content: flex-end; gap: 8px; z-index: 35; }
         @media (max-width: 960px) { .ap-grid { grid-template-columns: 1fr; } .ap-side { position: static; } .ap-f4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-        @media (max-width: 640px) { .ap-f3, .ap-f2, .ap-f4 { grid-template-columns: 1fr; } .ap-lm-row { grid-template-columns: 1fr 1fr; } .ap-field input, .ap-field select, .ap-field textarea { font-size: 16px !important; } }
+        @media (max-width: 640px) { .ap-f3, .ap-f2, .ap-f4 { grid-template-columns: 1fr; } .ap-lm-row { grid-template-columns: 1fr 1fr; } .ap-lm-extra { grid-column: 1 / -1; grid-template-columns: 1fr; } .ap-field input, .ap-field select, .ap-field textarea { font-size: 16px !important; } }
     </style>
     <script id="gnCategoriesData" type="application/json">{{ PROPERTY_CATEGORIES_JSON|safe }}</script>
     <script id="gnAmenitiesData" type="application/json">{{ AMENITY_GROUPS_JSON|safe }}</script>
@@ -54,12 +63,12 @@
     <header class="ap-topbar">
         <div class="ap-top-left">
             <a href="{% if role == 'admin' %}{% url 'admin_dashboard' %}{% elif role == 'agent' %}{% url 'agent_dashboard' %}{% else %}{% url 'user_dashboard' %}{% endif %}" class="ap-back" id="apBackLink"><i class="fas fa-arrow-left"></i> Back</a>
-            <h1>Add Property</h1>
+            <h1>{% if is_edit %}Edit Property{% else %}Add Property{% endif %}</h1>
         </div>
         <span class="gn-db-role-pill" id="apRolePill">{{ role }}</span>
     </header>
 
-    <form id="apForm">
+    <form id="apForm" data-property-id="{{ property_id }}">
         <div class="ap-wrap">
             <div class="ap-grid">
                 <div>
@@ -218,13 +227,13 @@
                                     {% endfor %}
                                 </select>
                             </div>
-                            <div class="gn-db-field ap-field">
-                                <label for="apWater">Water Supply</label>
-                                <select id="apWater">
+                            <div class="gn-db-field ap-field" style="grid-column:1/-1;">
+                                <label>Water Supply (choose all that apply)</label>
+                                <div class="ap-chip-row">
                                     {% for val, label in WATER_SUPPLY_OPTIONS %}
-                                    <option value="{{ val }}">{{ label }}</option>
+                                    <label class="ap-chk-chip"><input type="checkbox" name="water_supply" value="{{ val }}"> {{ label }}</label>
                                     {% endfor %}
-                                </select>
+                                </div>
                             </div>
                             <div class="gn-db-field ap-field">
                                 <label for="apOwnership">Ownership Type</label>
@@ -265,12 +274,37 @@
                                 </select>
                             </div>
                             <div class="gn-db-field ap-field">
-                                <label for="apLocality">Palika / Locality *</label>
-                                <input type="text" id="apLocality" placeholder="e.g. Budhanilkantha-4" required>
+                                <label for="apPalika">Palika / Municipality *</label>
+                                <select id="apPalika" required>
+                                    <option value="">Choose a palika</option>
+                                    {% for district, val, label in PALIKA_OPTIONS %}
+                                    <option value="{{ val }}" data-district="{{ district }}">{{ label }}</option>
+                                    {% endfor %}
+                                    <option value="other">Other (enter manually)</option>
+                                </select>
+                                <input type="text" id="apPalikaOther" placeholder="Enter palika name" style="display:none;margin-top:5px;">
                             </div>
                             <div class="gn-db-field ap-field">
-                                <label for="apLandmark">Map Pin / Address</label>
+                                <label for="apLocality">Ward / Locality *</label>
+                                <input type="text" id="apLocality" placeholder="e.g. Ward 4, Budhanilkantha" required>
+                            </div>
+                            <div class="gn-db-field ap-field">
+                                <label for="apLandmark">Street address / pin notes</label>
                                 <input type="text" id="apLandmark" placeholder="e.g. Near Big Mart">
+                            </div>
+                            <div class="gn-db-field ap-field" style="grid-column:1/-1;">
+                                <label for="apMapUrl">Map share URL (Google Maps or OpenStreetMap)</label>
+                                <input type="url" id="apMapUrl" placeholder="Paste the share link for the exact property location">
+                                <div class="ap-map-actions">
+                                    <button type="button" class="gn-db-btn gn-db-btn-outline" id="apUseLocation"><i class="fas fa-location-arrow"></i> Use my current location</button>
+                                    <a class="gn-db-btn gn-db-btn-outline" id="apOpenMap" href="https://www.openstreetmap.org/" target="_blank" rel="noopener">Open map</a>
+                                    <span id="apGeoMessage" class="ap-hint" aria-live="polite"></span>
+                                </div>
+                                <div class="ap-f2">
+                                    <div class="gn-db-field ap-field"><label for="apLatitude">Latitude</label><input type="number" id="apLatitude" step="any" placeholder="e.g. 27.7172"></div>
+                                    <div class="gn-db-field ap-field"><label for="apLongitude">Longitude</label><input type="number" id="apLongitude" step="any" placeholder="e.g. 85.3240"></div>
+                                </div>
+                                <iframe id="apMapPreview" class="ap-map-preview" title="Property location map" loading="lazy"></iframe>
                             </div>
                         </div>
                         <div class="gn-db-field">
@@ -289,7 +323,7 @@
                             <span><i class="fas fa-check-square"></i>Amenities &amp; Highlights (<span id="apAmenCount">0</span> selected)</span>
                             <input type="search" id="apAmenSearch" class="gn-db-search" style="height:28px;min-width:170px;" placeholder="Search amenities...">
                         </h2>
-                        <div id="apAmenGroups"></div>
+                        <div id="apAmenGroups" class="ap-amen-scroll"></div>
                     </section>
 
                     <!-- 6. Nearby Landmarks (LANDMARK_CATEGORIES) -->
@@ -309,6 +343,13 @@
                                 <input type="text" class="ap-lm-name" placeholder="Name (e.g. Grande Hospital)">
                                 <input type="text" class="ap-lm-dist" placeholder="e.g. 1.5 km">
                                 <button type="button" class="gn-db-btn gn-db-btn-sm gn-db-btn-danger ap-lm-rm">&times;</button>
+                                <div class="ap-lm-extra">
+                                    <input type="url" class="ap-lm-map" placeholder="Map link (optional)">
+                                    <label class="gn-db-btn gn-db-btn-outline gn-db-btn-sm">Landmark photo <input type="file" class="ap-lm-photo-input" accept="image/*" capture="environment" hidden></label>
+                                    <img class="ap-landmark-photo" alt="Landmark preview" hidden>
+                                    <input type="url" class="ap-lm-photo-url" placeholder="Photo URL (optional)">
+                                    <a class="gn-db-btn gn-db-btn-outline gn-db-btn-sm ap-lm-open-map" href="https://www.google.com/maps/" target="_blank" rel="noopener">Find on map</a>
+                                </div>
                             </div>
                         </template>
                     </section>
@@ -320,11 +361,12 @@
                             <label for="apDesc">Property Description</label>
                             <textarea id="apDesc" rows="3" placeholder="Floor details, highlights, neighborhood notes..."></textarea>
                         </div>
-                        <label class="ap-upload-box" for="apPhotosInput">
+                        <label class="ap-upload-box" for="apPhotosInput" id="apUploadBox">
                             <i class="fas fa-cloud-upload-alt" style="font-size:20px;color:#c78a09;"></i>
-                            <div style="font-size:12px;font-weight:600;margin-top:4px;">Click to upload property photos</div>
+                            <div style="font-size:12px;font-weight:600;margin-top:4px;">Drop photos here or click to upload (up to 8)</div>
                             <input type="file" id="apPhotosInput" accept="image/*" multiple style="display:none;">
                         </label>
+                        <label class="gn-db-btn gn-db-btn-outline" style="margin-top:8px;">Take a photo <input type="file" id="apCameraInput" accept="image/*" capture="environment" hidden></label>
                         <div class="ap-previews" id="apPreviews"></div>
                     </section>
 
@@ -351,6 +393,11 @@
                 <!-- Sticky Compact Summary Sidebar -->
                 <aside class="ap-side">
                     <div class="ap-sec">
+                        <div class="ap-live-card">
+                            <img id="sumImage" src="{% static 'img/service-1.jpg' %}" alt="Live property preview">
+                            <h3 id="sumTitle">Your property title</h3>
+                            <p id="sumPreviewLoc">Location will appear here</p>
+                        </div>
                         <h2 class="ap-sec-title"><span><i class="fas fa-clipboard-check"></i>Summary</span></h2>
                         <div class="ap-sum-row"><span>Intent</span><strong id="sumIntent">For Sale</strong></div>
                         <div class="ap-sum-row"><span>Category</span><strong id="sumCat">-</strong></div>
@@ -359,7 +406,10 @@
                         <div class="ap-sum-row"><span>Location</span><strong id="sumLoc">-</strong></div>
                         <div class="ap-sum-row"><span>Amenities</span><strong id="sumAmen">0</strong></div>
                         <div class="ap-sum-row"><span>Photos</span><strong id="sumPhotos">0</strong></div>
-                        <button type="submit" class="gn-db-btn" style="width:100%;justify-content:center;margin-top:12px;height:36px;">Save Property</button>
+                        <div class="ap-map-actions">
+                            <button type="submit" name="listingAction" value="draft" formnovalidate class="gn-db-btn gn-db-btn-outline" style="flex:1;justify-content:center;">Save draft</button>
+                            <button type="submit" name="listingAction" value="publish" class="gn-db-btn" style="flex:1;justify-content:center;">Publish</button>
+                        </div>
                     </div>
                 </aside>
             </div>
@@ -367,10 +417,11 @@
 
         <div class="ap-submit-bar">
             <a href="{% if role == 'admin' %}{% url 'admin_dashboard' %}{% elif role == 'agent' %}{% url 'agent_dashboard' %}{% else %}{% url 'user_dashboard' %}{% endif %}" class="gn-db-btn gn-db-btn-outline" id="apCancelBtn">Cancel</a>
-            <button type="submit" class="gn-db-btn"><i class="fas fa-check"></i> Save Property</button>
+            <button type="submit" name="listingAction" value="draft" formnovalidate class="gn-db-btn gn-db-btn-outline"><i class="far fa-save"></i> Save draft</button>
+            <button type="submit" name="listingAction" value="publish" class="gn-db-btn"><i class="fas fa-check"></i> Publish</button>
         </div>
     </form>
 
-    <script src="{% static 'js/add_property.js' %}?v=1"></script>
+    <script src="{% static 'js/add_property.js' %}?v=2"></script>
 </body>
 </html>

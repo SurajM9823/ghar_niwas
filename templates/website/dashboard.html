@@ -9,7 +9,7 @@
     <link href="{% static 'img/ghar_niwas_logo.png' %}" rel="icon">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
-    <link href="{% static 'css/dashboard.css' %}?v=2" rel="stylesheet">
+    <link href="{% static 'css/dashboard.css' %}?v=3" rel="stylesheet">
     <script id="gnCategoriesData" type="application/json">{{ PROPERTY_CATEGORIES_JSON|safe }}</script>
 </head>
 <body data-role="{{ role }}">
@@ -172,8 +172,38 @@
                             <h2>{% if role == 'admin' %}All Properties{% elif role == 'agent' %}My Listings{% else %}My Properties{% endif %}</h2>
                             <div class="gn-db-actions">
                                 <input type="search" id="searchProps" class="gn-db-search" placeholder="Search title, ID, location...">
+                                <label for="filterPropCategory">Category</label>
+                                <select id="filterPropCategory" class="gn-db-search" aria-label="Filter by category">
+                                    <option value="">All categories</option>
+                                    {% for cat in PROPERTY_CATEGORIES %}
+                                    <option value="{{ cat.key }}">{{ cat.short_label }}</option>
+                                    {% endfor %}
+                                </select>
+                                <label for="filterPropStatus">Status</label>
+                                <select id="filterPropStatus" class="gn-db-search" aria-label="Filter by status">
+                                    <option value="">All statuses</option>
+                                    <option value="draft">Draft</option>
+                                    <option value="pending">Pending</option>
+                                    <option value="approved">Approved</option>
+                                    <option value="rejected">Rejected</option>
+                                </select>
                                 <a href="{% url 'add_property' %}?role={{ role }}" class="gn-db-btn" id="btnAddProperty"><i class="fas fa-plus"></i> Add Property</a>
                             </div>
+                        </div>
+                        <div class="gn-db-listing-pages" aria-label="Property listing pagination">
+                            <span id="propResultsCount" aria-live="polite"></span>
+                            <button type="button" class="gn-db-btn gn-db-btn-outline gn-db-btn-sm" id="propPrevPage">Previous</button>
+                            <label for="propPageNumber">Page</label>
+                            <input type="number" id="propPageNumber" min="1" value="1" aria-label="Page number">
+                            <span id="propPageTotal">of 1</span>
+                            <button type="button" class="gn-db-btn gn-db-btn-outline gn-db-btn-sm" id="propGoPage">Go</button>
+                            <button type="button" class="gn-db-btn gn-db-btn-outline gn-db-btn-sm" id="propNextPage">Next</button>
+                            <label for="propPageSize">Rows</label>
+                            <select id="propPageSize" class="gn-db-search" aria-label="Rows per page">
+                                <option value="10">10</option>
+                                <option value="25">25</option>
+                                <option value="50">50</option>
+                            </select>
                         </div>
                         <div class="gn-db-table-wrap">
                             <table class="gn-db-table">

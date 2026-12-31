@@ -99,6 +99,8 @@
         return (CATS[key] && CATS[key].label) ? CATS[key].label : key;
     }
 
+    var propertyPage = 1;
+
     function getCurrentAgent() {
         var agents = readJson(KEYS.agents, []);
         return agents.find(function (a) { return a.phone === (session.phone || '9800000002'); }) || agents[0] || { perms: { addCustomer: true, addProperty: true, approveProperty: false, manageInquiries: true } };
@@ -199,13 +201,38 @@
         setTxt('navCountFavs', favs.length);
 
         var propFilter = (document.getElementById('searchProps') ? document.getElementById('searchProps').value : '').toLowerCase();
+        var propCategory = document.getElementById('filterPropCategory') ? document.getElementById('filterPropCategory').value : '';
+        var propStatus = document.getElementById('filterPropStatus') ? document.getElementById('filterPropStatus').value : '';
         var filteredProps = visibleProps.filter(function (p) {
-            return !propFilter || (p.title + ' ' + p.location + ' ' + p.id).toLowerCase().indexOf(propFilter) !== -1;
+            var matchesText = !propFilter || (p.title + ' ' + p.location + ' ' + p.id).toLowerCase().indexOf(propFilter) !== -1;
+            return matchesText && (!propCategory || p.mainCategory === propCategory) && (!propStatus || p.status === propStatus);
         });
         var propBody = document.getElementById('tblPropsBody');
         if (propBody) {
-            propBody.innerHTML = filteredProps.length ? filteredProps.map(function (p) {
+            var pageSize = Number((document.getElementById('propPageSize') || {}).value) || 10;
+            var pageCount = Math.max(1, Math.ceil(filteredProps.length / pageSize));
+            propertyPage = Math.min(propertyPage, pageCount);
+            var pageStart = (propertyPage - 1) * pageSize;
+            var pageItems = filteredProps.slice(pageStart, pageStart + pageSize);
+            var pageNumber = document.getElementById('propPageNumber');
+            var pageTotal = document.getElementById('propPageTotal');
+            var resultsCount = document.getElementById('propResultsCount');
+            if (pageNumber) {
+                pageNumber.max = pageCount;
+                pageNumber.value = propertyPage;
+            }
+            if (pageTotal) pageTotal.textContent = 'of ' + pageCount;
+            if (resultsCount) resultsCount.textContent = filteredProps.length ? (pageStart + 1) + '–' + Math.min(pageStart + pageSize, filteredProps.length) + ' of ' + filteredProps.length : '0 properties';
+            var previousPage = document.getElementById('propPrevPage');
+            var nextPage = document.getElementById('propNextPage');
+            if (previousPage) previousPage.disabled = propertyPage <= 1;
+            if (nextPage) nextPage.disabled = propertyPage >= pageCount;
+            propBody.innerHTML = pageItems.length ? pageItems.map(function (p) {
                 var actions = '';
+                actions += '<a class="gn-db-btn gn-db-btn-sm gn-db-btn-outline" href="/edit-property/' + encodeURIComponent(p.id) + '/?role=' + encodeURIComponent(ROLE) + '">Edit</a> ';
+                if (p.status === 'draft') {
+                    actions += '<button type="button" class="gn-db-btn gn-db-btn-sm" data-act="publish-prop" data-id="' + esc(p.id) + '">Publish</button> ';
+                }
                 if (ROLE === 'admin' || (ROLE === 'agent' && curAgent.perms.approveProperty)) {
                     if (p.status !== 'approved') {
                         actions += '<button type="button" class="gn-db-btn gn-db-btn-sm" data-act="approve-prop" data-id="' + esc(p.id) + '">Approve</button> ';
@@ -313,12 +340,14 @@
         var act = btn.getAttribute('data-act');
         var id = btn.getAttribute('data-id');
 
-        if (act === 'approve-prop') {
+        if (act === 'approve-prop' || act === 'publish-prop') {
             var props = readJson(KEYS.props, []);
-            props.forEach(function (p) { if (p.id === id) p.status = 'approved'; });
+            props.forEach(function (p) {
+                if (p.id === id) p.status = act === 'publish-prop' && ROLE !== 'admin' ? 'pending' : 'approved';
+            });
             writeJson(KEYS.props, props);
             renderAll();
-            toast('Approved.');
+            toast(act === 'publish-prop' ? 'Listing published.' : 'Approved.');
         } else if (act === 'del-prop') {
             writeJson(KEYS.props, readJson(KEYS.props, []).filter(function (p) { return p.id !== id; }));
             renderAll();
@@ -366,7 +395,30 @@
     });
 
     var sp = document.getElementById('searchProps');
-    if (sp) sp.addEventListener('input', renderAll);
+    if (sp) sp.addEventListener('input', function () { propertyPage = 1; renderAll(); });
+    ['filterPropCategory', 'filterPropStatus', 'propPageSize'].forEach(function (id) {
+        var control = document.getElementById(id);
+        if (control) control.addEventListener('change', function () { propertyPage = 1; renderAll(); });
+    });
+    document.getElementById('propPrevPage').addEventListener('click', function () {
+        propertyPage = Math.max(1, propertyPage - 1);
+        renderAll();
+    });
+    document.getElementById('propNextPage').addEventListener('click', function () {
+        propertyPage += 1;
+        renderAll();
+    });
+    document.getElementById('propGoPage').addEventListener('click', function () {
+        propertyPage = Math.max(1, Number(document.getElementById('propPageNumber').value) || 1);
+        renderAll();
+    });
+    document.getElementById('propPageNumber').addEventListener('keydown', function (event) {
+        if (event.key === 'Enter') {
+            event.preventDefault();
+            propertyPage = Math.max(1, Number(this.value) || 1);
+            renderAll();
+        }
+    });
     var sc = document.getElementById('searchCustomers');
     if (sc) sc.addEventListener('input', renderAll);
 
