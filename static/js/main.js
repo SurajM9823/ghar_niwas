@@ -1587,9 +1587,12 @@
                 selectMapPin(Number($(this).data('pin')));
             });
 
-            $('.lw-fav-btn').on('click', function () {
-                $(this).toggleClass('is-saved');
-                $(this).find('i').toggleClass('far fas');
+            $('.lw-fav-btn').not('.property-fav-btn').on('click', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                if (typeof window.gnToggleFavorite === 'function') {
+                    window.gnToggleFavorite($(this));
+                }
             });
 
             $('#lwAllFiltersBtn, .open-lw-drawer').on('click', function () {
@@ -2710,9 +2713,156 @@
         $(document).on('click', '.property-fav-btn', function (e) {
             e.preventDefault();
             e.stopPropagation();
-            $(this).toggleClass('is-saved');
-            $(this).find('i').toggleClass('far fas');
+            if (typeof window.gnToggleFavorite === 'function') {
+                window.gnToggleFavorite($(this));
+            }
         });
+
+        // ===== Auth-Gated Favorites + Logged-In Account Menu =====
+        var GN_SESSION_KEY = 'gn_demo_session_v1';
+        var GN_FAVS_KEY = 'gn_favorites_v1';
+        var GN_PENDING_KEY = 'gn_pending_fav_v1';
+
+        function gnGetSession() {
+            try { return JSON.parse(localStorage.getItem(GN_SESSION_KEY) || 'null'); } catch (e) { return null; }
+        }
+        function gnGetFavs() {
+            try { return JSON.parse(localStorage.getItem(GN_FAVS_KEY) || '[]'); } catch (e) { return []; }
+        }
+        function gnSaveFavs(list) {
+            try { localStorage.setItem(GN_FAVS_KEY, JSON.stringify(list)); } catch (e) {}
+        }
+        function gnShowToast(msg) {
+            var $t = $('#gnMiniToast');
+            if (!$t.length) {
+                $t = $('<div id="gnMiniToast" class="gn-mini-toast"></div>').appendTo('body');
+            }
+            $t.text(msg).addClass('is-show');
+            clearTimeout(window._gnToastTimer);
+            window._gnToastTimer = setTimeout(function () { $t.removeClass('is-show'); }, 2600);
+        }
+        function gnExtractCardData($btn) {
+            var $card = $btn.closest('.property-card, .lw-card');
+            var title = $.trim($card.find('.property-title, .lw-card-title-row h2').first().text()) || 'Saved Property';
+            var price = $.trim($card.find('.property-price, .lw-card-price strong').first().text()) || '';
+            var loc = $.trim($card.find('.property-location, .lw-card-loc, .lw-card-sub').first().text()) || '';
+            var img = $card.find('img').first().attr('src') || '';
+            var url = $card.find('.property-detail-link, .property-title a, a').first().attr('href') || '/property/';
+            return { title: title, price: price, loc: loc, img: img, url: url, returnUrl: window.location.pathname + window.location.search };
+        }
+        function gnSyncFavButtons() {
+            var favs = gnGetFavs();
+            var titles = {};
+            favs.forEach(function (f) { titles[f.title] = true; });
+            $('.property-fav-btn, .lw-fav-btn').each(function () {
+                var $b = $(this);
+                var data = gnExtractCardData($b);
+                var saved = !!titles[data.title];
+                $b.toggleClass('is-saved', saved);
+                $b.find('i').toggleClass('fas', saved).toggleClass('far', !saved);
+            });
+            $('#gnFavCountBadge').text(favs.length);
+        }
+        window.gnToggleFavorite = function ($btn) {
+            var user = gnGetSession();
+            var item = gnExtractCardData($btn);
+            if (!user) {
+                try { localStorage.setItem(GN_PENDING_KEY, JSON.stringify(item)); } catch (e) {}
+                if (typeof window.showGnLoader === 'function') window.showGnLoader();
+                window.location.href = '/login/?next=' + encodeURIComponent(item.returnUrl || '/');
+                return;
+            }
+            var favs = gnGetFavs();
+            var idx = favs.findIndex(function (f) { return f.title === item.title; });
+            if (idx !== -1) {
+                favs.splice(idx, 1);
+                gnSaveFavs(favs);
+                gnSyncFavButtons();
+                gnShowToast('Removed from My Favorites');
+            } else {
+                favs.unshift(item);
+                gnSaveFavs(favs);
+                gnSyncFavButtons();
+                gnShowToast('Saved to My Favorites!');
+            }
+        };
+        function gnRenderFavModal() {
+            var favs = gnGetFavs();
+            var $list = $('#gnFavList').empty();
+            if (!favs.length) {
+                $list.html('<div class="gn-fav-empty"><i class="far fa-heart"></i><p>No favorite properties yet. Tap the heart icon on any property to save it here.</p></div>');
+                return;
+            }
+            favs.forEach(function (f, i) {
+                var $row = $('<div class="gn-fav-item"></div>');
+                var $link = $('<a class="gn-fav-link"></a>').attr('href', f.url || '/property/');
+                if (f.img) $link.append($('<img>').attr({ src: f.img, alt: f.title }));
+                var $info = $('<div class="gn-fav-info"></div>');
+                $info.append($('<strong></strong>').text(f.title));
+                if (f.price) $info.append($('<span class="gn-fav-price"></span>').text(f.price));
+                if (f.loc) $info.append($('<small></small>').text(f.loc));
+                $link.append($info);
+                var $rm = $('<button type="button" class="gn-fav-rm" aria-label="Remove">&times;</button>').on('click', function () {
+                    var cur = gnGetFavs();
+                    cur.splice(i, 1);
+                    gnSaveFavs(cur);
+                    gnSyncFavButtons();
+                    gnRenderFavModal();
+                });
+                $row.append($link, $rm);
+                $list.append($row);
+            });
+        }
+        function gnSyncHeaderAuth() {
+            var user = gnGetSession();
+            if (user) {
+                $('#gnNavLoginBtn').addClass('d-none');
+                $('#gnUserMenuWrap').removeClass('d-none');
+                $('#gnUdName').text(user.name || 'Ghar Niwas User');
+                $('#gnUdPhone').text(user.phone || user.email || '');
+            } else {
+                $('#gnNavLoginBtn').removeClass('d-none');
+                $('#gnUserMenuWrap').addClass('d-none');
+                $('#gnUserDropdown').addClass('d-none');
+            }
+            gnSyncFavButtons();
+        }
+        $('#gnUserTrigger').on('click', function (e) {
+            e.stopPropagation();
+            var $dd = $('#gnUserDropdown');
+            var open = $dd.hasClass('d-none');
+            $dd.toggleClass('d-none', !open);
+            $(this).attr('aria-expanded', open ? 'true' : 'false');
+        });
+        $(document).on('click', function (e) {
+            if (!$(e.target).closest('#gnUserMenuWrap').length) {
+                $('#gnUserDropdown').addClass('d-none');
+                $('#gnUserTrigger').attr('aria-expanded', 'false');
+            }
+        });
+        $('#gnOpenFavsBtn').on('click', function () {
+            $('#gnUserDropdown').addClass('d-none');
+            gnRenderFavModal();
+            $('#gnFavModalOverlay').removeClass('d-none').attr('aria-hidden', 'false');
+        });
+        $('#gnFavCloseBtn, #gnFavModalOverlay').on('click', function (e) {
+            if (e.target === this) {
+                $('#gnFavModalOverlay').addClass('d-none').attr('aria-hidden', 'true');
+            }
+        });
+        $('#gnUdLogoutBtn').on('click', function () {
+            try { localStorage.removeItem(GN_SESSION_KEY); } catch (e) {}
+            gnSyncHeaderAuth();
+            gnShowToast('Logged out successfully.');
+        });
+        gnSyncHeaderAuth();
+        try {
+            var toastMsg = localStorage.getItem('gn_fav_toast_v1');
+            if (toastMsg) {
+                localStorage.removeItem('gn_fav_toast_v1');
+                setTimeout(function () { gnShowToast(toastMsg); }, 350);
+            }
+        } catch (e) {}
         $(document).on('click', '.property-card', function (e) {
             if ($(e.target).closest('a, button').length) return;
             var href = $(this).find('.property-detail-link').attr('href') || $(this).find('.property-title a').attr('href');

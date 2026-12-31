@@ -35,7 +35,7 @@
         <!-- Template Stylesheet -->
         <script id="gnCategoriesData" type="application/json">{{ PROPERTY_CATEGORIES_JSON|safe }}</script>
         <script id="gnAmenitiesData" type="application/json">{{ AMENITY_GROUPS_JSON|safe }}</script>
-        <link href="{% static 'css/style.css' %}?v=117" rel="stylesheet">
+        <link href="{% static 'css/style.css' %}?v=119" rel="stylesheet">
         {% if page_name == 'index' %}
         <link rel="preload" as="video" href="{% static 'img/carsoul.mp4' %}" type="video/mp4">
         {% endif %}
@@ -322,7 +322,38 @@
                                     <i class="fas fa-search"></i>
                                 </button>
                                 <a class="btn navbar-sticky-post" href="{% url 'contact' %}">Post Property</a>
-                                <a class="btn" href="{% url 'login' %}">Login</a>
+                                <a class="btn" href="{% url 'login' %}" id="gnNavLoginBtn">Login</a>
+                                <div class="gn-user-menu d-none" id="gnUserMenuWrap">
+                                    <button type="button" class="gn-user-trigger" id="gnUserTrigger" aria-expanded="false" aria-haspopup="true" aria-label="Account menu">
+                                        <span class="gn-user-avatar"><img src="{% static 'img/user.jpg' %}" alt="User"></span>
+                                        <i class="fas fa-chevron-down gn-user-chev"></i>
+                                    </button>
+                                    <div class="gn-user-dropdown d-none" id="gnUserDropdown" role="menu">
+                                        <div class="gn-ud-head">
+                                            <strong id="gnUdName">User</strong>
+                                            <small id="gnUdPhone"></small>
+                                        </div>
+                                        <button type="button" class="gn-ud-item" id="gnOpenFavsBtn" role="menuitem">
+                                            <i class="fas fa-heart"></i><span>My Favorites</span><span class="gn-ud-badge" id="gnFavCountBadge">0</span>
+                                        </button>
+                                        <a href="{% url 'portfolio' %}" class="gn-ud-item" role="menuitem">
+                                            <i class="fas fa-home"></i><span>My Properties</span>
+                                        </a>
+                                        <a href="{% url 'contact' %}" class="gn-ud-item" role="menuitem">
+                                            <i class="far fa-calendar-check"></i><span>My Visits &amp; Inquiries</span>
+                                        </a>
+                                        <a href="{% url 'contact' %}" class="gn-ud-item" role="menuitem">
+                                            <i class="fas fa-plus-circle"></i><span>Post a Property</span>
+                                        </a>
+                                        <a href="{% url 'portfolio' %}" class="gn-ud-item" role="menuitem">
+                                            <i class="fas fa-bell"></i><span>Saved Searches &amp; Alerts</span>
+                                        </a>
+                                        <div class="gn-ud-divider"></div>
+                                        <button type="button" class="gn-ud-item gn-ud-logout" id="gnUdLogoutBtn" role="menuitem">
+                                            <i class="fas fa-sign-out-alt"></i><span>Logout</span>
+                                        </button>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </nav>
@@ -546,6 +577,17 @@
         <script src="{% static 'lib/slick/slick.min.js' %}"></script>
 
         <!-- Template Javascript -->
-        <script src="{% static 'js/main.js' %}?v=112"></script>
+        <!-- My Favorites Modal -->
+        <div id="gnFavModalOverlay" class="gn-fav-overlay d-none" aria-hidden="true">
+            <div class="gn-fav-modal" role="dialog" aria-modal="true" aria-label="My Favorites">
+                <div class="gn-fav-head">
+                    <h3><i class="fas fa-heart"></i> My Favorites</h3>
+                    <button type="button" id="gnFavCloseBtn" aria-label="Close">&times;</button>
+                </div>
+                <div class="gn-fav-body" id="gnFavList"></div>
+            </div>
+        </div>
+
+        <script src="{% static 'js/main.js' %}?v=113"></script>
     </body>
 </html>
