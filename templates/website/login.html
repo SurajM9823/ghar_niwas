@@ -4,21 +4,20 @@
 
 <section class="gn-auth-section">
     <div class="gn-auth-split">
-        <!-- Left Visual Column (Desktop) -->
-        <div class="gn-auth-visual" style="background-image: linear-gradient(180deg, rgba(3, 15, 39, 0.35) 0%, rgba(3, 15, 39, 0.88) 100%), url('{% static 'img/carousel-1.jpg' %}');">
+        <!-- Left Yellow Brand Column with Logo + Typing Effect -->
+        <div class="gn-auth-visual">
             <div class="gn-auth-visual-inner">
-                <span class="gn-auth-kicker">GHAR NIWAS NEPAL</span>
-                <h2>Find verified homes, land &amp; commercial spaces.</h2>
-                <p>Save favorites, track property inquiries, get matched alerts, and schedule visits across Nepal.</p>
-                <ul class="gn-auth-points">
-                    <li><i class="fas fa-check"></i> Login easily with mobile number or email</li>
-                    <li><i class="fas fa-check"></i> Instant alerts for verified new listings</li>
-                    <li><i class="fas fa-check</i> Manage saved properties &amp; site visits</li>
-                </ul>
+                <a href="{% url 'index' %}" class="gn-auth-logo-link" aria-label="Ghar Niwas Home">
+                    <img src="{% static 'img/ghar_niwas_logo.png' %}" alt="Ghar Niwas" class="gn-auth-logo">
+                </a>
+                <div class="gn-auth-type-wrap" aria-live="polite">
+                    <span class="gn-auth-type-vline" aria-hidden="true"></span>
+                    <span class="gn-auth-type-text" id="gnAuthTypeText"></span><span class="gn-auth-type-cursor" aria-hidden="true">|</span>
+                </div>
             </div>
         </div>
 
-        <!-- Right Borderless Form Column -->
+        <!-- Right Bezeless, Borderless Form Column -->
         <div class="gn-auth-card">
         <div class="gn-auth-head">
             <h1 id="authHeading">Welcome back</h1>
@@ -378,6 +377,42 @@
         switchTab('login');
         showNotice('You have been logged out.', 'info');
     });
+
+    // Smooth typing effect under logo on yellow left column (matches Home hero carousel style)
+    var typeEl = document.getElementById('gnAuthTypeText');
+    if (typeEl) {
+        var phrases = [
+            'Find verified homes, land & commercial spaces across Nepal.',
+            'Get instant alerts when your exact match goes live.',
+            'Save favorite properties & compare them side by side.',
+            'Schedule site visits & talk to verified advisors anytime.'
+        ];
+        var pIdx = 0, cIdx = 0, deleting = false;
+        function tickType() {
+            var current = phrases[pIdx];
+            if (!deleting) {
+                cIdx++;
+                typeEl.textContent = current.slice(0, cIdx);
+                if (cIdx >= current.length) {
+                    deleting = true;
+                    setTimeout(tickType, 1800);
+                    return;
+                }
+                setTimeout(tickType, 42);
+            } else {
+                cIdx--;
+                typeEl.textContent = current.slice(0, cIdx);
+                if (cIdx <= 0) {
+                    deleting = false;
+                    pIdx = (pIdx + 1) % phrases.length;
+                    setTimeout(tickType, 280);
+                    return;
+                }
+                setTimeout(tickType, 22);
+            }
+        }
+        tickType();
+    }
 })();
 </script>
 

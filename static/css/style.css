@@ -4196,19 +4196,20 @@ body.ai-modal-open {overflow:hidden !important;touch-action:none;}
     .ai-disclaimer {font-size:10px !important;margin-top:6px !important;}
 }
 
-/* ===== Clean Borderless Two-Column Login / Sign Up Page ===== */
+/* ===== Clean Bezeless Two-Column Login / Sign Up Page (Yellow Brand + Typing | Borderless Form) ===== */
 .gn-auth-section {padding:0;background:#ffffff;min-height:calc(100vh - 190px);display:flex;align-items:stretch;}
-.gn-auth-split {width:100%;max-width:1366px;margin:0 auto;display:grid;grid-template-columns:1.05fr 0.95fr;min-height:calc(100vh - 190px);background:#ffffff;}
-.gn-auth-visual {position:relative;background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:56px 52px;color:#ffffff;}
-.gn-auth-visual-inner {max-width:460px;}
-.gn-auth-kicker {display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:1.6px;color:#fdbe33;margin-bottom:14px;border-left:2px solid #fdbe33;padding-left:10px;}
-.gn-auth-visual h2 {margin:0 0 12px;font-size:32px;font-weight:700;line-height:1.22;color:#ffffff;}
-.gn-auth-visual p {margin:0 0 22px;font-size:14.5px;line-height:1.55;color:rgba(255, 255, 255, 0.85);}
-.gn-auth-points {list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:13.5px;color:rgba(255, 255, 255, 0.92);}
-.gn-auth-points li {display:flex;align-items:center;gap:10px;}
-.gn-auth-points i {color:#fdbe33;font-size:12px;}
+.gn-auth-split {width:100%;max-width:1366px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 190px);background:#ffffff;}
+.gn-auth-visual {background:#fdbe33;color:#030f27;display:flex;align-items:center;justify-content:center;padding:56px 52px;text-align:center;}
+.gn-auth-visual-inner {max-width:420px;display:flex;flex-direction:column;align-items:center;gap:24px;}
+.gn-auth-logo-link {display:inline-flex;align-items:center;justify-content:center;}
+.gn-auth-logo {width:210px;max-width:100%;height:auto;display:block;object-fit:contain;}
+.gn-auth-type-wrap {display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;max-width:380px;text-align:left;}
+.gn-auth-type-vline {width:2.5px;height:36px;background:#030f27;flex-shrink:0;border-radius:2px;}
+.gn-auth-type-text {font-size:18px;font-weight:700;line-height:1.35;color:#030f27;}
+.gn-auth-type-cursor {font-size:20px;font-weight:700;color:#030f27;margin-left:-6px;animation:gnAuthBlink 0.9s steps(1) infinite;}
+@keyframes gnAuthBlink {0%, 49%{opacity:1;} 50%, 100%{opacity:0;}}
 
-.gn-auth-card {width:100%;max-width:460px;margin:0 auto;background:transparent;border:none;border-radius:0;box-shadow:none;padding:54px 36px 40px;display:flex;flex-direction:column;justify-content:center;}
+.gn-auth-card {width:100%;max-width:440px;margin:0 auto;background:#ffffff;border:none;border-radius:0;box-shadow:none;padding:56px 32px 44px;display:flex;flex-direction:column;justify-content:center;}
 .gn-auth-head {text-align:left;margin-bottom:24px;}
 .gn-auth-head h1 {margin:0 0 6px;font-size:26px;font-weight:700;color:#030f27;letter-spacing:-0.2px;}
 .gn-auth-head p {margin:0;font-size:13.5px;color:#666666;line-height:1.45;}
