@@ -17,10 +17,6 @@
 
         <!-- Right Bezeless, Borderless Form Column -->
         <div class="gn-auth-card">
-        <div class="gn-auth-head">
-            <h1 id="authHeading">Welcome back</h1>
-            <p id="authSub">Sign in with your mobile number or email to continue.</p>
-        </div>
 
         <div class="gn-auth-tabs" role="tablist">
             <button type="button" class="gn-auth-tab is-active" data-tab="login" role="tab" aria-selected="true">Login</button>
@@ -182,13 +178,13 @@
         if (name === 'signup') {
             $loginForm.classList.add('d-none');
             $signupForm.classList.remove('d-none');
-            $heading.textContent = 'Create an account';
-            $sub.textContent = 'Name and mobile number are required. Email is optional.';
+            if ($heading) $heading.textContent = 'Create an account';
+            if ($sub) $sub.textContent = 'Name and mobile number are required. Email is optional.';
         } else {
             $signupForm.classList.add('d-none');
             $loginForm.classList.remove('d-none');
-            $heading.textContent = 'Welcome back';
-            $sub.textContent = 'Sign in with your mobile number or email to continue.';
+            if ($heading) $heading.textContent = 'Welcome back';
+            if ($sub) $sub.textContent = 'Sign in with your mobile number or email to continue.';
         }
     }
 
@@ -203,8 +199,8 @@
         document.getElementById('authOtpInput').value = '';
         document.getElementById('authOtpSubmitBtn').textContent =
             purpose === 'reset' ? 'Verify OTP & Reset Password' : 'Verify OTP & Continue';
-        $heading.textContent = 'Verify OTP';
-        $sub.textContent = msg;
+        if ($heading) $heading.textContent = 'Verify OTP';
+        if ($sub) $sub.textContent = msg;
         showOtpBanner(genOtp());
     }
 
@@ -216,8 +212,8 @@
         $signupForm.classList.add('d-none');
         $otpForm.classList.add('d-none');
         $signedIn.classList.remove('d-none');
-        $heading.textContent = 'Signed in';
-        $sub.textContent = 'Demo session active on this device.';
+        if ($heading) $heading.textContent = 'Signed in';
+        if ($sub) $sub.textContent = 'Demo session active on this device.';
         document.getElementById('signedUserName').textContent = 'Hi, ' + (user.name || 'User') + '!';
         var parts = [user.phone];
         if (user.email) parts.push(user.email);
