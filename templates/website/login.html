@@ -254,7 +254,6 @@
             }
         } catch (e) {}
         if (nextUrl && nextUrl.charAt(0) === '/') {
-            if (typeof window.showGnLoader === 'function') window.showGnLoader();
             window.location.href = nextUrl;
             return;
         }

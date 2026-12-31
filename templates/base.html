@@ -35,7 +35,7 @@
         <!-- Template Stylesheet -->
         <script id="gnCategoriesData" type="application/json">{{ PROPERTY_CATEGORIES_JSON|safe }}</script>
         <script id="gnAmenitiesData" type="application/json">{{ AMENITY_GROUPS_JSON|safe }}</script>
-        <link href="{% static 'css/style.css' %}?v=119" rel="stylesheet">
+        <link href="{% static 'css/style.css' %}?v=120" rel="stylesheet">
         {% if page_name == 'index' %}
         <link rel="preload" as="video" href="{% static 'img/carsoul.mp4' %}" type="video/mp4">
         {% endif %}
@@ -240,6 +240,38 @@
                             <a href="mailto:info@gharniwas.com.np" class="mob-nav-contact"><i class="fas fa-envelope"></i><span>info@gharniwas.com.np</span></a>
                         </div>
                         <div class="mobile-nav-right">
+                            <a href="{% url 'login' %}" class="mob-nav-login" id="gnMobLoginBtn">Login</a>
+                            <div class="gn-user-menu gn-mob-user-menu d-none" id="gnMobUserMenuWrap">
+                                <button type="button" class="gn-mob-user-trigger" id="gnMobUserTrigger" aria-expanded="false" aria-haspopup="true" aria-label="Account menu">
+                                    <span class="gn-mob-user-avatar"><img src="{% static 'img/user.jpg' %}" alt="User"></span>
+                                </button>
+                                <div class="gn-user-dropdown gn-mob-user-dropdown d-none" id="gnMobUserDropdown" role="menu">
+                                    <div class="gn-ud-head">
+                                        <strong id="gnMobUdName">User</strong>
+                                        <small id="gnMobUdPhone"></small>
+                                    </div>
+                                    <button type="button" class="gn-ud-item" id="gnMobOpenFavsBtn" role="menuitem">
+                                        <i class="fas fa-heart"></i><span>My Favorites</span><span class="gn-ud-badge" id="gnMobFavCountBadge">0</span>
+                                    </button>
+                                    <a href="{% url 'portfolio' %}" class="gn-ud-item" role="menuitem">
+                                        <i class="fas fa-home"></i><span>My Properties</span>
+                                    </a>
+                                    <a href="{% url 'contact' %}" class="gn-ud-item" role="menuitem">
+                                        <i class="far fa-calendar-check"></i><span>My Visits &amp; Inquiries</span>
+                                    </a>
+                                    <a href="{% url 'contact' %}" class="gn-ud-item" role="menuitem">
+                                        <i class="fas fa-plus-circle"></i><span>Post a Property</span>
+                                    </a>
+                                    <a href="{% url 'portfolio' %}" class="gn-ud-item" role="menuitem">
+                                        <i class="fas fa-bell"></i><span>Saved Searches &amp; Alerts</span>
+                                    </a>
+                                    <div class="gn-ud-divider"></div>
+                                    <button type="button" class="gn-ud-item gn-ud-logout" id="gnMobUdLogoutBtn" role="menuitem">
+                                        <i class="fas fa-sign-out-alt"></i><span>Logout</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <span class="mobile-nav-vsep" aria-hidden="true"></span>
                             <a href="{% url 'contact' %}" class="mobile-nav-post">Post <i class="fas fa-arrow-right"></i></a>
                             <span class="mobile-nav-vsep" aria-hidden="true"></span>
                             <button type="button" aria-label="Toggle navigation" aria-controls="navbarCollapse" aria-expanded="false" class="navbar-toggler gn-hamburger" data-toggle="collapse" data-target="#navbarCollapse">
@@ -588,6 +620,6 @@
             </div>
         </div>
 
-        <script src="{% static 'js/main.js' %}?v=113"></script>
+        <script src="{% static 'js/main.js' %}?v=115"></script>
     </body>
 </html>

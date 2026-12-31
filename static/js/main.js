@@ -2761,14 +2761,13 @@
                 $b.toggleClass('is-saved', saved);
                 $b.find('i').toggleClass('fas', saved).toggleClass('far', !saved);
             });
-            $('#gnFavCountBadge').text(favs.length);
+            $('#gnFavCountBadge, #gnMobFavCountBadge').text(favs.length);
         }
         window.gnToggleFavorite = function ($btn) {
             var user = gnGetSession();
             var item = gnExtractCardData($btn);
             if (!user) {
                 try { localStorage.setItem(GN_PENDING_KEY, JSON.stringify(item)); } catch (e) {}
-                if (typeof window.showGnLoader === 'function') window.showGnLoader();
                 window.location.href = '/login/?next=' + encodeURIComponent(item.returnUrl || '/');
                 return;
             }
@@ -2816,14 +2815,14 @@
         function gnSyncHeaderAuth() {
             var user = gnGetSession();
             if (user) {
-                $('#gnNavLoginBtn').addClass('d-none');
-                $('#gnUserMenuWrap').removeClass('d-none');
-                $('#gnUdName').text(user.name || 'Ghar Niwas User');
-                $('#gnUdPhone').text(user.phone || user.email || '');
+                $('#gnNavLoginBtn, #gnMobLoginBtn').addClass('d-none');
+                $('#gnUserMenuWrap, #gnMobUserMenuWrap').removeClass('d-none');
+                $('#gnUdName, #gnMobUdName').text(user.name || 'Ghar Niwas User');
+                $('#gnUdPhone, #gnMobUdPhone').text(user.phone || user.email || '');
             } else {
-                $('#gnNavLoginBtn').removeClass('d-none');
-                $('#gnUserMenuWrap').addClass('d-none');
-                $('#gnUserDropdown').addClass('d-none');
+                $('#gnNavLoginBtn, #gnMobLoginBtn').removeClass('d-none');
+                $('#gnUserMenuWrap, #gnMobUserMenuWrap').addClass('d-none');
+                $('#gnUserDropdown, #gnMobUserDropdown').addClass('d-none');
             }
             gnSyncFavButtons();
         }
@@ -2834,14 +2833,25 @@
             $dd.toggleClass('d-none', !open);
             $(this).attr('aria-expanded', open ? 'true' : 'false');
         });
+        $('#gnMobUserTrigger').on('click', function (e) {
+            e.stopPropagation();
+            var $dd = $('#gnMobUserDropdown');
+            var open = $dd.hasClass('d-none');
+            $dd.toggleClass('d-none', !open);
+            $(this).attr('aria-expanded', open ? 'true' : 'false');
+        });
         $(document).on('click', function (e) {
             if (!$(e.target).closest('#gnUserMenuWrap').length) {
                 $('#gnUserDropdown').addClass('d-none');
                 $('#gnUserTrigger').attr('aria-expanded', 'false');
             }
+            if (!$(e.target).closest('#gnMobUserMenuWrap').length) {
+                $('#gnMobUserDropdown').addClass('d-none');
+                $('#gnMobUserTrigger').attr('aria-expanded', 'false');
+            }
         });
-        $('#gnOpenFavsBtn').on('click', function () {
-            $('#gnUserDropdown').addClass('d-none');
+        $('#gnOpenFavsBtn, #gnMobOpenFavsBtn').on('click', function () {
+            $('#gnUserDropdown, #gnMobUserDropdown').addClass('d-none');
             gnRenderFavModal();
             $('#gnFavModalOverlay').removeClass('d-none').attr('aria-hidden', 'false');
         });
@@ -2850,7 +2860,7 @@
                 $('#gnFavModalOverlay').addClass('d-none').attr('aria-hidden', 'true');
             }
         });
-        $('#gnUdLogoutBtn').on('click', function () {
+        $('#gnUdLogoutBtn, #gnMobUdLogoutBtn').on('click', function () {
             try { localStorage.removeItem(GN_SESSION_KEY); } catch (e) {}
             gnSyncHeaderAuth();
             gnShowToast('Logged out successfully.');
