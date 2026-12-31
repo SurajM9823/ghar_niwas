@@ -1,0 +1,544 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#030f27">
+    <title>{{ page_title }} | Ghar Niwas</title>
+    <link href="{% static 'img/ghar_niwas_logo.png' %}" rel="icon">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <link href="{% static 'css/dashboard.css' %}?v=2" rel="stylesheet">
+    <script id="gnCategoriesData" type="application/json">{{ PROPERTY_CATEGORIES_JSON|safe }}</script>
+</head>
+<body data-role="{{ role }}">
+    <div class="gn-db-shell">
+        <!-- Sidebar -->
+        <aside class="gn-db-sidebar" id="dbSidebar">
+            <div class="gn-db-brand">
+                <a href="{% url 'index' %}">
+                    <img src="{% static 'img/ghar_niwas_logo.png' %}" alt="Ghar Niwas">
+                    <div>
+                        <strong>Ghar Niwas</strong>
+                        <small>{{ role }} Panel</small>
+                    </div>
+                </a>
+                <button type="button" class="gn-db-side-close" id="dbSideClose" aria-label="Close sidebar">&times;</button>
+            </div>
+
+            <nav class="gn-db-nav" aria-label="Dashboard navigation">
+                <button type="button" class="gn-db-nav-btn is-active" data-tab="overview">
+                    <i class="fas fa-th-large"></i><span>Overview</span>
+                </button>
+                <button type="button" class="gn-db-nav-btn" data-tab="properties">
+                    <i class="fas fa-building"></i>
+                    <span>{% if role == 'admin' %}All Properties{% elif role == 'agent' %}My Listings{% else %}My Properties{% endif %}</span>
+                    <span class="gn-db-nav-count" id="navCountProps">0</span>
+                </button>
+                {% if role == 'admin' %}
+                <button type="button" class="gn-db-nav-btn" data-tab="agents">
+                    <i class="fas fa-user-tie"></i><span>Agents &amp; Permissions</span>
+                    <span class="gn-db-nav-count" id="navCountAgents">0</span>
+                </button>
+                {% endif %}
+                {% if role == 'admin' or role == 'agent' %}
+                <button type="button" class="gn-db-nav-btn" data-tab="customers">
+                    <i class="fas fa-users"></i><span>{% if role == 'admin' %}All Customers{% else %}My Customers{% endif %}</span>
+                    <span class="gn-db-nav-count" id="navCountCustomers">0</span>
+                </button>
+                {% endif %}
+                {% if role == 'user' %}
+                <button type="button" class="gn-db-nav-btn" data-tab="favorites">
+                    <i class="fas fa-heart"></i><span>My Favorites</span>
+                    <span class="gn-db-nav-count" id="navCountFavs">0</span>
+                </button>
+                {% endif %}
+                <button type="button" class="gn-db-nav-btn" data-tab="inquiries">
+                    <i class="far fa-calendar-check"></i><span>Inquiries &amp; Visits</span>
+                    <span class="gn-db-nav-count" id="navCountInquiries">0</span>
+                </button>
+                {% if role == 'admin' %}
+                <button type="button" class="gn-db-nav-btn" data-tab="deals">
+                    <i class="fas fa-handshake"></i><span>Deals &amp; Revenue</span>
+                </button>
+                {% endif %}
+                {% if role == 'user' %}
+                <button type="button" class="gn-db-nav-btn" data-tab="saved">
+                    <i class="fas fa-bookmark"></i><span>Saved Searches</span>
+                </button>
+                {% endif %}
+                <button type="button" class="gn-db-nav-btn" data-tab="profile">
+                    <i class="fas fa-cog"></i><span>Settings</span>
+                </button>
+            </nav>
+
+            <div class="gn-db-side-foot">
+                <div class="gn-db-role-switch" title="Switch demo panel">
+                    <a href="{% url 'admin_dashboard' %}"{% if role == 'admin' %} class="is-current"{% endif %}>Admin</a>
+                    <a href="{% url 'agent_dashboard' %}"{% if role == 'agent' %} class="is-current"{% endif %}>Agent</a>
+                    <a href="{% url 'user_dashboard' %}"{% if role == 'user' %} class="is-current"{% endif %}>User</a>
+                </div>
+                <a href="{% url 'index' %}" class="gn-db-side-link"><i class="fas fa-external-link-alt"></i> View Website</a>
+                <button type="button" class="gn-db-side-link gn-db-side-logout" id="dbLogoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </aside>
+
+        <!-- Main Area -->
+        <div class="gn-db-main">
+            <header class="gn-db-topbar">
+                <div class="gn-db-top-left">
+                    <button type="button" class="gn-db-burger" id="dbBurger" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+                    <h1>{{ page_title }}</h1>
+                </div>
+                <div class="gn-db-top-right">
+                    <span class="gn-db-role-pill">{{ role }}</span>
+                    <div class="gn-db-user-chip">
+                        <img src="{% static 'img/user.jpg' %}" alt="User">
+                        <div>
+                            <strong id="dbUserName">User</strong>
+                            <small id="dbUserPhone"></small>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="gn-db-content">
+                <!-- OVERVIEW PANEL -->
+                <section class="gn-db-panel is-active" id="panel-overview">
+                    {% if role == 'agent' %}
+                    <div class="gn-db-notice" id="agentPermNotice">Loading permissions...</div>
+                    {% endif %}
+                    <div class="gn-db-kpis">
+                        <div class="gn-db-kpi">
+                            <div><small>{% if role == 'admin' %}Total Properties{% else %}My Listings{% endif %}</small><strong id="kpiProps">0</strong></div>
+                            <span class="gn-db-kpi-icon"><i class="fas fa-building"></i></span>
+                        </div>
+                        {% if role == 'admin' %}
+                        <div class="gn-db-kpi">
+                            <div><small>Pending Approval</small><strong id="kpiPending">0</strong></div>
+                            <span class="gn-db-kpi-icon"><i class="fas fa-clock"></i></span>
+                        </div>
+                        <div class="gn-db-kpi">
+                            <div><small>Active Agents</small><strong id="kpiAgents">0</strong></div>
+                            <span class="gn-db-kpi-icon"><i class="fas fa-user-tie"></i></span>
+                        </div>
+                        {% elif role == 'agent' %}
+                        <div class="gn-db-kpi">
+                            <div><small>My Customers</small><strong id="kpiCustomers">0</strong></div>
+                            <span class="gn-db-kpi-icon"><i class="fas fa-users"></i></span>
+                        </div>
+                        <div class="gn-db-kpi">
+                            <div><small>Pending Approval</small><strong id="kpiPending">0</strong></div>
+                            <span class="gn-db-kpi-icon"><i class="fas fa-clock"></i></span>
+                        </div>
+                        {% else %}
+                        <div class="gn-db-kpi">
+                            <div><small>Saved Favorites</small><strong id="kpiFavs">0</strong></div>
+                            <span class="gn-db-kpi-icon"><i class="fas fa-heart"></i></span>
+                        </div>
+                        <div class="gn-db-kpi">
+                            <div><small>Site Visits &amp; Inquiries</small><strong id="kpiInquiries">0</strong></div>
+                            <span class="gn-db-kpi-icon"><i class="far fa-calendar-check"></i></span>
+                        </div>
+                        {% endif %}
+                        <div class="gn-db-kpi">
+                            <div><small>{% if role == 'admin' %}Open Inquiries{% elif role == 'agent' %}Assigned Inquiries{% else %}Active Alerts{% endif %}</small><strong id="{% if role == 'user' %}kpiPending{% else %}kpiInquiries{% endif %}">0</strong></div>
+                            <span class="gn-db-kpi-icon"><i class="fas fa-bell"></i></span>
+                        </div>
+                    </div>
+
+                    <div class="gn-db-card">
+                        <div class="gn-db-card-head">
+                            <h2>Quick Actions</h2>
+                        </div>
+                        <div class="gn-db-actions">
+                            <button type="button" class="gn-db-btn" data-open-modal="modalAddProperty"><i class="fas fa-plus"></i> {% if role == 'user' %}Post a Property{% else %}Add Property{% endif %}</button>
+                            {% if role == 'admin' or role == 'agent' %}
+                            <button type="button" class="gn-db-btn gn-db-btn-outline" data-open-modal="modalAddCustomer"><i class="fas fa-user-plus"></i> Add Customer</button>
+                            {% endif %}
+                            {% if role == 'admin' %}
+                            <button type="button" class="gn-db-btn gn-db-btn-outline" data-open-modal="modalAddAgent"><i class="fas fa-user-tie"></i> Add Agent</button>
+                            {% endif %}
+                            <a href="{% url 'portfolio' %}" class="gn-db-btn gn-db-btn-outline"><i class="fas fa-search"></i> Browse Listings</a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PROPERTIES PANEL -->
+                <section class="gn-db-panel" id="panel-properties">
+                    <div class="gn-db-card">
+                        <div class="gn-db-card-head">
+                            <h2>{% if role == 'admin' %}All Properties{% elif role == 'agent' %}My Listings{% else %}My Properties{% endif %}</h2>
+                            <div class="gn-db-actions">
+                                <input type="search" id="searchProps" class="gn-db-search" placeholder="Search title, ID, location...">
+                                <button type="button" class="gn-db-btn" id="btnAddProperty" data-open-modal="modalAddProperty"><i class="fas fa-plus"></i> Add Property</button>
+                            </div>
+                        </div>
+                        <div class="gn-db-table-wrap">
+                            <table class="gn-db-table">
+                                <thead>
+                                    <tr>
+                                        <th>Property</th>
+                                        <th>Category</th>
+                                        <th>Price</th>
+                                        <th>Added By</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tblPropsBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                {% if role == 'admin' %}
+                <!-- AGENTS & PERMISSIONS PANEL (ADMIN ONLY) -->
+                <section class="gn-db-panel" id="panel-agents">
+                    <div class="gn-db-card">
+                        <div class="gn-db-card-head">
+                            <h2>Agents &amp; Permissions</h2>
+                            <div class="gn-db-actions">
+                                <button type="button" class="gn-db-btn" data-open-modal="modalAddAgent"><i class="fas fa-user-plus"></i> Add Agent</button>
+                            </div>
+                        </div>
+                        <div class="gn-db-table-wrap">
+                            <table class="gn-db-table">
+                                <thead>
+                                    <tr>
+                                        <th>Agent</th>
+                                        <th>Area</th>
+                                        <th>Permissions</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tblAgentsBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+                {% endif %}
+
+                {% if role == 'admin' or role == 'agent' %}
+                <!-- CUSTOMERS PANEL -->
+                <section class="gn-db-panel" id="panel-customers">
+                    <div class="gn-db-card">
+                        <div class="gn-db-card-head">
+                            <h2>{% if role == 'admin' %}All Customers{% else %}My Customers{% endif %}</h2>
+                            <div class="gn-db-actions">
+                                <input type="search" id="searchCustomers" class="gn-db-search" placeholder="Search name, phone, interest...">
+                                <button type="button" class="gn-db-btn" id="btnAddCustomer" data-open-modal="modalAddCustomer"><i class="fas fa-user-plus"></i> Add Customer</button>
+                            </div>
+                        </div>
+                        <div class="gn-db-table-wrap">
+                            <table class="gn-db-table">
+                                <thead>
+                                    <tr>
+                                        <th>Customer</th>
+                                        <th>Contact</th>
+                                        <th>Requirement</th>
+                                        <th>Budget</th>
+                                        <th>Added By</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tblCustomersBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+                {% endif %}
+
+                {% if role == 'user' %}
+                <!-- FAVORITES PANEL (USER ONLY — SYNCED WITH HOME & LISTINGS) -->
+                <section class="gn-db-panel" id="panel-favorites">
+                    <div class="gn-db-card">
+                        <div class="gn-db-card-head">
+                            <h2>My Favorite Properties</h2>
+                            <a href="{% url 'portfolio' %}" class="gn-db-btn gn-db-btn-outline">Explore More</a>
+                        </div>
+                        <div class="gn-db-fav-grid" id="dbFavGrid"></div>
+                    </div>
+                </section>
+                {% endif %}
+
+                <!-- INQUIRIES & VISITS PANEL -->
+                <section class="gn-db-panel" id="panel-inquiries">
+                    <div class="gn-db-card">
+                        <div class="gn-db-card-head">
+                            <h2>Inquiries &amp; Site Visits</h2>
+                        </div>
+                        <div class="gn-db-table-wrap">
+                            <table class="gn-db-table">
+                                <thead>
+                                    <tr>
+                                        <th>Property &amp; Type</th>
+                                        <th>Customer</th>
+                                        <th>Assigned Agent</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tblInquiriesBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                {% if role == 'admin' %}
+                <!-- DEALS & REVENUE PANEL (ADMIN) -->
+                <section class="gn-db-panel" id="panel-deals">
+                    <div class="gn-db-card">
+                        <div class="gn-db-card-head">
+                            <h2>Deals &amp; Commission</h2>
+                        </div>
+                        <div class="gn-db-table-wrap">
+                            <table class="gn-db-table">
+                                <thead>
+                                    <tr>
+                                        <th>Property</th>
+                                        <th>Buyer</th>
+                                        <th>Agent</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><strong>Maharajgunj Garden Villa</strong></td><td>Kiran Poudel</td><td>Ramesh Gurung</td><td>Rs. 4.10 Cr</td><td><span class="gn-status gn-status-completed">Closed</span></td></tr>
+                                    <tr><td><strong>Imadol 4BHK House</strong></td><td>Aarav Shrestha</td><td>Ramesh Gurung</td><td>Rs. 2.65 Cr</td><td><span class="gn-status gn-status-pending">Pending</span></td></tr>
+                                    <tr><td><strong>Suryabinayak Plot</strong></td><td>Niraj Adhikari</td><td>Sita Thapa</td><td>Rs. 62 Lakh</td><td><span class="gn-status gn-status-scheduled">Negotiation</span></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+                {% endif %}
+
+                {% if role == 'user' %}
+                <!-- SAVED SEARCHES PANEL (USER) -->
+                <section class="gn-db-panel" id="panel-saved">
+                    <div class="gn-db-card">
+                        <div class="gn-db-card-head">
+                            <h2>Saved Searches</h2>
+                            <a href="{% url 'portfolio' %}" class="gn-db-btn gn-db-btn-outline">New Search</a>
+                        </div>
+                        <div class="gn-db-table-wrap">
+                            <table class="gn-db-table">
+                                <thead>
+                                    <tr><th>Filter</th><th>Action</th></tr>
+                                </thead>
+                                <tbody id="tblSavedSearchesBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+                {% endif %}
+
+                <!-- PROFILE & DEMO CREDENTIALS PANEL -->
+                <section class="gn-db-panel" id="panel-profile">
+                    <div class="gn-db-card">
+                        <div class="gn-db-card-head">
+                            <h2>Demo Login Credentials</h2>
+                        </div>
+                        <div class="gn-db-table-wrap">
+                            <table class="gn-db-table">
+                                <thead>
+                                    <tr>
+                                        <th>Role</th>
+                                        <th>Mobile Number</th>
+                                        <th>Password</th>
+                                        <th>Dashboard URL</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Admin</strong> (Full Access)</td>
+                                        <td><code>9800000001</code></td>
+                                        <td><code>admin123</code></td>
+                                        <td><a href="{% url 'admin_dashboard' %}">/admin-dashboard/</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Agent</strong> (Scoped Permissions)</td>
+                                        <td><code>9800000002</code></td>
+                                        <td><code>agent123</code></td>
+                                        <td><a href="{% url 'agent_dashboard' %}">/agent-dashboard/</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Customer / User</strong></td>
+                                        <td><code>9800000003</code></td>
+                                        <td><code>user123</code></td>
+                                        <td><a href="{% url 'user_dashboard' %}">/user-dashboard/</a></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- MODAL: ADD PROPERTY (Uses constants.py single source of truth!) -->
+    <div class="gn-db-modal-backdrop is-hidden" id="modalAddProperty">
+        <div class="gn-db-modal" role="dialog" aria-modal="true" aria-label="Add Property">
+            <div class="gn-db-modal-head">
+                <h3>{% if role == 'user' %}Post a Property{% else %}Add New Property{% endif %}</h3>
+                <button type="button" data-close-modal="modalAddProperty" aria-label="Close">&times;</button>
+            </div>
+            <form id="formAddProperty">
+                <div class="gn-db-modal-body">
+                    <div class="gn-db-form-grid">
+                        <div class="gn-db-field full">
+                            <label for="propTitle">Property Title *</label>
+                            <input type="text" id="propTitle" placeholder="e.g. Budhanilkantha Modern 4BHK House" required>
+                        </div>
+                        <div class="gn-db-field">
+                            <label for="propIntent">Listing For *</label>
+                            <select id="propIntent">
+                                {% for val, label in LISTING_INTENTS %}
+                                <option value="{{ val }}">{{ label }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="gn-db-field">
+                            <label for="propMainCat">Property Category *</label>
+                            <select id="propMainCat">
+                                {% for cat in PROPERTY_CATEGORIES %}
+                                <option value="{{ cat.key }}">{{ cat.label }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="gn-db-field">
+                            <label for="propSubType">Property Type *</label>
+                            <select id="propSubType"></select>
+                        </div>
+                        <div class="gn-db-field">
+                            <label for="propPrice">Price *</label>
+                            <input type="text" id="propPrice" placeholder="e.g. Rs. 2.85 Cr" required>
+                        </div>
+                        <div class="gn-db-field">
+                            <label for="propLocation">Location *</label>
+                            <input type="text" id="propLocation" placeholder="e.g. Bhaisepati, Lalitpur" required>
+                        </div>
+                        <div class="gn-db-field">
+                            <label for="propArea">Area Size</label>
+                            <input type="text" id="propArea" placeholder="e.g. 5 Aana / 2,200 Sq.Ft.">
+                        </div>
+                        <div class="gn-db-field">
+                            <label for="propFacing">Facing</label>
+                            <select id="propFacing">
+                                {% for val, label in PROPERTY_FACINGS %}
+                                <option value="{{ val }}">{{ label }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="gn-db-field">
+                            <label for="propFurnishing">Furnishing</label>
+                            <select id="propFurnishing">
+                                {% for val, label in FURNISHING_OPTIONS %}
+                                <option value="{{ val }}">{{ label }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="gn-db-modal-foot">
+                    <button type="button" class="gn-db-btn gn-db-btn-outline" data-close-modal="modalAddProperty">Cancel</button>
+                    <button type="submit" class="gn-db-btn">Save Property</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    {% if role == 'admin' or role == 'agent' %}
+    <!-- MODAL: ADD CUSTOMER -->
+    <div class="gn-db-modal-backdrop is-hidden" id="modalAddCustomer">
+        <div class="gn-db-modal" role="dialog" aria-modal="true" aria-label="Add Customer">
+            <div class="gn-db-modal-head">
+                <h3>Add New Customer</h3>
+                <button type="button" data-close-modal="modalAddCustomer" aria-label="Close">&times;</button>
+            </div>
+            <form id="formAddCustomer">
+                <div class="gn-db-modal-body">
+                    <div class="gn-db-form-grid">
+                        <div class="gn-db-field">
+                            <label for="custName">Full Name *</label>
+                            <input type="text" id="custName" placeholder="e.g. Suman Adhikari" required>
+                        </div>
+                        <div class="gn-db-field">
+                            <label for="custPhone">Mobile Number *</label>
+                            <input type="tel" id="custPhone" placeholder="98XXXXXXXX" required>
+                        </div>
+                        <div class="gn-db-field">
+                            <label for="custEmail">Email (Optional)</label>
+                            <input type="email" id="custEmail" placeholder="customer@example.com">
+                        </div>
+                        <div class="gn-db-field">
+                            <label for="custBudget">Budget</label>
+                            <input type="text" id="custBudget" placeholder="e.g. Rs. 1.5 - 3 Cr">
+                        </div>
+                        <div class="gn-db-field full">
+                            <label for="custInterest">Requirement / Interest</label>
+                            <input type="text" id="custInterest" placeholder="e.g. Buy 3BHK House in Lalitpur">
+                        </div>
+                    </div>
+                </div>
+                <div class="gn-db-modal-foot">
+                    <button type="button" class="gn-db-btn gn-db-btn-outline" data-close-modal="modalAddCustomer">Cancel</button>
+                    <button type="submit" class="gn-db-btn">Add Customer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    {% endif %}
+
+    {% if role == 'admin' %}
+    <!-- MODAL: ADD AGENT -->
+    <div class="gn-db-modal-backdrop is-hidden" id="modalAddAgent">
+        <div class="gn-db-modal" role="dialog" aria-modal="true" aria-label="Add Agent">
+            <div class="gn-db-modal-head">
+                <h3>Add New Agent</h3>
+                <button type="button" data-close-modal="modalAddAgent" aria-label="Close">&times;</button>
+            </div>
+            <form id="formAddAgent">
+                <div class="gn-db-modal-body">
+                    <div class="gn-db-form-grid">
+                        <div class="gn-db-field">
+                            <label for="agName">Agent Name *</label>
+                            <input type="text" id="agName" placeholder="e.g. Kiran Tamang" required>
+                        </div>
+                        <div class="gn-db-field">
+                            <label for="agPhone">Mobile Number *</label>
+                            <input type="tel" id="agPhone" placeholder="98XXXXXXXX" required>
+                        </div>
+                        <div class="gn-db-field">
+                            <label for="agEmail">Email</label>
+                            <input type="email" id="agEmail" placeholder="agent@gharniwas.com.np">
+                        </div>
+                        <div class="gn-db-field">
+                            <label for="agArea">Assigned Area</label>
+                            <input type="text" id="agArea" placeholder="e.g. Kathmandu East">
+                        </div>
+                        <div class="gn-db-field full">
+                            <label>Permissions</label>
+                            <div class="gn-perm-grid">
+                                <label class="gn-perm-toggle"><input type="checkbox" id="agPermCust" checked> Add Customer</label>
+                                <label class="gn-perm-toggle"><input type="checkbox" id="agPermProp" checked> List Property</label>
+                                <label class="gn-perm-toggle"><input type="checkbox" id="agPermApprove"> Approve Listings</label>
+                                <label class="gn-perm-toggle"><input type="checkbox" id="agPermInq" checked> Manage Inquiries</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="gn-db-modal-foot">
+                    <button type="button" class="gn-db-btn gn-db-btn-outline" data-close-modal="modalAddAgent">Cancel</button>
+                    <button type="submit" class="gn-db-btn">Add Agent</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    {% endif %}
+
+    <script src="{% static 'js/dashboard.js' %}?v=2"></script>
+</body>
+</html>

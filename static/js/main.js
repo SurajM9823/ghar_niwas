@@ -2819,6 +2819,8 @@
                 $('#gnUserMenuWrap, #gnMobUserMenuWrap').removeClass('d-none');
                 $('#gnUdName, #gnMobUdName').text(user.name || 'Ghar Niwas User');
                 $('#gnUdPhone, #gnMobUdPhone').text(user.phone || user.email || '');
+                var dashUrl = user.role === 'admin' ? '/admin-dashboard/' : (user.role === 'agent' ? '/agent-dashboard/' : '/user-dashboard/');
+                $('.gn-ud-dash-link').attr('href', dashUrl);
             } else {
                 $('#gnNavLoginBtn, #gnMobLoginBtn').removeClass('d-none');
                 $('#gnUserMenuWrap, #gnMobUserMenuWrap').addClass('d-none');

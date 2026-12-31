@@ -8,6 +8,13 @@ from django.utils.html import escape
 from .forms import InquiryForm
 from .page_data import EXTRA_LISTINGS, PAGES
 
+DASHBOARD_META = {
+    'admin': ('Admin Dashboard', 'Manage all properties, agents, permissions, customers, and inquiries on Ghar Niwas.'),
+    'agent': ('Agent Dashboard', 'Manage your assigned customers, property listings, inquiries, and site visits.'),
+    'user': ('User Dashboard', 'View your favorite properties, posted listings, inquiries, and profile settings.'),
+}
+
+
 @require_http_methods(['GET', 'HEAD', 'POST'])
 def page(request, name='index'):
     if request.method == 'POST' and name != 'contact':
@@ -26,9 +33,27 @@ def page(request, name='index'):
         ctx['sidebar_listings'] = EXTRA_LISTINGS[:8]
     return render(request, f'website/{name}.html', ctx)
 
+
+@require_safe
+def dashboard(request, role='user'):
+    if role not in DASHBOARD_META:
+        return redirect('login')
+    title, description = DASHBOARD_META[role]
+    ctx = {
+        'page_name': f'{role}_dashboard',
+        'role': role,
+        'page_title': title,
+        'page_description': description,
+        'canonical_url': settings.SITE_URL + reverse(f'{role}_dashboard'),
+        'extra_listings': EXTRA_LISTINGS,
+    }
+    return render(request, 'website/dashboard.html', ctx)
+
+
 @require_safe
 def robots(request):
     return HttpResponse(f'User-agent: *\nDisallow: /admin/\nSitemap: {settings.SITE_URL}/sitemap.xml\n', content_type='text/plain')
+
 
 @require_safe
 def sitemap(request):

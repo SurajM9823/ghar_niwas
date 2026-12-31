@@ -35,7 +35,7 @@
         <!-- Template Stylesheet -->
         <script id="gnCategoriesData" type="application/json">{{ PROPERTY_CATEGORIES_JSON|safe }}</script>
         <script id="gnAmenitiesData" type="application/json">{{ AMENITY_GROUPS_JSON|safe }}</script>
-        <link href="{% static 'css/style.css' %}?v=120" rel="stylesheet">
+        <link href="{% static 'css/style.css' %}?v=121" rel="stylesheet">
         {% if page_name == 'index' %}
         <link rel="preload" as="video" href="{% static 'img/carsoul.mp4' %}" type="video/mp4">
         {% endif %}
@@ -250,6 +250,9 @@
                                         <strong id="gnMobUdName">User</strong>
                                         <small id="gnMobUdPhone"></small>
                                     </div>
+                                    <a href="{% url 'user_dashboard' %}" class="gn-ud-item gn-ud-dash-link" role="menuitem">
+                                        <i class="fas fa-th-large"></i><span>Dashboard</span>
+                                    </a>
                                     <button type="button" class="gn-ud-item" id="gnMobOpenFavsBtn" role="menuitem">
                                         <i class="fas fa-heart"></i><span>My Favorites</span><span class="gn-ud-badge" id="gnMobFavCountBadge">0</span>
                                     </button>
@@ -365,6 +368,9 @@
                                             <strong id="gnUdName">User</strong>
                                             <small id="gnUdPhone"></small>
                                         </div>
+                                        <a href="{% url 'user_dashboard' %}" class="gn-ud-item gn-ud-dash-link" role="menuitem">
+                                            <i class="fas fa-th-large"></i><span>Dashboard</span>
+                                        </a>
                                         <button type="button" class="gn-ud-item" id="gnOpenFavsBtn" role="menuitem">
                                             <i class="fas fa-heart"></i><span>My Favorites</span><span class="gn-ud-badge" id="gnFavCountBadge">0</span>
                                         </button>
@@ -620,6 +626,6 @@
             </div>
         </div>
 
-        <script src="{% static 'js/main.js' %}?v=115"></script>
+        <script src="{% static 'js/main.js' %}?v=116"></script>
     </body>
 </html>

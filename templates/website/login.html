@@ -135,10 +135,19 @@
             <button type="button" id="authLogoutBtn" class="gn-auth-outline" style="margin-top:8px;">Logout</button>
         </div>
 
-        <!-- Simple subtle Panel Login link for Admin & Agent -->
+        <!-- Simple subtle Panel Login + One-Click Demo Role Access -->
         <div class="gn-auth-panel-foot">
-            <span>Admin or Agent?</span>
-            <a href="/admin/">Panel Login</a>
+            <div style="margin-bottom:8px;">
+                <span>Admin or Agent?</span>
+                <a href="{% url 'admin_dashboard' %}">Admin Panel</a>
+                <span style="margin:0 4px;color:#ccc;">·</span>
+                <a href="{% url 'agent_dashboard' %}">Agent Panel</a>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="gn-demo-role-btn" data-demo-role="admin">Admin Demo</button>
+                <button type="button" class="gn-demo-role-btn" data-demo-role="agent">Agent Demo</button>
+                <button type="button" class="gn-demo-role-btn" data-demo-role="user">User Demo</button>
+            </div>
         </div>
         </div>
     </div>
@@ -164,8 +173,21 @@
     var $signedIn = document.getElementById('authSignedIn');
     var tabs = document.querySelectorAll('.gn-auth-tab');
 
+    var DEMO_ACCOUNTS = [
+        { name: 'Ghar Niwas Admin', phone: '9800000001', email: 'admin@gharniwas.com.np', password: 'admin123', role: 'admin', dashboard: '/admin-dashboard/' },
+        { name: 'Ramesh Gurung', phone: '9800000002', email: 'ramesh@gharniwas.com.np', password: 'agent123', role: 'agent', dashboard: '/agent-dashboard/' },
+        { name: 'Aarav Shrestha', phone: '9800000003', email: 'aarav@example.com', password: 'user123', role: 'user', dashboard: '/user-dashboard/' }
+    ];
     function getUsers() {
-        try { return JSON.parse(localStorage.getItem(USERS_KEY) || '[]'); } catch (e) { return []; }
+        try {
+            var stored = JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
+            DEMO_ACCOUNTS.forEach(function (d) {
+                if (!stored.some(function (u) { return normPhone(u.phone) === normPhone(d.phone); })) {
+                    stored.push(d);
+                }
+            });
+            return stored;
+        } catch (e) { return DEMO_ACCOUNTS.slice(); }
     }
     function saveUsers(list) {
         try { localStorage.setItem(USERS_KEY, JSON.stringify(list)); } catch (e) {}
@@ -257,6 +279,9 @@
             window.location.href = nextUrl;
             return;
         }
+        if (user && user.role === 'admin') { window.location.href = '/admin-dashboard/'; return; }
+        if (user && user.role === 'agent') { window.location.href = '/agent-dashboard/'; return; }
+        if (user && user.role === 'user') { window.location.href = '/user-dashboard/'; return; }
         clearNotice();
         hideOtpBanner();
         $loginForm.classList.add('d-none');
@@ -435,6 +460,14 @@
 
     document.getElementById('authOtpBackBtn').addEventListener('click', function () {
         switchTab(otpState.purpose === 'signup' ? 'signup' : 'login');
+    });
+
+    document.querySelectorAll('.gn-demo-role-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var role = btn.getAttribute('data-demo-role');
+            var acct = DEMO_ACCOUNTS.find(function (a) { return a.role === role; });
+            if (acct) showSignedIn(acct);
+        });
     });
 
     document.getElementById('authLogoutBtn').addEventListener('click', function () {
