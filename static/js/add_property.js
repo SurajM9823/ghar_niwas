@@ -164,6 +164,14 @@
         row.querySelector('.ap-lm-open-map').href = directUrl || ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent([name, location].filter(Boolean).join(', ')));
     }
 
+    function updateWaterSupplyLabel() {
+        var checked = Array.prototype.map.call(document.querySelectorAll('input[name="water_supply"]:checked'), function (input) {
+            return input.parentElement.querySelector('span').textContent.trim();
+        });
+        document.getElementById('apWaterSummary').textContent = checked.length ? checked.join(', ') : 'Choose one or more';
+        document.getElementById('sumWaterSupply').textContent = checked.length ? checked.length + ' selected' : 'None';
+    }
+
     function renderPhotos() {
         previewHost.innerHTML = photos.map(function (src, index) {
             return '<div class="ap-prev-item" draggable="true" data-photo-index="' + index + '"><img src="' + esc(src) + '" alt="Property photo ' + (index + 1) + '"><button type="button" data-rm-photo="' + index + '" aria-label="Remove photo">&times;</button></div>';
@@ -250,7 +258,7 @@
             var input = document.querySelector('input[name="water_supply"][value="' + value + '"]');
             if (input) {
                 input.checked = true;
-                input.closest('.ap-chk-chip').classList.add('is-on');
+                input.closest('.ap-water-option').classList.add('is-selected');
             }
         });
         (property.commutes || []).forEach(function (value) {
@@ -264,6 +272,7 @@
         (property.landmarks || []).forEach(addLandmarkRow);
         photos = property.photos || (property.img ? [property.img] : []);
         document.getElementById('apBadge').value = property.badge || '';
+        updateWaterSupplyLabel();
         renderAmenities('');
         renderPhotos();
     }
@@ -285,6 +294,7 @@
         document.getElementById('apAmenCount').textContent = Object.keys(selectedAmenities).length;
         document.getElementById('sumAmen').textContent = Object.keys(selectedAmenities).length;
         document.getElementById('sumPhotos').textContent = photos.length;
+        updateWaterSupplyLabel();
         document.getElementById('sumImage').src = photos[0] || '/static/img/service-1.jpg';
         landmarkList.querySelectorAll('.ap-lm-row').forEach(updateLandmarkMapLink);
         updateMap();
@@ -294,6 +304,20 @@
     district.addEventListener('change', function () { filterPalikas(); updateSummary(); });
     palika.addEventListener('change', function () { filterPalikas(); updateSummary(); });
     document.getElementById('apAmenSearch').addEventListener('input', function () { renderAmenities(this.value); });
+    var waterToggle = document.getElementById('apWaterToggle');
+    var waterMenu = document.getElementById('apWaterMenu');
+    waterToggle.addEventListener('click', function () {
+        var isExpanded = waterToggle.getAttribute('aria-expanded') === 'true';
+        waterToggle.setAttribute('aria-expanded', String(!isExpanded));
+        waterMenu.hidden = isExpanded;
+    });
+    waterMenu.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+            waterMenu.hidden = true;
+            waterToggle.setAttribute('aria-expanded', 'false');
+            waterToggle.focus();
+        }
+    });
     document.addEventListener('change', function (event) {
         var target = event.target;
         if (target.matches('[data-amen]')) {
@@ -301,8 +325,12 @@
             else delete selectedAmenities[target.dataset.amen];
             target.closest('.ap-chk-chip').classList.toggle('is-on', target.checked);
             updateSummary();
-        } else if (target.matches('input[name="commute"], input[name="water_supply"]')) {
+        } else if (target.matches('input[name="commute"]')) {
             target.closest('.ap-chk-chip').classList.toggle('is-on', target.checked);
+        } else if (target.matches('input[name="water_supply"]')) {
+            target.closest('.ap-water-option').classList.toggle('is-selected', target.checked);
+            updateWaterSupplyLabel();
+            updateSummary();
         } else if (target.matches('.ap-lm-photo-input')) {
             var row = target.closest('.ap-lm-row');
             if (target.files && target.files[0]) {
@@ -321,6 +349,12 @@
         } else if (target.id === 'apCameraInput' || target.id === 'apPhotosInput') {
             addPhotoFiles(target.files);
             target.value = '';
+        }
+    });
+    document.addEventListener('click', function (event) {
+        if (!event.target.closest('#apWaterSelect')) {
+            waterMenu.hidden = true;
+            waterToggle.setAttribute('aria-expanded', 'false');
         }
     });
 
@@ -399,7 +433,7 @@
         }
     });
     document.addEventListener('change', function (event) {
-        if (event.target.matches('input[name="water_supply"], input[name="commute"]')) updateSummary();
+        if (event.target.matches('input[name="commute"]')) updateSummary();
     });
 
     if (propertyId) {

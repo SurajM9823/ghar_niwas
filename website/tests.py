@@ -52,6 +52,8 @@ class WebsiteTests(TestCase):
         create_response = self.client.get(reverse('add_property'))
         self.assertEqual(create_response.status_code, 200)
         self.assertContains(create_response, 'name="water_supply"')
+        self.assertContains(create_response, 'id="apWaterToggle"')
+        self.assertContains(create_response, 'id="apWaterMenu"')
         self.assertContains(create_response, 'id="apPalika"')
         self.assertContains(create_response, 'id="apUseLocation"')
         self.assertContains(create_response, 'id="apUploadBox"')
@@ -62,6 +64,13 @@ class WebsiteTests(TestCase):
         self.assertEqual(edit_response.status_code, 200)
         self.assertContains(edit_response, 'data-property-id="GN-1234"')
         self.assertContains(edit_response, 'Edit Property')
+
+    def test_dashboard_property_table_controls(self):
+        response = self.client.get(reverse('user_dashboard'))
+        self.assertContains(response, 'gn-db-listing-stats')
+        self.assertContains(response, 'propPageNumber')
+        self.assertContains(response, 'filterPropCategory')
+        self.assertContains(response, 'tblPropsBody')
 
     def test_unknown_page_and_wrong_method(self):
         self.assertEqual(self.client.get('/unknown/').status_code, 404)

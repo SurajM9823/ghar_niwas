@@ -9,7 +9,7 @@
     <link href="{% static 'img/ghar_niwas_logo.png' %}" rel="icon">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
-    <link href="{% static 'css/dashboard.css' %}?v=3" rel="stylesheet">
+    <link href="{% static 'css/dashboard.css' %}?v=4" rel="stylesheet">
     <style>
         .ap-topbar { height: 50px; background: #030f27; color: #ffffff; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 40; }
         .ap-top-left { display: flex; align-items: center; gap: 12px; }
@@ -43,6 +43,15 @@
         .ap-lm-extra { grid-column: 2 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
         .ap-map-preview { width: 100%; height: 190px; border: 0; border-radius: 6px; background: #f1f5f9; }
         .ap-map-actions { display: flex; flex-wrap: wrap; gap: 7px; margin: 8px 0; }
+        .ap-water-select { position: relative; }
+        .ap-water-toggle { width: 100%; height: 34px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 9px; border: 1px solid rgba(3, 15, 39, 0.18); border-radius: 5px; background: #fff; color: #030f27; font: inherit; font-size: 12px; text-align: left; cursor: pointer; }
+        .ap-water-toggle span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .ap-water-menu { position: absolute; top: calc(100% + 3px); left: 0; right: 0; z-index: 20; max-height: 220px; overflow-y: auto; padding: 4px 0; border: 1px solid rgba(3, 15, 39, 0.16); border-radius: 5px; background: #fff; box-shadow: 0 8px 18px rgba(3, 15, 39, 0.12); }
+        .ap-water-option { min-height: 32px; display: flex; align-items: center; gap: 8px; padding: 5px 10px; color: #334155; font-size: 12px; font-weight: 500; cursor: pointer; }
+        .ap-water-option:hover, .ap-water-option.is-selected { background: #f8fafc; color: #030f27; }
+        .ap-water-option input { width: auto; height: auto; margin: 0; padding: 0; border: 0; box-shadow: none; accent-color: #030f27; }
+        .ap-water-option .fa-check-circle { display: none; margin-left: auto; color: #16803c; }
+        .ap-water-option.is-selected .fa-check-circle { display: inline-block; }
         .ap-amen-scroll { max-height: 340px; overflow-y: auto; padding-right: 4px; }
         .ap-live-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 6px; margin-bottom: 8px; background: #f1f5f9; }
         .ap-live-card h3 { margin: 0 0 4px; font-size: 13px; }
@@ -227,12 +236,17 @@
                                     {% endfor %}
                                 </select>
                             </div>
-                            <div class="gn-db-field ap-field" style="grid-column:1/-1;">
-                                <label>Water Supply (choose all that apply)</label>
-                                <div class="ap-chip-row">
+                            <div class="gn-db-field ap-field">
+                                <label for="apWaterToggle">Water Supply</label>
+                                <div class="ap-water-select" id="apWaterSelect">
+                                    <button type="button" class="ap-water-toggle" id="apWaterToggle" aria-haspopup="true" aria-expanded="false" aria-controls="apWaterMenu">
+                                        <span id="apWaterSummary">Choose one or more</span><i class="fas fa-chevron-down" aria-hidden="true"></i>
+                                    </button>
+                                    <div class="ap-water-menu" id="apWaterMenu" role="group" aria-label="Water supply options" hidden>
                                     {% for val, label in WATER_SUPPLY_OPTIONS %}
-                                    <label class="ap-chk-chip"><input type="checkbox" name="water_supply" value="{{ val }}"> {{ label }}</label>
+                                    <label class="ap-water-option"><input type="checkbox" name="water_supply" value="{{ val }}"><span>{{ label }}</span><i class="fas fa-check-circle" aria-hidden="true"></i></label>
                                     {% endfor %}
+                                    </div>
                                 </div>
                             </div>
                             <div class="gn-db-field ap-field">
@@ -405,6 +419,7 @@
                         <div class="ap-sum-row"><span>Price</span><strong id="sumPrice">-</strong></div>
                         <div class="ap-sum-row"><span>Location</span><strong id="sumLoc">-</strong></div>
                         <div class="ap-sum-row"><span>Amenities</span><strong id="sumAmen">0</strong></div>
+                        <div class="ap-sum-row"><span>Water supply</span><strong id="sumWaterSupply">None</strong></div>
                         <div class="ap-sum-row"><span>Photos</span><strong id="sumPhotos">0</strong></div>
                         <div class="ap-map-actions">
                             <button type="submit" name="listingAction" value="draft" formnovalidate class="gn-db-btn gn-db-btn-outline" style="flex:1;justify-content:center;">Save draft</button>
@@ -422,6 +437,6 @@
         </div>
     </form>
 
-    <script src="{% static 'js/add_property.js' %}?v=2"></script>
+    <script src="{% static 'js/add_property.js' %}?v=3"></script>
 </body>
 </html>

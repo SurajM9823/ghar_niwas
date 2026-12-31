@@ -199,6 +199,10 @@
         setTxt('navCountCustomers', visibleCustomers.length);
         setTxt('navCountInquiries', visibleInq.length);
         setTxt('navCountFavs', favs.length);
+        setTxt('propCountTotal', visibleProps.length);
+        setTxt('propCountDraft', visibleProps.filter(function (p) { return p.status === 'draft'; }).length);
+        setTxt('propCountPending', visibleProps.filter(function (p) { return p.status === 'pending'; }).length);
+        setTxt('propCountPublished', visibleProps.filter(function (p) { return p.status === 'approved'; }).length);
 
         var propFilter = (document.getElementById('searchProps') ? document.getElementById('searchProps').value : '').toLowerCase();
         var propCategory = document.getElementById('filterPropCategory') ? document.getElementById('filterPropCategory').value : '';
@@ -222,7 +226,7 @@
                 pageNumber.value = propertyPage;
             }
             if (pageTotal) pageTotal.textContent = 'of ' + pageCount;
-            if (resultsCount) resultsCount.textContent = filteredProps.length ? (pageStart + 1) + '–' + Math.min(pageStart + pageSize, filteredProps.length) + ' of ' + filteredProps.length : '0 properties';
+            if (resultsCount) resultsCount.textContent = filteredProps.length ? 'Showing ' + (pageStart + 1) + '–' + Math.min(pageStart + pageSize, filteredProps.length) + ' of ' + filteredProps.length + ' properties' : 'Showing 0 properties';
             var previousPage = document.getElementById('propPrevPage');
             var nextPage = document.getElementById('propNextPage');
             if (previousPage) previousPage.disabled = propertyPage <= 1;

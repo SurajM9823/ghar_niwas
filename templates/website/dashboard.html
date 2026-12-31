@@ -9,7 +9,7 @@
     <link href="{% static 'img/ghar_niwas_logo.png' %}" rel="icon">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
-    <link href="{% static 'css/dashboard.css' %}?v=3" rel="stylesheet">
+    <link href="{% static 'css/dashboard.css' %}?v=4" rel="stylesheet">
     <script id="gnCategoriesData" type="application/json">{{ PROPERTY_CATEGORIES_JSON|safe }}</script>
 </head>
 <body data-role="{{ role }}">
@@ -190,21 +190,13 @@
                                 <a href="{% url 'add_property' %}?role={{ role }}" class="gn-db-btn" id="btnAddProperty"><i class="fas fa-plus"></i> Add Property</a>
                             </div>
                         </div>
-                        <div class="gn-db-listing-pages" aria-label="Property listing pagination">
-                            <span id="propResultsCount" aria-live="polite"></span>
-                            <button type="button" class="gn-db-btn gn-db-btn-outline gn-db-btn-sm" id="propPrevPage">Previous</button>
-                            <label for="propPageNumber">Page</label>
-                            <input type="number" id="propPageNumber" min="1" value="1" aria-label="Page number">
-                            <span id="propPageTotal">of 1</span>
-                            <button type="button" class="gn-db-btn gn-db-btn-outline gn-db-btn-sm" id="propGoPage">Go</button>
-                            <button type="button" class="gn-db-btn gn-db-btn-outline gn-db-btn-sm" id="propNextPage">Next</button>
-                            <label for="propPageSize">Rows</label>
-                            <select id="propPageSize" class="gn-db-search" aria-label="Rows per page">
-                                <option value="10">10</option>
-                                <option value="25">25</option>
-                                <option value="50">50</option>
-                            </select>
+                        <div class="gn-db-listing-stats" aria-label="Listing totals">
+                            <span><small>Total listings</small><strong id="propCountTotal">0</strong></span>
+                            <span><small>Drafts</small><strong id="propCountDraft">0</strong></span>
+                            <span><small>Pending</small><strong id="propCountPending">0</strong></span>
+                            <span><small>Published</small><strong id="propCountPublished">0</strong></span>
                         </div>
+                        <div class="gn-db-listing-results" id="propResultsCount" aria-live="polite"></div>
                         <div class="gn-db-table-wrap">
                             <table class="gn-db-table">
                                 <thead>
@@ -219,6 +211,20 @@
                                 </thead>
                                 <tbody id="tblPropsBody"></tbody>
                             </table>
+                        </div>
+                        <div class="gn-db-listing-pages" aria-label="Property listing pagination">
+                            <button type="button" class="gn-db-btn gn-db-btn-outline gn-db-btn-sm" id="propPrevPage">Previous</button>
+                            <label for="propPageNumber">Page</label>
+                            <input type="number" id="propPageNumber" min="1" value="1" aria-label="Page number">
+                            <span id="propPageTotal">of 1</span>
+                            <button type="button" class="gn-db-btn gn-db-btn-outline gn-db-btn-sm" id="propGoPage">Go</button>
+                            <button type="button" class="gn-db-btn gn-db-btn-outline gn-db-btn-sm" id="propNextPage">Next</button>
+                            <label for="propPageSize">Rows</label>
+                            <select id="propPageSize" class="gn-db-search" aria-label="Rows per page">
+                                <option value="10">10</option>
+                                <option value="25">25</option>
+                                <option value="50">50</option>
+                            </select>
                         </div>
                     </div>
                 </section>
@@ -569,6 +575,6 @@
     </div>
     {% endif %}
 
-    <script src="{% static 'js/dashboard.js' %}?v=2"></script>
+    <script src="{% static 'js/dashboard.js' %}?v=3"></script>
 </body>
 </html>
