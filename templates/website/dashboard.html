@@ -153,7 +153,7 @@
                             <h2>Quick Actions</h2>
                         </div>
                         <div class="gn-db-actions">
-                            <button type="button" class="gn-db-btn" data-open-modal="modalAddProperty"><i class="fas fa-plus"></i> {% if role == 'user' %}Post a Property{% else %}Add Property{% endif %}</button>
+                            <a href="{% url 'add_property' %}?role={{ role }}" class="gn-db-btn"><i class="fas fa-plus"></i> {% if role == 'user' %}Post a Property{% else %}Add Property{% endif %}</a>
                             {% if role == 'admin' or role == 'agent' %}
                             <button type="button" class="gn-db-btn gn-db-btn-outline" data-open-modal="modalAddCustomer"><i class="fas fa-user-plus"></i> Add Customer</button>
                             {% endif %}
@@ -172,7 +172,7 @@
                             <h2>{% if role == 'admin' %}All Properties{% elif role == 'agent' %}My Listings{% else %}My Properties{% endif %}</h2>
                             <div class="gn-db-actions">
                                 <input type="search" id="searchProps" class="gn-db-search" placeholder="Search title, ID, location...">
-                                <button type="button" class="gn-db-btn" id="btnAddProperty" data-open-modal="modalAddProperty"><i class="fas fa-plus"></i> Add Property</button>
+                                <a href="{% url 'add_property' %}?role={{ role }}" class="gn-db-btn" id="btnAddProperty"><i class="fas fa-plus"></i> Add Property</a>
                             </div>
                         </div>
                         <div class="gn-db-table-wrap">

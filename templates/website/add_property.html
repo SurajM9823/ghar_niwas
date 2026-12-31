@@ -1,0 +1,376 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#030f27">
+    <title>Add Property | Ghar Niwas</title>
+    <link href="{% static 'img/ghar_niwas_logo.png' %}" rel="icon">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <link href="{% static 'css/dashboard.css' %}?v=3" rel="stylesheet">
+    <style>
+        .ap-topbar { height: 50px; background: #030f27; color: #ffffff; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 40; }
+        .ap-top-left { display: flex; align-items: center; gap: 12px; }
+        .ap-back { color: #fdbe33; text-decoration: none; font-size: 12.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+        .ap-back:hover { color: #ffffff; }
+        .ap-topbar h1 { margin: 0; font-size: 15px; font-weight: 700; color: #ffffff; }
+        .ap-wrap { max-width: 1120px; margin: 0 auto; padding: 16px 14px 80px; }
+        .ap-grid { display: grid; grid-template-columns: 1fr 270px; gap: 14px; align-items: start; }
+        .ap-sec { background: #ffffff; border: 1px solid rgba(3, 15, 39, 0.09); border-radius: 8px; padding: 14px 16px; margin-bottom: 12px; }
+        .ap-sec-title { margin: 0 0 12px; padding-bottom: 7px; border-bottom: 1px solid rgba(3, 15, 39, 0.08); font-size: 13px; font-weight: 700; color: #030f27; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .ap-sec-title span i { color: #c78a09; margin-right: 6px; }
+        .ap-f3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+        .ap-f2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        .ap-f4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+        .ap-hint { font-size: 11px; font-weight: 600; color: #c78a09; margin-top: 2px; min-height: 0; }
+        .ap-chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+        .ap-chk-chip { display: inline-flex; align-items: center; gap: 5px; padding: 5px 9px; border: 1px solid rgba(3, 15, 39, 0.14); border-radius: 5px; background: #f8fafc; font-size: 11.5px; font-weight: 500; cursor: pointer; user-select: none; }
+        .ap-chk-chip input { accent-color: #030f27; margin: 0; }
+        .ap-chk-chip.is-on { border-color: #c78a09; background: rgba(253, 190, 51, 0.12); font-weight: 600; }
+        .ap-amen-group { border: 1px solid rgba(3, 15, 39, 0.09); border-radius: 6px; margin-bottom: 8px; overflow: hidden; }
+        .ap-amen-group summary { padding: 8px 11px; background: #f8fafc; font-size: 12px; font-weight: 700; cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; }
+        .ap-amen-group summary::-webkit-details-marker { display: none; }
+        .ap-amen-group .ap-chip-row { padding: 10px 11px; }
+        .ap-upload-box { border: 1.5px dashed rgba(3, 15, 39, 0.25); border-radius: 7px; padding: 18px; text-align: center; cursor: pointer; background: #f8fafc; }
+        .ap-upload-box:hover { border-color: #c78a09; background: #fffdf5; }
+        .ap-previews { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+        .ap-prev-item { position: relative; width: 88px; height: 66px; border-radius: 5px; overflow: hidden; border: 1px solid rgba(3, 15, 39, 0.12); }
+        .ap-prev-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .ap-prev-item button { position: absolute; top: 2px; right: 2px; width: 18px; height: 18px; border: none; border-radius: 50%; background: rgba(3, 15, 39, 0.8); color: #fff; font-size: 12px; line-height: 1; cursor: pointer; }
+        .ap-lm-row { display: grid; grid-template-columns: 150px 1fr 100px auto; gap: 8px; align-items: center; margin-bottom: 8px; }
+        .ap-side { position: sticky; top: 64px; }
+        .ap-sum-row { display: flex; justify-content: space-between; font-size: 12px; padding: 5px 0; border-bottom: 1px solid rgba(3, 15, 39, 0.06); gap: 8px; }
+        .ap-sum-row strong { text-align: right; max-width: 145px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .ap-submit-bar { position: sticky; bottom: 0; background: #ffffff; border-top: 1px solid rgba(3, 15, 39, 0.12); padding: 10px 16px; display: flex; align-items: center; justify-content: flex-end; gap: 8px; z-index: 35; }
+        @media (max-width: 960px) { .ap-grid { grid-template-columns: 1fr; } .ap-side { position: static; } .ap-f4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 640px) { .ap-f3, .ap-f2, .ap-f4 { grid-template-columns: 1fr; } .ap-lm-row { grid-template-columns: 1fr 1fr; } .ap-field input, .ap-field select, .ap-field textarea { font-size: 16px !important; } }
+    </style>
+    <script id="gnCategoriesData" type="application/json">{{ PROPERTY_CATEGORIES_JSON|safe }}</script>
+    <script id="gnAmenitiesData" type="application/json">{{ AMENITY_GROUPS_JSON|safe }}</script>
+</head>
+<body data-role="{{ role }}">
+    <header class="ap-topbar">
+        <div class="ap-top-left">
+            <a href="{% if role == 'admin' %}{% url 'admin_dashboard' %}{% elif role == 'agent' %}{% url 'agent_dashboard' %}{% else %}{% url 'user_dashboard' %}{% endif %}" class="ap-back" id="apBackLink"><i class="fas fa-arrow-left"></i> Back</a>
+            <h1>Add Property</h1>
+        </div>
+        <span class="gn-db-role-pill" id="apRolePill">{{ role }}</span>
+    </header>
+
+    <form id="apForm">
+        <div class="ap-wrap">
+            <div class="ap-grid">
+                <div>
+                    <!-- 1. Basic & Navbar Classification -->
+                    <section class="ap-sec">
+                        <h2 class="ap-sec-title"><span><i class="fas fa-info-circle"></i>Basic &amp; Classification</span></h2>
+                        <div class="ap-f2">
+                            <div class="gn-db-field ap-field" style="grid-column:1/-1;">
+                                <label for="apTitle">Property Title *</label>
+                                <input type="text" id="apTitle" placeholder="e.g. Budhanilkantha Modern 5BHK Bungalow" required>
+                            </div>
+                            <div class="gn-db-field ap-field">
+                                <label for="apIntent">Listing For *</label>
+                                <select id="apIntent" required>
+                                    {% for val, label in LISTING_INTENTS %}
+                                    <option value="{{ val }}">{{ label }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="gn-db-field ap-field">
+                                <label for="apBadge">Listing Badge</label>
+                                <select id="apBadge">
+                                    <option value="">None</option>
+                                    {% for val, label in LISTING_BADGES %}
+                                    <option value="{{ val }}">{{ label }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="gn-db-field ap-field">
+                                <label for="apMainCat">Property Category *</label>
+                                <select id="apMainCat" required>
+                                    {% for cat in PROPERTY_CATEGORIES %}
+                                    <option value="{{ cat.key }}">{{ cat.label }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="gn-db-field ap-field">
+                                <label for="apSubType">Property Type *</label>
+                                <select id="apSubType" required></select>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 2. Price & Area -->
+                    <section class="ap-sec">
+                        <h2 class="ap-sec-title"><span><i class="fas fa-tag"></i>Price &amp; Size</span></h2>
+                        <div class="ap-f3">
+                            <div class="gn-db-field ap-field">
+                                <label for="apPrice">Price (Rs.) *</label>
+                                <input type="number" id="apPrice" inputmode="numeric" list="apPricePresets" placeholder="e.g. 36500000" min="0" required>
+                                <datalist id="apPricePresets">
+                                    {% for val, label in MAX_BUDGET_PRESETS %}
+                                    <option value="{{ val }}" label="{{ label }}"></option>
+                                    {% endfor %}
+                                </datalist>
+                                <div class="ap-hint" id="apPriceHint"></div>
+                            </div>
+                            <div class="gn-db-field ap-field">
+                                <label for="apPriceUnit">Price Unit</label>
+                                <select id="apPriceUnit">
+                                    <option value="total">Total Price</option>
+                                    <option value="per_month">/ Per Month</option>
+                                    <option value="per_aana">/ Per Aana</option>
+                                    <option value="per_ropani">/ Per Ropani</option>
+                                    <option value="per_sqft">/ Per Sq.Ft.</option>
+                                </select>
+                            </div>
+                            <div class="gn-db-field ap-field">
+                                <label for="apNegotiable">Negotiable</label>
+                                <select id="apNegotiable">
+                                    <option value="yes">Negotiable</option>
+                                    <option value="no">Fixed Price</option>
+                                </select>
+                            </div>
+                            <div class="gn-db-field ap-field">
+                                <label for="apArea">Area Size *</label>
+                                <input type="text" id="apArea" placeholder="e.g. 6 or 2850" required>
+                            </div>
+                            <div class="gn-db-field ap-field">
+                                <label for="apAreaUnit">Area Unit</label>
+                                <select id="apAreaUnit">
+                                    {% for val, label in AREA_UNITS %}
+                                    <option value="{{ val }}">{{ label }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="gn-db-field ap-field">
+                                <label for="apBuiltArea">Built-up Area (Sq.Ft.)</label>
+                                <input type="number" id="apBuiltArea" inputmode="numeric" placeholder="e.g. 2850" min="0">
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 3. Specifications (Synced with /portfolio/ filters & detail page!) -->
+                    <section class="ap-sec">
+                        <h2 class="ap-sec-title"><span><i class="fas fa-sliders-h"></i>Specifications</span></h2>
+                        <div class="ap-f4">
+                            <div class="gn-db-field ap-field">
+                                <label for="apRooms">Bedrooms</label>
+                                <select id="apRooms">
+                                    <option value="">Not Applicable</option>
+                                    {% for grp_label, grp_opts in BEDROOM_GROUPS %}
+                                    <optgroup label="{{ grp_label }}">
+                                        {% for val, label in grp_opts %}
+                                        <option value="{{ val }}">{{ label }}</option>
+                                        {% endfor %}
+                                    </optgroup>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="gn-db-field ap-field">
+                                <label for="apBaths">Bathrooms</label>
+                                <input type="number" id="apBaths" inputmode="numeric" placeholder="e.g. 4" min="0">
+                            </div>
+                            <div class="gn-db-field ap-field">
+                                <label for="apParking">Parking</label>
+                                <input type="text" id="apParking" placeholder="e.g. 2 Cars + 3 Bikes">
+                            </div>
+                            <div class="gn-db-field ap-field">
+                                <label for="apStoreys">Storeys / Floors</label>
+                                <input type="text" id="apStoreys" placeholder="e.g. 2.5 Floors">
+                            </div>
+                            <div class="gn-db-field ap-field">
+                                <label for="apFacing">Facing</label>
+                                <select id="apFacing">
+                                    {% for val, label in PROPERTY_FACINGS %}
+                                    <option value="{{ val }}">{{ label }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="gn-db-field ap-field">
+                                <label for="apFurnishing">Furnishing</label>
+                                <select id="apFurnishing">
+                                    {% for val, label in FURNISHING_OPTIONS %}
+                                    <option value="{{ val }}">{{ label }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="gn-db-field ap-field">
+                                <label for="apRoadType">Road Access Type</label>
+                                <select id="apRoadType">
+                                    {% for val, label in ROAD_ACCESS_TYPES %}
+                                    <option value="{{ val }}">{{ label }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="gn-db-field ap-field">
+                                <label for="apRoadWidth">Road Width (ft)</label>
+                                <input type="number" id="apRoadWidth" inputmode="numeric" placeholder="e.g. 20" min="0">
+                            </div>
+                            <div class="gn-db-field ap-field">
+                                <label for="apPossession">Possession Status</label>
+                                <select id="apPossession">
+                                    {% for val, label in POSSESSION_STATUS_OPTIONS %}
+                                    <option value="{{ val }}">{{ label }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="gn-db-field ap-field">
+                                <label for="apWater">Water Supply</label>
+                                <select id="apWater">
+                                    {% for val, label in WATER_SUPPLY_OPTIONS %}
+                                    <option value="{{ val }}">{{ label }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="gn-db-field ap-field">
+                                <label for="apOwnership">Ownership Type</label>
+                                <select id="apOwnership">
+                                    {% for val, label in OWNERSHIP_TYPES %}
+                                    <option value="{{ val }}">{{ label }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="gn-db-field ap-field">
+                                <label for="apStructure">Building Structure</label>
+                                <select id="apStructure">
+                                    {% for val, label in BUILDING_STRUCTURE_TYPES %}
+                                    <option value="{{ val }}">{{ label }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 4. Location & Commute -->
+                    <section class="ap-sec">
+                        <h2 class="ap-sec-title"><span><i class="fas fa-map-marker-alt"></i>Location &amp; Commute</span></h2>
+                        <div class="ap-f3" style="margin-bottom:10px;">
+                            <div class="gn-db-field ap-field">
+                                <label for="apDistrict">District *</label>
+                                <select id="apDistrict" required>
+                                    <option value="kathmandu">Kathmandu</option>
+                                    <option value="lalitpur">Lalitpur</option>
+                                    <option value="bhaktapur">Bhaktapur</option>
+                                    <option value="pokhara">Pokhara</option>
+                                    <option value="chitwan">Chitwan</option>
+                                    <option value="butwal">Butwal</option>
+                                    <option value="biratnagar">Biratnagar</option>
+                                    <option value="dharan">Dharan</option>
+                                    <option value="itahari">Itahari</option>
+                                    <option value="hetauda">Hetauda</option>
+                                </select>
+                            </div>
+                            <div class="gn-db-field ap-field">
+                                <label for="apLocality">Palika / Locality *</label>
+                                <input type="text" id="apLocality" placeholder="e.g. Budhanilkantha-4" required>
+                            </div>
+                            <div class="gn-db-field ap-field">
+                                <label for="apLandmark">Map Pin / Address</label>
+                                <input type="text" id="apLandmark" placeholder="e.g. Near Big Mart">
+                            </div>
+                        </div>
+                        <div class="gn-db-field">
+                            <label>Commute &amp; Proximity Tags</label>
+                            <div class="ap-chip-row">
+                                {% for val, label in COMMUTE_OPTIONS %}
+                                <label class="ap-chk-chip"><input type="checkbox" name="commute" value="{{ val }}"> {{ label }}</label>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 5. Amenities & Highlights (ALL 9 groups / 106 items from constants.py) -->
+                    <section class="ap-sec">
+                        <h2 class="ap-sec-title">
+                            <span><i class="fas fa-check-square"></i>Amenities &amp; Highlights (<span id="apAmenCount">0</span> selected)</span>
+                            <input type="search" id="apAmenSearch" class="gn-db-search" style="height:28px;min-width:170px;" placeholder="Search amenities...">
+                        </h2>
+                        <div id="apAmenGroups"></div>
+                    </section>
+
+                    <!-- 6. Nearby Landmarks (LANDMARK_CATEGORIES) -->
+                    <section class="ap-sec">
+                        <h2 class="ap-sec-title">
+                            <span><i class="fas fa-route"></i>Nearby Landmarks</span>
+                            <button type="button" class="gn-db-btn gn-db-btn-sm gn-db-btn-outline" id="apAddLandmarkBtn"><i class="fas fa-plus"></i> Add</button>
+                        </h2>
+                        <div id="apLandmarksList"></div>
+                        <template id="apLandmarkTpl">
+                            <div class="ap-lm-row gn-db-field ap-field">
+                                <select class="ap-lm-cat">
+                                    {% for val, label in LANDMARK_CATEGORIES %}
+                                    <option value="{{ val }}">{{ label }}</option>
+                                    {% endfor %}
+                                </select>
+                                <input type="text" class="ap-lm-name" placeholder="Name (e.g. Grande Hospital)">
+                                <input type="text" class="ap-lm-dist" placeholder="e.g. 1.5 km">
+                                <button type="button" class="gn-db-btn gn-db-btn-sm gn-db-btn-danger ap-lm-rm">&times;</button>
+                            </div>
+                        </template>
+                    </section>
+
+                    <!-- 7. Description & Photos -->
+                    <section class="ap-sec">
+                        <h2 class="ap-sec-title"><span><i class="fas fa-images"></i>Description &amp; Photos</span></h2>
+                        <div class="gn-db-field ap-field" style="margin-bottom:10px;">
+                            <label for="apDesc">Property Description</label>
+                            <textarea id="apDesc" rows="3" placeholder="Floor details, highlights, neighborhood notes..."></textarea>
+                        </div>
+                        <label class="ap-upload-box" for="apPhotosInput">
+                            <i class="fas fa-cloud-upload-alt" style="font-size:20px;color:#c78a09;"></i>
+                            <div style="font-size:12px;font-weight:600;margin-top:4px;">Click to upload property photos</div>
+                            <input type="file" id="apPhotosInput" accept="image/*" multiple style="display:none;">
+                        </label>
+                        <div class="ap-previews" id="apPreviews"></div>
+                    </section>
+
+                    <!-- 8. Contact Info -->
+                    <section class="ap-sec">
+                        <h2 class="ap-sec-title"><span><i class="fas fa-phone-alt"></i>Owner / Contact</span></h2>
+                        <div class="ap-f3">
+                            <div class="gn-db-field ap-field">
+                                <label for="apContactName">Contact Name</label>
+                                <input type="text" id="apContactName" placeholder="Name">
+                            </div>
+                            <div class="gn-db-field ap-field">
+                                <label for="apContactPhone">Mobile Number</label>
+                                <input type="tel" id="apContactPhone" inputmode="tel" placeholder="98XXXXXXXX">
+                            </div>
+                            <div class="gn-db-field ap-field">
+                                <label for="apContactEmail">Email (Optional)</label>
+                                <input type="email" id="apContactEmail" placeholder="email@example.com">
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Sticky Compact Summary Sidebar -->
+                <aside class="ap-side">
+                    <div class="ap-sec">
+                        <h2 class="ap-sec-title"><span><i class="fas fa-clipboard-check"></i>Summary</span></h2>
+                        <div class="ap-sum-row"><span>Intent</span><strong id="sumIntent">For Sale</strong></div>
+                        <div class="ap-sum-row"><span>Category</span><strong id="sumCat">-</strong></div>
+                        <div class="ap-sum-row"><span>Type</span><strong id="sumType">-</strong></div>
+                        <div class="ap-sum-row"><span>Price</span><strong id="sumPrice">-</strong></div>
+                        <div class="ap-sum-row"><span>Location</span><strong id="sumLoc">-</strong></div>
+                        <div class="ap-sum-row"><span>Amenities</span><strong id="sumAmen">0</strong></div>
+                        <div class="ap-sum-row"><span>Photos</span><strong id="sumPhotos">0</strong></div>
+                        <button type="submit" class="gn-db-btn" style="width:100%;justify-content:center;margin-top:12px;height:36px;">Save Property</button>
+                    </div>
+                </aside>
+            </div>
+        </div>
+
+        <div class="ap-submit-bar">
+            <a href="{% if role == 'admin' %}{% url 'admin_dashboard' %}{% elif role == 'agent' %}{% url 'agent_dashboard' %}{% else %}{% url 'user_dashboard' %}{% endif %}" class="gn-db-btn gn-db-btn-outline" id="apCancelBtn">Cancel</a>
+            <button type="submit" class="gn-db-btn"><i class="fas fa-check"></i> Save Property</button>
+        </div>
+    </form>
+
+    <script src="{% static 'js/add_property.js' %}?v=1"></script>
+</body>
+</html>

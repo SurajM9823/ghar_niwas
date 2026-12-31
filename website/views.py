@@ -51,6 +51,21 @@ def dashboard(request, role='user'):
 
 
 @require_safe
+def add_property(request):
+    role = request.GET.get('role', 'user')
+    if role not in DASHBOARD_META:
+        role = 'user'
+    ctx = {
+        'page_name': 'add_property',
+        'role': role,
+        'page_title': 'Add Property',
+        'page_description': 'List a property on Ghar Niwas with complete details, specs, amenities, and landmarks.',
+        'canonical_url': settings.SITE_URL + reverse('add_property'),
+    }
+    return render(request, 'website/add_property.html', ctx)
+
+
+@require_safe
 def robots(request):
     return HttpResponse(f'User-agent: *\nDisallow: /admin/\nSitemap: {settings.SITE_URL}/sitemap.xml\n', content_type='text/plain')
 
