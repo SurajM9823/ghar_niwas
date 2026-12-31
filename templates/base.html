@@ -35,7 +35,7 @@
         <!-- Template Stylesheet -->
         <script id="gnCategoriesData" type="application/json">{{ PROPERTY_CATEGORIES_JSON|safe }}</script>
         <script id="gnAmenitiesData" type="application/json">{{ AMENITY_GROUPS_JSON|safe }}</script>
-        <link href="{% static 'css/style.css' %}?v=113" rel="stylesheet">
+        <link href="{% static 'css/style.css' %}?v=114" rel="stylesheet">
         {% if page_name == 'index' %}
         <link rel="preload" as="video" href="{% static 'img/carsoul.mp4' %}" type="video/mp4">
         {% endif %}
@@ -322,7 +322,7 @@
                                     <i class="fas fa-search"></i>
                                 </button>
                                 <a class="btn navbar-sticky-post" href="{% url 'contact' %}">Post Property</a>
-                                <a class="btn" href="/admin/">Login</a>
+                                <a class="btn" href="{% url 'login' %}">Login</a>
                             </div>
                         </div>
                     </nav>

@@ -1,0 +1,367 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<section class="gn-auth-section">
+    <div class="gn-auth-card">
+        <div class="gn-auth-head">
+            <h1 id="authHeading">Welcome back</h1>
+            <p id="authSub">Sign in with your mobile number or email to continue.</p>
+        </div>
+
+        <div class="gn-auth-tabs" role="tablist">
+            <button type="button" class="gn-auth-tab is-active" data-tab="login" role="tab" aria-selected="true">Login</button>
+            <button type="button" class="gn-auth-tab" data-tab="signup" role="tab" aria-selected="false">Sign Up</button>
+        </div>
+
+        <!-- Inline status / feedback banner -->
+        <div id="authNotice" class="gn-auth-notice d-none" role="status" aria-live="polite"></div>
+
+        <!-- Dummy OTP Display Banner (Demo Testing) -->
+        <div id="authOtpDemo" class="gn-otp-demo d-none" aria-live="polite">
+            <i class="fas fa-key"></i>
+            <span>Demo OTP: <strong id="authOtpCode">000000</strong></span>
+            <small>Enter this code below to verify</small>
+        </div>
+
+        <!-- 1. LOGIN FORM -->
+        <form id="authLoginForm" class="gn-auth-form" novalidate>
+            <div class="gn-auth-field">
+                <label for="loginIdentifier">Mobile Number or Email <span class="gn-req">*</span></label>
+                <input type="text" id="loginIdentifier" placeholder="98XXXXXXXX or you@example.com" autocomplete="username" required>
+            </div>
+            <div class="gn-auth-field">
+                <label for="loginPassword">Password <span class="gn-req">*</span></label>
+                <div class="gn-pw-wrap">
+                    <input type="password" id="loginPassword" placeholder="Enter your password" autocomplete="current-password" required>
+                    <button type="button" class="gn-pw-toggle" data-target="loginPassword" aria-label="Show password"><i class="far fa-eye"></i></button>
+                </div>
+            </div>
+            <div class="gn-auth-row">
+                <label class="gn-check"><input type="checkbox" id="loginRemember"> Remember me</label>
+                <button type="button" id="authForgotBtn" class="gn-text-btn">Forgot password?</button>
+            </div>
+            <button type="submit" class="gn-auth-submit">Login</button>
+            <div class="gn-auth-divider"><span>or</span></div>
+            <button type="button" id="authOtpLoginBtn" class="gn-auth-outline">Login with Dummy OTP</button>
+        </form>
+
+        <!-- 2. SIGN UP FORM -->
+        <form id="authSignupForm" class="gn-auth-form d-none" novalidate>
+            <div class="gn-auth-field">
+                <label for="signupName">Full Name <span class="gn-req">*</span></label>
+                <input type="text" id="signupName" placeholder="e.g. Aarav Shrestha" autocomplete="name" required>
+            </div>
+            <div class="gn-auth-field">
+                <label for="signupPhone">Mobile Number <span class="gn-req">*</span></label>
+                <input type="tel" id="signupPhone" inputmode="tel" placeholder="98XXXXXXXX" autocomplete="tel" required>
+            </div>
+            <div class="gn-auth-field">
+                <label for="signupEmail">Email Address <span class="gn-opt">(Optional — enables email login)</span></label>
+                <input type="email" id="signupEmail" placeholder="you@example.com" autocomplete="email">
+            </div>
+            <div class="gn-auth-field">
+                <label for="signupPassword">Password <span class="gn-req">*</span></label>
+                <div class="gn-pw-wrap">
+                    <input type="password" id="signupPassword" placeholder="Create a password (min 6 chars)" autocomplete="new-password" required>
+                    <button type="button" class="gn-pw-toggle" data-target="signupPassword" aria-label="Show password"><i class="far fa-eye"></i></button>
+                </div>
+            </div>
+            <button type="submit" class="gn-auth-submit">Send OTP &amp; Create Account</button>
+        </form>
+
+        <!-- 3. OTP VERIFICATION FORM -->
+        <form id="authOtpForm" class="gn-auth-form d-none" novalidate>
+            <div class="gn-auth-field">
+                <label for="authOtpInput">Enter 6-Digit OTP <span class="gn-req">*</span></label>
+                <input type="text" id="authOtpInput" class="gn-otp-input" inputmode="numeric" maxlength="6" placeholder="------" autocomplete="one-time-code" required>
+            </div>
+            <div class="gn-auth-field d-none" id="authNewPwWrap">
+                <label for="authNewPw">New Password <span class="gn-req">*</span></label>
+                <div class="gn-pw-wrap">
+                    <input type="password" id="authNewPw" placeholder="Set new password (min 6 chars)">
+                    <button type="button" class="gn-pw-toggle" data-target="authNewPw" aria-label="Show password"><i class="far fa-eye"></i></button>
+                </div>
+            </div>
+            <button type="submit" class="gn-auth-submit" id="authOtpSubmitBtn">Verify OTP</button>
+            <div class="gn-auth-row">
+                <button type="button" id="authOtpResendBtn" class="gn-text-btn">Resend OTP</button>
+                <button type="button" id="authOtpBackBtn" class="gn-text-btn">Back</button>
+            </div>
+        </form>
+
+        <!-- Signed-in demo state -->
+        <div id="authSignedIn" class="gn-auth-signed d-none">
+            <div class="gn-signed-icon"><i class="fas fa-check"></i></div>
+            <h2 id="signedUserName">Welcome!</h2>
+            <p id="signedUserMeta"></p>
+            <a href="{% url 'index' %}" class="gn-auth-submit" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;">Go to Home</a>
+            <button type="button" id="authLogoutBtn" class="gn-auth-outline" style="margin-top:8px;">Logout</button>
+        </div>
+
+        <!-- Simple subtle Panel Login link for Admin & Agent -->
+        <div class="gn-auth-panel-foot">
+            <span>Admin or Agent?</span>
+            <a href="/admin/">Panel Login</a>
+        </div>
+    </div>
+</section>
+
+<script>
+(function () {
+    var USERS_KEY = 'gn_demo_users_v1';
+    var SESSION_KEY = 'gn_demo_session_v1';
+    var otpState = { code: '', purpose: '', pendingUser: null, targetId: '' };
+
+    var $heading = document.getElementById('authHeading');
+    var $sub = document.getElementById('authSub');
+    var $notice = document.getElementById('authNotice');
+    var $otpDemo = document.getElementById('authOtpDemo');
+    var $otpCode = document.getElementById('authOtpCode');
+    var $loginForm = document.getElementById('authLoginForm');
+    var $signupForm = document.getElementById('authSignupForm');
+    var $otpForm = document.getElementById('authOtpForm');
+    var $newPwWrap = document.getElementById('authNewPwWrap');
+    var $signedIn = document.getElementById('authSignedIn');
+    var tabs = document.querySelectorAll('.gn-auth-tab');
+
+    function getUsers() {
+        try { return JSON.parse(localStorage.getItem(USERS_KEY) || '[]'); } catch (e) { return []; }
+    }
+    function saveUsers(list) {
+        try { localStorage.setItem(USERS_KEY, JSON.stringify(list)); } catch (e) {}
+    }
+    function normPhone(v) { return (v || '').replace(/\D+/g, '').slice(-10); }
+    function isEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((v || '').trim()); }
+    function findUser(identifier) {
+        var id = (identifier || '').trim();
+        var lower = id.toLowerCase();
+        var ph = normPhone(id);
+        return getUsers().find(function (u) {
+            return (ph && ph.length >= 7 && normPhone(u.phone) === ph) ||
+                   (u.email && u.email.toLowerCase() === lower);
+        });
+    }
+    function genOtp() { return String(Math.floor(100000 + Math.random() * 900000)); }
+    function showNotice(msg, type) {
+        $notice.textContent = msg;
+        $notice.className = 'gn-auth-notice is-' + (type || 'info');
+    }
+    function clearNotice() { $notice.className = 'gn-auth-notice d-none'; }
+    function showOtpBanner(code) {
+        otpState.code = code;
+        $otpCode.textContent = code;
+        $otpDemo.classList.remove('d-none');
+    }
+    function hideOtpBanner() { $otpDemo.classList.add('d-none'); }
+
+    function switchTab(name) {
+        clearNotice();
+        hideOtpBanner();
+        $signedIn.classList.add('d-none');
+        $otpForm.classList.add('d-none');
+        tabs.forEach(function (t) {
+            var active = t.getAttribute('data-tab') === name;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        if (name === 'signup') {
+            $loginForm.classList.add('d-none');
+            $signupForm.classList.remove('d-none');
+            $heading.textContent = 'Create an account';
+            $sub.textContent = 'Name and mobile number are required. Email is optional.';
+        } else {
+            $signupForm.classList.add('d-none');
+            $loginForm.classList.remove('d-none');
+            $heading.textContent = 'Welcome back';
+            $sub.textContent = 'Sign in with your mobile number or email to continue.';
+        }
+    }
+
+    function openOtpStep(purpose, msg, pendingUser, targetId) {
+        otpState.purpose = purpose;
+        otpState.pendingUser = pendingUser || null;
+        otpState.targetId = targetId || '';
+        $loginForm.classList.add('d-none');
+        $signupForm.classList.add('d-none');
+        $otpForm.classList.remove('d-none');
+        $newPwWrap.classList.toggle('d-none', purpose !== 'reset');
+        document.getElementById('authOtpInput').value = '';
+        document.getElementById('authOtpSubmitBtn').textContent =
+            purpose === 'reset' ? 'Verify OTP & Reset Password' : 'Verify OTP & Continue';
+        $heading.textContent = 'Verify OTP';
+        $sub.textContent = msg;
+        showOtpBanner(genOtp());
+    }
+
+    function showSignedIn(user) {
+        try { localStorage.setItem(SESSION_KEY, JSON.stringify(user)); } catch (e) {}
+        clearNotice();
+        hideOtpBanner();
+        $loginForm.classList.add('d-none');
+        $signupForm.classList.add('d-none');
+        $otpForm.classList.add('d-none');
+        $signedIn.classList.remove('d-none');
+        $heading.textContent = 'Signed in';
+        $sub.textContent = 'Demo session active on this device.';
+        document.getElementById('signedUserName').textContent = 'Hi, ' + (user.name || 'User') + '!';
+        var parts = [user.phone];
+        if (user.email) parts.push(user.email);
+        document.getElementById('signedUserMeta').textContent = parts.filter(Boolean).join(' · ');
+    }
+
+    tabs.forEach(function (t) {
+        t.addEventListener('click', function () { switchTab(t.getAttribute('data-tab')); });
+    });
+
+    document.querySelectorAll('.gn-pw-toggle').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var input = document.getElementById(btn.getAttribute('data-target'));
+            if (!input) return;
+            var show = input.type === 'password';
+            input.type = show ? 'text' : 'password';
+            btn.innerHTML = show ? '<i class="far fa-eye-slash"></i>' : '<i class="far fa-eye"></i>';
+        });
+    });
+
+    $loginForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        clearNotice();
+        var id = document.getElementById('loginIdentifier').value.trim();
+        var pw = document.getElementById('loginPassword').value;
+        if (!id || !pw) {
+            showNotice('Please enter your mobile number or email and password.', 'error');
+            return;
+        }
+        var user = findUser(id);
+        if (!user) {
+            showNotice('Account not found in demo storage. Use Sign Up or Login with Dummy OTP.', 'error');
+            return;
+        }
+        if (user.password !== pw) {
+            showNotice('Incorrect password. Try again or use Forgot password.', 'error');
+            return;
+        }
+        showSignedIn(user);
+    });
+
+    $signupForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        clearNotice();
+        var name = document.getElementById('signupName').value.trim();
+        var phone = document.getElementById('signupPhone').value.trim();
+        var email = document.getElementById('signupEmail').value.trim();
+        var pw = document.getElementById('signupPassword').value;
+        if (!name || !phone || !pw) {
+            showNotice('Full name, mobile number, and password are required.', 'error');
+            return;
+        }
+        if (normPhone(phone).length < 7) {
+            showNotice('Please enter a valid mobile number.', 'error');
+            return;
+        }
+        if (email && !isEmail(email)) {
+            showNotice('Please enter a valid email address or leave it empty.', 'error');
+            return;
+        }
+        if (pw.length < 6) {
+            showNotice('Password must be at least 6 characters.', 'error');
+            return;
+        }
+        if (findUser(phone)) {
+            showNotice('An account with this mobile number already exists. Please login.', 'error');
+            return;
+        }
+        if (email && findUser(email)) {
+            showNotice('An account with this email already exists. Please login.', 'error');
+            return;
+        }
+        openOtpStep('signup', 'We sent a 6-digit demo OTP for ' + phone + '.', {
+            name: name, phone: phone, email: email, password: pw
+        }, phone);
+    });
+
+    document.getElementById('authOtpLoginBtn').addEventListener('click', function () {
+        clearNotice();
+        var id = document.getElementById('loginIdentifier').value.trim();
+        if (!id) {
+            showNotice('Enter your mobile number or email first to get a dummy OTP.', 'error');
+            return;
+        }
+        openOtpStep('otp_login', 'Demo OTP generated for ' + id + '.', null, id);
+    });
+
+    document.getElementById('authForgotBtn').addEventListener('click', function () {
+        clearNotice();
+        var id = document.getElementById('loginIdentifier').value.trim();
+        if (!id) {
+            showNotice('Enter your mobile number or email first to reset password.', 'error');
+            return;
+        }
+        var user = findUser(id);
+        if (!user) {
+            showNotice('No demo account found for that mobile number or email.', 'error');
+            return;
+        }
+        openOtpStep('reset', 'Demo reset OTP generated for ' + id + '.', null, id);
+    });
+
+    $otpForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        clearNotice();
+        var entered = document.getElementById('authOtpInput').value.trim();
+        if (entered !== otpState.code) {
+            showNotice('Invalid OTP. Please enter the demo OTP shown above.', 'error');
+            return;
+        }
+        if (otpState.purpose === 'signup' && otpState.pendingUser) {
+            var list = getUsers();
+            list.push(otpState.pendingUser);
+            saveUsers(list);
+            showSignedIn(otpState.pendingUser);
+        } else if (otpState.purpose === 'reset') {
+            var newPw = document.getElementById('authNewPw').value;
+            if (!newPw || newPw.length < 6) {
+                showNotice('New password must be at least 6 characters.', 'error');
+                return;
+            }
+            var users = getUsers();
+            var idx = users.findIndex(function (u) {
+                var ph = normPhone(otpState.targetId);
+                return (ph && ph.length >= 7 && normPhone(u.phone) === ph) ||
+                       (u.email && u.email.toLowerCase() === otpState.targetId.toLowerCase());
+            });
+            if (idx !== -1) {
+                users[idx].password = newPw;
+                saveUsers(users);
+            }
+            switchTab('login');
+            showNotice('Password reset successfully. You can now login.', 'success');
+        } else {
+            var existing = findUser(otpState.targetId) || {
+                name: 'Ghar Niwas User',
+                phone: isEmail(otpState.targetId) ? '' : otpState.targetId,
+                email: isEmail(otpState.targetId) ? otpState.targetId : ''
+            };
+            showSignedIn(existing);
+        }
+    });
+
+    document.getElementById('authOtpResendBtn').addEventListener('click', function () {
+        showOtpBanner(genOtp());
+        showNotice('A new dummy OTP has been generated.', 'info');
+    });
+
+    document.getElementById('authOtpBackBtn').addEventListener('click', function () {
+        switchTab(otpState.purpose === 'signup' ? 'signup' : 'login');
+    });
+
+    document.getElementById('authLogoutBtn').addEventListener('click', function () {
+        try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
+        switchTab('login');
+        showNotice('You have been logged out.', 'info');
+    });
+})();
+</script>
+
+{% endblock %}
