@@ -105,7 +105,9 @@
         var lon = Number(longitude.value);
         var mapFrame = document.getElementById('apMapPreview');
         var openMap = document.getElementById('apOpenMap');
-        var place = [document.getElementById('apLandmark').value, document.getElementById('apLocality').value, palikaOther.value || palika.options[palika.selectedIndex].text, district.options[district.selectedIndex].text].filter(Boolean).join(', ');
+        var palikaLabel = palikaOther.value.trim() || (palika.selectedOptions[0] ? palika.selectedOptions[0].text : '');
+        var districtLabel = district.selectedOptions[0] ? district.selectedOptions[0].text : '';
+        var place = [document.getElementById('apLandmark').value, document.getElementById('apLocality').value, palikaLabel, districtLabel].filter(Boolean).join(', ');
         var coordLink = 'https://www.openstreetmap.org/?mlat=' + encodeURIComponent(latitude.value) + '&mlon=' + encodeURIComponent(longitude.value) + '#map=17/' + encodeURIComponent(latitude.value) + '/' + encodeURIComponent(longitude.value);
         if (latitude.value && longitude.value && isFinite(lat) && isFinite(lon)) {
             var pad = 0.003;
@@ -124,17 +126,20 @@
 
     function renderAmenities(filterText) {
         var query = (filterText || '').toLowerCase().trim();
-        document.getElementById('apAmenGroups').innerHTML = AMEN.map(function (group) {
+        document.getElementById('apAmenGroups').innerHTML = AMEN.map(function (group, groupIndex) {
             var items = group.items.filter(function (item) {
                 return !query || item.label.toLowerCase().indexOf(query) !== -1 || group.title.toLowerCase().indexOf(query) !== -1;
             });
             if (!items.length) return '';
+            var isOpen = query ? true : (group.open || groupIndex === 0);
+            var selectedInGroup = items.filter(function (item) { return !!selectedAmenities[item.key]; }).length;
+            var countText = selectedInGroup ? (selectedInGroup + ' / ' + items.length) : String(items.length);
             var chips = items.map(function (item) {
                 var checked = selectedAmenities[item.key] ? ' checked' : '';
                 var active = selectedAmenities[item.key] ? ' is-on' : '';
                 return '<label class="ap-chk-chip' + active + '"><input type="checkbox" data-amen="' + esc(item.key) + '"' + checked + '> ' + esc(item.label) + '</label>';
             }).join('');
-            return '<details class="ap-amen-group" open><summary><span>' + esc(group.title) + '</span><span style="color:#64748b;font-size:11px;">' + items.length + '</span></summary><div class="ap-chip-row">' + chips + '</div></details>';
+            return '<details class="ap-amen-group"' + (isOpen ? ' open' : '') + '><summary><span>' + esc(group.title) + '</span><span style="color:#64748b;font-size:11px;">' + countText + '</span></summary><div class="ap-chip-row">' + chips + '</div></details>';
         }).join('') || '<div class="gn-db-empty">No matching amenities.</div>';
     }
 
@@ -160,7 +165,9 @@
     function updateLandmarkMapLink(row) {
         var name = row.querySelector('.ap-lm-name').value.trim();
         var directUrl = safeExternalUrl(row.querySelector('.ap-lm-map').value.trim());
-        var location = [document.getElementById('apLocality').value, palikaOther.value || palika.options[palika.selectedIndex].text, district.options[district.selectedIndex].text].filter(Boolean).join(', ');
+        var palikaText = palikaOther.value.trim() || (palika.selectedOptions[0] ? palika.selectedOptions[0].text : '');
+        var districtText = district.selectedOptions[0] ? district.selectedOptions[0].text : '';
+        var location = [document.getElementById('apLocality').value, palikaText, districtText].filter(Boolean).join(', ');
         row.querySelector('.ap-lm-open-map').href = directUrl || ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent([name, location].filter(Boolean).join(', ')));
     }
 
@@ -283,8 +290,13 @@
         var priceUnit = document.getElementById('apPriceUnit');
         if (price && priceUnit.value !== 'total') price += ' ' + priceUnit.options[priceUnit.selectedIndex].text;
         document.getElementById('apPriceHint').textContent = price;
-        document.getElementById('sumIntent').textContent = document.getElementById('apIntent').selectedOptions[0].text;
-        document.getElementById('sumCat').textContent = mainCat.selectedOptions[0].text;
+        var intentText = document.getElementById('apIntent').selectedOptions[0].text;
+        var catText = mainCat.selectedOptions[0].text;
+        document.getElementById('sumIntent').textContent = intentText;
+        document.getElementById('sumCat').textContent = catText;
+        document.getElementById('sumLiveBadge').textContent = intentText;
+        document.getElementById('sumLiveCat').textContent = catText;
+        document.getElementById('sumLivePrice').textContent = price || 'Rs. —';
         document.getElementById('sumType').textContent = subType.selectedOptions[0] ? subType.selectedOptions[0].text : '-';
         document.getElementById('sumPrice').textContent = price || '-';
         var location = [document.getElementById('apLocality').value.trim(), palikaOther.value.trim() || (palika.value && palika.value !== 'other' ? palika.selectedOptions[0].text : ''), district.selectedOptions[0].text].filter(Boolean).join(', ');
