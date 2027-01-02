@@ -34,17 +34,33 @@ def page(request, name='index'):
     return render(request, f'website/{name}.html', ctx)
 
 
+DASHBOARD_TABS = {
+    'admin': ('overview', 'properties', 'agents', 'customers', 'inquiries', 'deals', 'profile'),
+    'agent': ('overview', 'properties', 'customers', 'inquiries', 'profile'),
+    'user': ('overview', 'properties', 'favorites', 'inquiries', 'saved', 'profile'),
+}
+
+
 @require_safe
-def dashboard(request, role='user'):
+def dashboard(request, role='user', tab='overview'):
     if role not in DASHBOARD_META:
         return redirect('login')
+    allowed_tabs = DASHBOARD_TABS[role]
+    if tab not in allowed_tabs:
+        return redirect(f'{role}_dashboard')
     title, description = DASHBOARD_META[role]
+    canonical = (
+        reverse(f'{role}_dashboard')
+        if tab == 'overview'
+        else reverse(f'{role}_dashboard_tab', args=[tab])
+    )
     ctx = {
         'page_name': f'{role}_dashboard',
         'role': role,
+        'active_tab': tab,
         'page_title': title,
         'page_description': description,
-        'canonical_url': settings.SITE_URL + reverse(f'{role}_dashboard'),
+        'canonical_url': settings.SITE_URL + canonical,
         'extra_listings': EXTRA_LISTINGS,
     }
     return render(request, 'website/dashboard.html', ctx)

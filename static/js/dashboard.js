@@ -108,14 +108,39 @@
 
     var navBtns = document.querySelectorAll('.gn-db-nav-btn');
     var panels = document.querySelectorAll('.gn-db-panel');
-    function openTab(tabId) {
+    var baseDashPath = '/' + ROLE + '-dashboard/';
+    function tabUrl(tabId) {
+        return tabId === 'overview' ? baseDashPath : (baseDashPath + tabId + '/');
+    }
+    function tabFromPath(pathname) {
+        if (pathname.indexOf(baseDashPath) !== 0) return null;
+        var rest = pathname.slice(baseDashPath.length).replace(/\/+$/, '');
+        if (!rest) return 'overview';
+        var part = rest.split('/')[0];
+        return document.getElementById('panel-' + part) ? part : 'overview';
+    }
+    function openTab(tabId, skipPush) {
+        if (!document.getElementById('panel-' + tabId)) tabId = 'overview';
         navBtns.forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-tab') === tabId); });
         panels.forEach(function (p) { p.classList.toggle('is-active', p.id === 'panel-' + tabId); });
+        document.body.setAttribute('data-active-tab', tabId);
         document.getElementById('dbSidebar').classList.remove('is-open');
+        if (!skipPush && window.history && window.history.pushState) {
+            var nextUrl = tabUrl(tabId);
+            if (window.location.pathname !== nextUrl) {
+                window.history.pushState({ tab: tabId }, '', nextUrl);
+            }
+        }
     }
     navBtns.forEach(function (b) {
-        b.addEventListener('click', function () { openTab(b.getAttribute('data-tab')); });
+        b.addEventListener('click', function () { openTab(b.getAttribute('data-tab'), false); });
     });
+    window.addEventListener('popstate', function () {
+        var nextTab = tabFromPath(window.location.pathname) || document.body.getAttribute('data-active-tab') || 'overview';
+        openTab(nextTab, true);
+    });
+    var initialTab = tabFromPath(window.location.pathname) || document.body.getAttribute('data-active-tab') || 'overview';
+    openTab(initialTab, true);
     document.getElementById('dbBurger').addEventListener('click', function () {
         document.getElementById('dbSidebar').classList.add('is-open');
     });
